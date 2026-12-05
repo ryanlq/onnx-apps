@@ -7,6 +7,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
+import { getModelUrls } from "../config/deployment";
 import AppHeader from "../components/AppHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import enhance, { type EnhanceOptions } from "../adapters/realesrgan-adapter";
@@ -87,10 +88,9 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
 
         if (!manager.isModelLoaded("realesrgan")) {
           console.log("[RealESRGANApp] 加载 Real-ESRGAN 模型...");
-          const modelUrl =
-            "https://huggingface.co/ryanli123/onnx/resolve/main/RealESR_Gx4_fp16.ort";
+          const modelUrls = getModelUrls("RealESR_Gx4_fp16.ort");
 
-          await manager.loadModel("realesrgan", modelUrl, {
+          await manager.loadModel("realesrgan", modelUrls, {
             onProgress: (progress) => {
               toast.update(loadingToast, {
                 render: `⏳ 正在加载模型... ${progress}%`,

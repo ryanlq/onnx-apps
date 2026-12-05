@@ -6,7 +6,7 @@
  */
 
 import ONNXWorkerManager from '../utils/onnxWorkerManager';
-import { getModelUrl } from '../config/deployment';
+import { getModelUrls } from '../config/deployment';
 
 /**
  * 加载图片
@@ -259,10 +259,10 @@ export default async function inpaint(
     console.time('inference');
     const manager = ONNXWorkerManager.getInstance();
 
-    // 确保模型已加载
-    const modelUrl = getModelUrl('migan_pipeline_v2.ort');
-    console.log('[MIGAN Adapter] 模型 URL:', modelUrl);
-    await manager.loadModel('migan', modelUrl);
+    // 确保模型已加载（双通道：HF 主通道 → ModelScope 备用通道）
+    const modelUrls = getModelUrls('migan_pipeline_v2.ort');
+    console.log('[MIGAN Adapter] 模型 URL:', modelUrls);
+    await manager.loadModel('migan', modelUrls);
 
     const result = await manager.run('migan', {
       image: imageTensor,

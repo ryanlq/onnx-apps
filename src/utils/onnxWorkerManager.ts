@@ -88,7 +88,11 @@ class ONNXWorkerManager {
    * @param options - 加载选项，包含进度回调
    * @returns 模型信息
    */
-  async loadModel(modelName: string, modelPath: string, options?: LoadModelOptions): Promise<ModelInfo> {
+  async loadModel(
+    modelName: string,
+    modelPath: string | string[],
+    options?: LoadModelOptions,
+  ): Promise<ModelInfo> {
     const proxy = await this.getProxy();
 
     // 检查模型是否已加载
@@ -101,66 +105,101 @@ class ONNXWorkerManager {
       };
     }
 
-    try {
-      console.log(`[ONNXWorkerManager] 正在加载模型 '${modelName}' 从 ${modelPath}...`);
+    // 双通道：按顺序尝试每个候选 URL（HF 主通道 → ModelScope 备用通道），
+    // 任一通道成功即返回；全部失败时抛出最后一次错误
+    const candidates = Array.isArray(modelPath) ? modelPath : [modelPath];
+    let lastError: unknown = null;
 
-      const modelResponse = await fetch(modelPath);
-      if (!modelResponse.ok) {
-        throw new Error(`Failed to fetch model: ${modelResponse.statusText}`);
+    for (const url of candidates) {
+      try {
+        console.log(`[ONNXWorkerManager] 正在加载模型 '${modelName}' 从 ${url}...`);
+
+        const modelBuffer = await this.fetchModel(url, options?.onProgress);
+        console.log(`[ONNXWorkerManager] 模型 '${modelName}' 下载完成，大小:`, modelBuffer.byteLength, 'bytes');
+
+        const modelInfo = await proxy.loadModel(modelName, modelBuffer);
+        this.loadedModels.add(modelName);
+
+        console.log(`[ONNXWorkerManager] ✅ 模型 '${modelName}' 加载成功`);
+        console.log(`[ONNXWorkerManager] 输入名称:`, modelInfo.inputNames);
+        console.log(`[ONNXWorkerManager] 输出名称:`, modelInfo.outputNames);
+
+        return {
+          modelName,
+          inputNames: modelInfo.inputNames || [],
+          outputNames: modelInfo.outputNames || []
+        };
+      } catch (error) {
+        lastError = error;
+        console.warn(`[ONNXWorkerManager] ⚠️ 模型 '${modelName}' 从 ${url} 加载失败，尝试下一个通道:`, error);
       }
-
-      const contentLength = modelResponse.headers.get('content-length');
-      const total = contentLength ? parseInt(contentLength, 10) : 0;
-
-      // 读取响应体并跟踪进度
-      const reader = modelResponse.body?.getReader();
-      if (!reader) {
-        throw new Error('Response body is null');
-      }
-
-      const chunks: Uint8Array[] = [];
-      let loaded = 0;
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        chunks.push(value);
-        loaded += value.length;
-
-        // 调用进度回调
-        if (options?.onProgress && total > 0) {
-          const progress = Math.round((loaded / total) * 100);
-          options.onProgress(progress, loaded, total);
-        }
-      }
-
-      // 合并所有 chunks
-      const modelBuffer = new Uint8Array(loaded);
-      let offset = 0;
-      for (const chunk of chunks) {
-        modelBuffer.set(chunk, offset);
-        offset += chunk.length;
-      }
-
-      console.log(`[ONNXWorkerManager] 模型 '${modelName}' 下载完成，大小:`, modelBuffer.byteLength, 'bytes');
-
-      const modelInfo = await proxy.loadModel(modelName, modelBuffer);
-      this.loadedModels.add(modelName);
-
-      console.log(`[ONNXWorkerManager] ✅ 模型 '${modelName}' 加载成功`);
-      console.log(`[ONNXWorkerManager] 输入名称:`, modelInfo.inputNames);
-      console.log(`[ONNXWorkerManager] 输出名称:`, modelInfo.outputNames);
-
-      return {
-        modelName,
-        inputNames: modelInfo.inputNames || [],
-        outputNames: modelInfo.outputNames || []
-      };
-    } catch (error) {
-      console.error(`[ONNXWorkerManager] ❌ 加载模型 '${modelName}' 失败:`, error);
-      throw error;
     }
+
+    console.error(`[ONNXWorkerManager] ❌ 加载模型 '${modelName}' 失败（全部 ${candidates.length} 个通道）:`, lastError);
+    throw lastError instanceof Error
+      ? lastError
+      : new Error(`Failed to load model '${modelName}' from all channels`);
+  }
+
+  /**
+   * 下载单个模型文件（带进度回调）
+   *
+   * 首字节 20 秒超时：通道不可达或挂起时快速失败，以便切换备用通道；
+   * 响应头到达后、传输过程中不再限时（大文件慢速下载不应被误杀）。
+   */
+  private async fetchModel(
+    url: string,
+    onProgress?: (progress: number, loaded: number, total: number) => void,
+  ): Promise<Uint8Array> {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+    let modelResponse: Response;
+    try {
+      modelResponse = await fetch(url, { signal: controller.signal });
+    } finally {
+      clearTimeout(timeoutId);
+    }
+
+    if (!modelResponse.ok) {
+      throw new Error(`Failed to fetch model: ${modelResponse.status} ${modelResponse.statusText}`);
+    }
+
+    const contentLength = modelResponse.headers.get('content-length');
+    const total = contentLength ? parseInt(contentLength, 10) : 0;
+
+    // 读取响应体并跟踪进度
+    const reader = modelResponse.body?.getReader();
+    if (!reader) {
+      throw new Error('Response body is null');
+    }
+
+    const chunks: Uint8Array[] = [];
+    let loaded = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      chunks.push(value);
+      loaded += value.length;
+
+      // 调用进度回调
+      if (onProgress && total > 0) {
+        const progress = Math.round((loaded / total) * 100);
+        onProgress(progress, loaded, total);
+      }
+    }
+
+    // 合并所有 chunks
+    const modelBuffer = new Uint8Array(loaded);
+    let offset = 0;
+    for (const chunk of chunks) {
+      modelBuffer.set(chunk, offset);
+      offset += chunk.length;
+    }
+
+    return modelBuffer;
   }
 
   /**

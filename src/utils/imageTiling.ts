@@ -128,21 +128,70 @@ export function stitchTiles(
 
 /**
  * 从增强后的 tile 中裁剪掉 overlap 区域，只保留中心区域
+ *
+ * overlap 是输入空间的重叠宽度（px）；输出 tile 是输入放大 scale 倍后的结果，
+ * 因此内侧边实际要裁掉 overlap * scale。外侧边（贴着原图边缘）没有重叠，裁 0。
+ * 返回裁剪后的 tile，以及干净区域在输出 tile 内的偏移（供拼接时定位）。
  */
+export interface TrimmedTile {
+  /** 裁剪后的干净区域 */
+  data: ImageData;
+  /** 干净区域左边缘在输出 tile 内的 x 偏移（输出像素） */
+  offsetX: number;
+  /** 干净区域上边缘在输出 tile 内的 y 偏移（输出像素） */
+  offsetY: number;
+}
+
+export interface TrimTileContext {
+  /** tile 在原图中的 x 坐标（输入像素） */
+  x: number;
+  /** tile 在原图中的 y 坐标（输入像素） */
+  y: number;
+  /** 原图宽（输入像素） */
+  imageWidth: number;
+  /** 原图高（输入像素） */
+  imageHeight: number;
+  /** 输出相对输入的放大倍数（Real-ESRGAN 为 4） */
+  scale: number;
+}
+
 export function trimTileOverlap(
   tile: ImageData,
-  overlap: number
-): ImageData {
+  overlap: number,
+  context?: TrimTileContext,
+): TrimmedTile {
   const { width, height, data } = tile;
 
+  // 无位置信息时退化为旧行为：四边各裁 overlap（调用方应尽量传 context）
+  let left = overlap;
+  let top = overlap;
+  let right = overlap;
+  let bottom = overlap;
+
+  if (context) {
+    const trim = overlap * context.scale;
+    // tile 在输入空间的尺寸（输出 tile 除以放大倍数）
+    const inputWidth = width / context.scale;
+    const inputHeight = height / context.scale;
+    left = context.x > 0 ? trim : 0;
+    top = context.y > 0 ? trim : 0;
+    right = context.x + inputWidth >= context.imageWidth ? 0 : trim;
+    bottom = context.y + inputHeight >= context.imageHeight ? 0 : trim;
+  }
+
   // 计算保留区域
-  const startX = overlap;
-  const startY = overlap;
-  const endX = width - overlap;
-  const endY = height - overlap;
+  const startX = left;
+  const startY = top;
+  const endX = width - right;
+  const endY = height - bottom;
 
   const cleanWidth = endX - startX;
   const cleanHeight = endY - startY;
+
+  // 防御：裁剪量异常时返回原 tile，避免 ImageData 构造抛错
+  if (cleanWidth <= 0 || cleanHeight <= 0) {
+    return { data: tile, offsetX: 0, offsetY: 0 };
+  }
 
   // 创建新的 ImageData
   const cleanData = new Uint8ClampedArray(cleanWidth * cleanHeight * 4);
@@ -160,5 +209,9 @@ export function trimTileOverlap(
     }
   }
 
-  return new ImageData(cleanData, cleanWidth, cleanHeight);
+  return {
+    data: new ImageData(cleanData, cleanWidth, cleanHeight),
+    offsetX: startX,
+    offsetY: startY,
+  };
 }

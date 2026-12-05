@@ -67,10 +67,13 @@ git push -u origin main
 ```
 Project name: onnx-apps (或自定义)
 Production branch: main
-Build command: pnpm run build
+Build command: pnpm install --ignore-scripts && pnpm run build
 Build output directory: dist
 Root directory: (留空)
 ```
+
+> 构建命令必须带 `--ignore-scripts`：`onnxruntime-node@1.21.0` 的 postinstall
+> 下载 404，会导致 `pnpm install` 失败、构建无法开始（该包浏览器构建不需要）。
 
 **环境变量（Environment Variables）：**
 
@@ -88,7 +91,7 @@ VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main
 
 点击 **Save and Deploy**，Cloudflare Pages 会：
 1. 克隆你的代码
-2. 运行 `pnpm install` 安装依赖
+2. 运行 `pnpm install --ignore-scripts` 安装依赖
 3. 运行 `pnpm run build` 构建
 4. 将 `dist/` 目录部署到 CDN
 

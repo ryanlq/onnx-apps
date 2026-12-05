@@ -7,6 +7,8 @@
  */
 
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
+import { getModelUrls } from "../config/deployment";
+import { withModelScopeFallback } from "../utils/transformersRemote";
 import { AutoTokenizer, env } from "@huggingface/transformers";
 
 // 配置 transformers.js 使用本地模型
@@ -45,11 +47,13 @@ export async function initializeBGEModel(): Promise<void> {
         error,
       );
 
-      // 如果本地加载失败，尝试从网络加载
+      // 如果本地加载失败，尝试从网络加载（HF 主通道失败时自动切换 ModelScope）
       console.log("[BGE Adapter] 正在从网络加载 tokenizer...");
       try {
-        tokenizer = await AutoTokenizer.from_pretrained(
-          "Xenova/bge-small-zh-v1.5",
+        tokenizer = await withModelScopeFallback((revision) =>
+          AutoTokenizer.from_pretrained("Xenova/bge-small-zh-v1.5", {
+            revision,
+          }),
         );
         console.log("[BGE Adapter] ✅ Tokenizer 加载完成");
       } catch (networkError) {
@@ -65,13 +69,11 @@ export async function initializeBGEModel(): Promise<void> {
 
     manager = ONNXWorkerManager.getInstance();
 
-    // 使用用户指定的模型
-    const modelUrl =
-      "https://huggingface.co/ryanli123/onnx/resolve/main/bge-small-zh-v1.5/model_int8.ort";
-    // const modelUrl =
-    //   "https://www.modelscope.cn/models/Xenova/bge-small-zh-v1.5/resolve/master/onnx/model_int8.onnx";
+    // 模型地址统一走 getModelUrls：HF 主通道 + ModelScope 备用通道
+    // （Xenova/bge-small-zh-v1.5 在 ModelScope 上有已验证的等价文件）
+    const modelUrls = getModelUrls("bge-small-zh-v1.5/model_int8.ort");
     console.log("[BGE Adapter] 正在加载 ONNX 模型...");
-    await manager.loadModel("bge", modelUrl);
+    await manager.loadModel("bge", modelUrls);
 
     modelLoaded = true;
     console.log("[BGE Adapter] ✅ 模型加载完成");

@@ -8,7 +8,7 @@ import React, { useState, useRef, useEffect } from "react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
 import AppHeader from "../components/AppHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
-import { getModelUrl } from "../config/deployment";
+import { getModelUrls } from "../config/deployment";
 import "./RMBGApp.css";
 import { ToastContainer, toast } from "react-toastify";
 
@@ -187,10 +187,10 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
         // 加载模型（如果尚未加载）
         if (!manager.isModelLoaded("rmbg")) {
           console.log("[RMBGWorkerApp] 加载 RMBG 模型...");
-          const modelUrl = getModelUrl("rmbg_quantized.ort");
-          console.log("[RMBGWorkerApp] 模型 URL:", modelUrl);
+          const modelUrls = getModelUrls("rmbg_quantized.ort");
+          console.log("[RMBGWorkerApp] 模型 URL:", modelUrls);
 
-          await manager.loadModel("rmbg", modelUrl, {
+          await manager.loadModel("rmbg", modelUrls, {
             onProgress: (progress) => {
               // 更新 toast 显示进度
               toast.update(loadingToast, {

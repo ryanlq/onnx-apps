@@ -9,7 +9,7 @@ import { ToastContainer, toast } from "react-toastify";
 import AppHeader from "../components/AppHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
-import { getModelUrl } from "../config/deployment";
+import { getModelUrls } from "../config/deployment";
 import "./AppCommon.css";
 import "./MIGANApp.css";
 
@@ -73,10 +73,10 @@ export default function MIGANAppSimple({ onBack }: MIGANAppSimpleProps) {
 
         if (!mgr.isModelLoaded("migan")) {
           console.log("[MIGANApp] 加载 MI-GAN 模型...");
-          const modelUrl = getModelUrl("migan_pipeline_v2.ort");
-          console.log("[MIGANApp] 模型 URL:", modelUrl);
+          const modelUrls = getModelUrls("migan_pipeline_v2.ort");
+          console.log("[MIGANApp] 模型 URL:", modelUrls);
 
-          await mgr.loadModel("migan", modelUrl, {
+          await mgr.loadModel("migan", modelUrls, {
             onProgress: (progress) => {
               // 更新 toast 显示进度
               toast.update(loadingToast, {

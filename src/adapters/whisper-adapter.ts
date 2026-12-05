@@ -5,6 +5,8 @@
  */
 
 // 延迟导入，确保配置已加载
+import { withModelScopeFallback } from "../utils/transformersRemote";
+
 let transformersModule: any = null;
 let envInitialized = false;
 
@@ -104,23 +106,26 @@ export async function transcribe(
       transcriberInstance = null;
     }
 
-    // 创建新的 pipeline 实例
+    // 创建新的 pipeline 实例（HF 主通道失败时自动切换 ModelScope 重试；
+    // ModelScope 上同名 Xenova 仓库已验证存在，分支为 master）
     if (!transcriberInstance) {
-      transcriberInstance = await pipeline(
-        'automatic-speech-recognition',
-        model,
-        {
-          quantized,
-          progress_callback: (data: any) => {
-            if (data.status === 'downloading' && onProgress) {
-              onProgress(data.progress, data.file);
-            } else if (data.status === 'loading' && onProgress) {
-              onProgress(data.progress, data.file);
-            }
-          },
-          // 对于 medium 模型，使用 no_attentions 版本避免内存溢出
-          revision: model.includes('whisper-medium') ? 'no_attentions' : 'main'
-        }
+      transcriberInstance = await withModelScopeFallback((revision) =>
+        pipeline(
+          'automatic-speech-recognition',
+          model,
+          {
+            quantized,
+            progress_callback: (data: any) => {
+              if (data.status === 'downloading' && onProgress) {
+                onProgress(data.progress, data.file);
+              } else if (data.status === 'loading' && onProgress) {
+                onProgress(data.progress, data.file);
+              }
+            },
+            // 对于 medium 模型，使用 no_attentions 版本避免内存溢出
+            revision: model.includes('whisper-medium') ? 'no_attentions' : revision
+          }
+        ),
       );
 
       currentModel = model;

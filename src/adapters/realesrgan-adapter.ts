@@ -6,6 +6,7 @@
  */
 
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
+import { getModelUrls } from "../config/deployment";
 import PQueue from "p-queue";
 import {
   tileImage,
@@ -78,6 +79,8 @@ async function processTile(
   },
   manager: ONNXWorkerManager,
   overlap: number,
+  imageWidth: number,
+  imageHeight: number,
 ): Promise<{
   data: ImageData;
   x: number;
@@ -111,13 +114,18 @@ async function processTile(
   const imageData = postprocessOutput(outputData, outputWidth, outputHeight);
 
   // 裁剪 overlap 区域（只保留中心干净区域）
-  const cleanData = trimTileOverlap(imageData, overlap);
+  // overlap 是输入空间的 16px，输出 tile 是 4 倍放大，因此内侧边裁 64px、
+  // 贴着原图边缘的外侧边裁 0；裁剪后的干净区域在输出 tile 内的偏移由
+  // trimTileOverlap 返回，拼接时必须加上，否则整图会向左上移位
+  const { data: cleanData, offsetX, offsetY } = trimTileOverlap(
+    imageData,
+    overlap,
+    { x: tile.x, y: tile.y, imageWidth, imageHeight, scale: 4 },
+  );
 
-  // 计算输出坐标（4x 放大，不需要再加 overlap）
-  // 因为裁剪后的 cleanData 已经是去掉 overlap 的干净区域
-  // 直接按照 tile 的原始位置放大 4 倍即可
-  const outputX = tile.x * 4;
-  const outputY = tile.y * 4;
+  // 计算输出坐标：tile 原点放大 4 倍，再加裁剪掉的左/上偏移
+  const outputX = tile.x * 4 + offsetX;
+  const outputY = tile.y * 4 + offsetY;
   const cleanWidth = cleanData.width;
   const cleanHeight = cleanData.height;
 
@@ -186,11 +194,13 @@ export default async function enhance(
     // 3. 初始化 ONNX Worker
     console.time("initialization");
     const manager = ONNXWorkerManager.getInstance();
-    const defaultModelUrl =
-      "https://huggingface.co/ryanli123/onnx/resolve/main/RealESR_Gx4_fp16.ort";
-    const finalModelUrl = options.modelUrl || defaultModelUrl;
+    // 模型地址统一走 getModelUrls（HF 主通道 + ModelScope 备用通道）；
+    // options.modelUrl 显式指定时优先使用它
+    const modelUrls = options.modelUrl
+      ? [options.modelUrl]
+      : getModelUrls("RealESR_Gx4_fp16.ort");
 
-    await manager.loadModel("realesrgan", finalModelUrl);
+    await manager.loadModel("realesrgan", modelUrls);
     console.timeEnd("initialization");
 
     // 4. 计算切片参数
@@ -242,7 +252,13 @@ export default async function enhance(
         );
 
         // 处理当前 tile
-        const result = await processTile(tile, manager, config.overlap);
+        const result = await processTile(
+          tile,
+          manager,
+          config.overlap,
+          img.width,
+          img.height,
+        );
 
         const elapsed = Date.now() - startTime;
         console.log(
