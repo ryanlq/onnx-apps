@@ -47,7 +47,7 @@ const MS_MODEL_OVERRIDES: Record<string, string> = {
   "migan_pipeline_v2.ort":
     "https://modelscope.cn/models/RuidaL/ledtools-inpaint-migan/resolve/master/migan_pipeline_v2.onnx",
   "RealESR_Gx4_fp16.ort":
-    "https://modelscope.cn/models/starwhisper9/Real-ESRGAN-onnx/resolve/master/RealESRGAN_x4plus.onnx",
+    "https://www.modelscope.cn/models/ryanli999/RealESR/file/view/master/RealESR_Gx4_fp16.ort",
 };
 
 /**
