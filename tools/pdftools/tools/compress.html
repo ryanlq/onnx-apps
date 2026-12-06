@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 压缩 - 扫描件瘦身，体积大幅减小，本地处理 - PDF 工坊</title>
+<meta name="description" content="免费在线压缩 PDF：把扫描件、图片型 PDF 重新压缩成更小的文件，可选压缩强度和目标体积。浏览器本地处理，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 压缩 PDF</div>
+  <h1 class="tool-title">压缩 PDF</h1>
+  <p class="tool-desc">把扫描件、拍照转的 PDF 重新编码，体积通常能减掉 80% 以上。可以按压缩强度选，也可以直接指定目标体积。压缩在您的浏览器里完成，文件不上传。</p>
+  <div class="notice"><b>隐私：</b>整份文件只在本机内存里解码和重编码，不会离开电脑，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4a4 4 0 0 1-4 4H3"/><path d="M16 3v4a4 4 0 0 0 4 4h1"/><path d="M8 21v-4a4 4 0 0 0-4-4H3"/><path d="M16 21v-4a4 4 0 0 1 4-4h1"/></svg>
+      </div>
+      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">扫描件、拍照文档效果最明显</div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="filebar">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+        <span class="spacer"></span>
+        <button class="small" id="btnChange">换一个文件</button>
+      </div>
+
+      <div class="warn-box hidden" id="textWarn">
+        <b>注意：这个 PDF 带文字层</b>（能搜索、能复制）。压缩会把每页转成图片，压缩后文字将无法再查找或复制。
+        如果文件里主要是文字而不是扫描图片，压缩收益可能很小。需要保留文字的话，建议先用
+        <a href="pdftotext.html">提取文字</a> 备份，或等“保留文字层”的压缩模式。
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <label class="field">压缩强度
+          <select id="level">
+            <option value="light">轻度 · 清晰优先</option>
+            <option value="standard" selected>标准 · 推荐</option>
+            <option value="strong">强力 · 体积优先</option>
+            <option value="target">指定目标体积</option>
+          </select>
+        </label>
+        <label class="field hidden" id="targetRow">目标不超过
+          <input type="number" id="targetKB" value="500" min="20" step="50" style="width:100px"> KB
+        </label>
+        <label class="field"><input type="checkbox" id="gray"> 转灰度（再省 20–30%）</label>
+      </div>
+
+      <div class="btn-row">
+        <button class="primary" id="btnRun">开始压缩</button>
+        <button class="small hidden" id="btnStop">停止</button>
+      </div>
+
+      <div class="hidden" id="progWrap">
+        <div class="prog-bar"><i id="progBar"></i></div>
+        <div class="prog-text" id="progText"></div>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <div class="card hidden" id="resultCard">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">压缩结果</h2>
+      <span class="row" style="gap:8px">
+        <button class="primary" id="btnDl">下载压缩版</button>
+      </span>
+    </div>
+    <p class="hint" id="resultHint"></p>
+    <div class="size-compare" id="sizeCompare"></div>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="../assets/tools/compress.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 元数据 - 查看与清除，本地处理 - PDF 工坊</title>
+<meta name="description" content="免费在线查看和清除 PDF 元数据：作者、标题、创建工具等隐藏信息一键去除，保护隐私。浏览器本地处理，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 元数据</div>
+  <h1 class="tool-title">元数据查看与清除</h1>
+  <p class="tool-desc">查看 PDF 内嵌的隐藏信息（标题、作者、创建工具、日期等），可一键全部清除后下载，也可逐项编辑。分享文件前清掉隐私信息。</p>
+  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="17" r="3"/></svg>
+      </div>
+      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">读取后展示全部元数据字段</div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="filebar">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+        <span class="spacer"></span>
+        <button class="small" id="btnChange">换一个文件</button>
+      </div>
+
+      <h2 style="margin:6px 0 10px;font-size:15px">元数据字段</h2>
+      <table class="table" id="metaTable" style="margin-bottom:16px"></table>
+
+      <div class="btn-row">
+        <button class="primary" id="btnClear">清除全部并下载</button>
+        <button id="btnSave">保存修改并下载</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="../assets/tools/metadata.js"></script>
+</body>
+</html>

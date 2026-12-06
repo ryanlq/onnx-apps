@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合并 PDF - 多个 PDF 合成一个，本地处理不上传 - PDF 工坊</title>
+<meta name="description" content="免费在线合并 PDF：把多个 PDF 文件按顺序合并成一个，支持调整顺序。全部在浏览器本地完成，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 合并 PDF</div>
+  <h1 class="tool-title">合并 PDF</h1>
+  <p class="tool-desc">上传两个或更多 PDF，调整顺序后合成一个文件。页面按你排列的顺序拼接，原文件不会被修改。</p>
+  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone" data-multiple="1">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="13" height="15" rx="2"/><path d="M4 7v13a2 2 0 0 0 2 2h10"/></svg>
+      </div>
+      <div class="z-main">把 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">支持一次选多个文件，可重复添加</div>
+    </div>
+    <div class="hidden" id="listWrap">
+      <h2 style="margin:16px 0 10px">待合并文件（自上而下为最终顺序）</h2>
+      <div id="filelist"></div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" id="btnMerge" disabled>合并并下载</button>
+      <button id="btnClear" disabled>清空列表</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="../assets/tools/merge.js"></script>
+</body>
+</html>

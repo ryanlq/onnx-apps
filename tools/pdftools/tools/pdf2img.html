@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 转图片 - 导出 JPG/PNG/WebP，可调清晰度，本地处理 - PDF 工坊</title>
+<meta name="description" content="免费在线 PDF 转图片：把 PDF 每页导出为 JPG、PNG 或 WebP，可选 1x/2x/3x 清晰度，多页自动打包 ZIP。浏览器本地处理，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / PDF 转图片</div>
+  <h1 class="tool-title">PDF 转图片</h1>
+  <p class="tool-desc">把 PDF 每一页渲染成图片导出。可选 JPG / PNG / WebP 与清晰度；多页自动打包为 ZIP，单页直接下载图片。</p>
+  <div class="notice"><b>隐私：</b>文件只在本机浏览器里渲染和编码，不上传、不经过服务器，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">逐页渲染导出，大文件请耐心等待</div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="filebar">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+        <span class="spacer"></span>
+        <button class="small" id="btnChange">换一个文件</button>
+      </div>
+
+      <div class="row">
+        <label class="field">输出格式
+          <select id="format">
+            <option value="image/jpeg" selected>JPG（体积小）</option>
+            <option value="image/png">PNG（无损）</option>
+            <option value="image/webp">WebP（更小）</option>
+          </select>
+        </label>
+        <label class="field">清晰度
+          <select id="scale">
+            <option value="1">1x（约 96dpi，快速预览）</option>
+            <option value="2" selected>2x（约 144dpi，推荐）</option>
+            <option value="3">3x（约 216dpi，高清）</option>
+          </select>
+        </label>
+        <label class="field" id="qualityRow">质量
+          <select id="quality">
+            <option value="0.8">标准</option>
+            <option value="0.92" selected>高</option>
+            <option value="0.98">最高</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button class="primary" id="btnConvert">转换为图片并下载</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script src="../vendor/jszip.min.js"></script>
+<script type="module" src="../assets/tools/pdf2img.js"></script>
+</body>
+</html>

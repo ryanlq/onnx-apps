@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF N-up 拼版 - 多页合一页打印，本地处理 - PDF 工坊</title>
+<meta name="description" content="免费在线 PDF 拼版（N-up）：把 2、4、9 页合并到一张纸上，节省纸张，支持页边距。浏览器本地处理，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / N-up 拼版</div>
+  <h1 class="tool-title">N-up 拼版</h1>
+  <p class="tool-desc">把多页 PDF 按网格合并到一页纸上（2-up / 4-up / 9-up / 16-up），打印省纸。每页内容按比例缩放、带页边距，新页面尺寸等于原页面尺寸。</p>
+  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+      </div>
+      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">页面先渲染为图再拼版，保证每页完整还原</div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="filebar">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+        <span class="spacer"></span>
+        <button class="small" id="btnChange">换一个文件</button>
+      </div>
+
+      <div class="row">
+        <label class="field">每张纸放
+          <select id="n">
+            <option value="2">2 页（1×2 竖排）</option>
+            <option value="4" selected>4 页（2×2）</option>
+            <option value="9">9 页（3×3）</option>
+            <option value="16">16 页（4×4）</option>
+          </select>
+        </label>
+        <label class="field">格间留白
+          <select id="gap">
+            <option value="0">无</option>
+            <option value="10" selected>窄</option>
+            <option value="24">宽</option>
+          </select>
+        </label>
+        <label class="field">外加页边距
+          <select id="margin">
+            <option value="0">无</option>
+            <option value="18" selected>适中</option>
+            <option value="36">宽</option>
+          </select>
+        </label>
+        <label class="field">渲染清晰度
+          <select id="dpi">
+            <option value="1.5">1.5x（快）</option>
+            <option value="2" selected>2x（推荐）</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="hint" style="font-size:12.5px;color:var(--muted);margin-top:8px">说明：拼版页面为图像式（每页渲染成高清图贴入），文字不可再选中，但打印清晰度足够。</div>
+
+      <div class="btn-row">
+        <button class="primary" id="btnApply">生成拼版并下载</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="../assets/tools/nup.js"></script>
+</body>
+</html>

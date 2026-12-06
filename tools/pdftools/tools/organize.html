@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 页面重排 - 拖拽调整页面顺序，本地处理 - PDF 工坊</title>
+<meta name="description" content="免费在线重排 PDF 页面：拖拽缩略图调整顺序，按新顺序导出。浏览器本地处理，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 页面重排</div>
+  <h1 class="tool-title">页面重排</h1>
+  <p class="tool-desc">拖动缩略图调整页面顺序，右上角数字显示当前顺序。排好后点按钮按新顺序导出。</p>
+  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </div>
+      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">读取后直接拖动缩略图排序</div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="filebar">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+        <span class="spacer"></span>
+        <button class="small" id="btnChange">换一个文件</button>
+      </div>
+
+      <div class="row" style="justify-content:space-between">
+        <div class="hint" style="font-size:13px;color:var(--muted)">拖动缩略图可调整顺序；点击「重置」恢复原始顺序</div>
+        <button class="small" id="btnReset">重置顺序</button>
+      </div>
+
+      <div class="thumbs" id="thumbs"></div>
+
+      <div class="btn-row">
+        <button class="primary" id="btnApply">按当前顺序导出</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</main>
+<script src="../vendor/pdf-lib.min.js"></script>
+<script type="module" src="../assets/tools/organize.js"></script>
+</body>
+</html>

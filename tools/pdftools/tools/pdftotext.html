@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 提取文字 - 转成 TXT 下载，本地处理 - PDF 工坊</title>
+<meta name="description" content="免费在线提取 PDF 文字：把 PDF 里的文字内容提取为纯文本 TXT 下载，无需重新排版。浏览器本地处理，文件不上传。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="page">
+  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 提取文字</div>
+  <h1 class="tool-title">PDF 提取文字</h1>
+  <p class="tool-desc">把 PDF 里的文字层提取为纯文本（.txt）下载。适合复制受限的文档、论文摘录、批量整理资料。注意：扫描件（图片型 PDF）没有文字层，需要 <a href="ocr.html">OCR 工具</a>。</p>
+  <div class="notice"><b>隐私：</b>文件只在本机浏览器里读取和解析，不上传、不经过服务器，断网也能用。</div>
+
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div class="z-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg>
+      </div>
+      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub">提取文字层内容，保留换行</div>
+    </div>
+
+    <div class="hidden" id="panel">
+      <div class="filebar">
+        <span class="fname" id="fname"></span>
+        <span class="fmeta" id="fmeta"></span>
+        <span class="spacer"></span>
+        <button class="small" id="btnChange">换一个文件</button>
+      </div>
+
+      <h2 style="margin:6px 0 8px;font-size:15px">预览（前 1500 字）</h2>
+      <pre id="preview" style="background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:13px;max-height:220px;overflow:auto;white-space:pre-wrap;line-height:1.7;max-width:100%"></pre>
+
+      <div class="btn-row">
+        <button class="primary" id="btnDl">下载 TXT</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+</main>
+<script type="module" src="../assets/tools/pdftotext.js"></script>
+</body>
+</html>
