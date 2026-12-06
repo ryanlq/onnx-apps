@@ -43,11 +43,11 @@ const MS_MODEL_OVERRIDES: Record<string, string> = {
   "bge-small-zh-v1.5/model_int8.ort":
     "https://modelscope.cn/models/Xenova/bge-small-zh-v1.5/resolve/master/onnx/model_int8.onnx",
   "rmbg_quantized.ort":
-    "https://www.modelscope.cn/models/ryanli999/rmbg-1.4/file/view/master/rmbg_quantized.ort",
+    "https://www.modelscope.cn/models/ryanli999/rmbg-1.4/resolve/master/rmbg_quantized.ort",
   "migan_pipeline_v2.ort":
-    "https://www.modelscope.cn/models/ryanli999/migan-v2/file/view/master/migan_pipeline_v2.ort",
+    "https://www.modelscope.cn/models/ryanli999/migan-v2/resolve/master/migan_pipeline_v2.ort",
   "RealESR_Gx4_fp16.ort":
-    "https://www.modelscope.cn/models/ryanli999/RealESR/file/view/master/RealESR_Gx4_fp16.ort",
+    "https://www.modelscope.cn/models/ryanli999/RealESR/resolve/master/RealESR_Gx4_fp16.ort",
 };
 
 /**
