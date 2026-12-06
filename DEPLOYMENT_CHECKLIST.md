@@ -9,10 +9,12 @@
 ### ✅ 必要文件已就绪
 
 ```
-✅ package.json          - 项目配置
-✅ vite.config.ts        - Vite 构建配置
-✅ tsconfig.json         - TypeScript 配置
-✅ public/_headers       - COOP/COEP 头部配置
+✅ index.html            - 枢纽首页（静态）
+✅ tools/onnx/package.json - ONNX SPA 项目配置
+✅ tools/onnx/vite.config.ts - Vite 构建配置（base /onnx/）
+✅ tools/onnx/tsconfig.json - TypeScript 配置
+✅ tools/pdftools/        - PDF 工具箱（纯静态，21 个工具）
+✅ scripts/build-site.sh  - 构建脚本（生成 dist/ 与 dist/_headers，COOP/COEP 仅 /onnx/*）
 ✅ .gitignore            - Git 忽略规则
 ✅ DEPLOY.md             - 快速部署指南
 ✅ CLOUDFLARE_PAGES_DEPLOYMENT.md - 完整部署文档
@@ -22,19 +24,17 @@
 
 ```bash
 # 验证构建
-pnpm run build
+bash scripts/build-site.sh
 
 # 检查构建产物
 ls dist/
 ```
 
 应该包含：
-- `index.html`
-- `assets/worker-*.js`
-- `assets/onnxruntime-*.js`
-- `assets/onnxruntime-worker-*.js`
-- `assets/ort-wasm-*.wasm`
-- 其他资源文件
+- `index.html`（枢纽首页）
+- `_headers`（COOP/COEP 仅 `/onnx/*`）
+- `onnx/`（AI 工具：`index.html`、`assets/worker-*.js`、`assets/onnxruntime-*.js`、`assets/onnxruntime-worker-*.js`、`assets/ort-wasm-*.wasm`……）
+- `pdftools/`（PDF 工坊：`index.html`、`tools/`、`assets/`、`vendor/`）
 
 ### ✅ Git 依赖配置
 
@@ -83,7 +83,7 @@ git push -u origin main
 4. 选择仓库：`onnx-apps`
 5. 配置：
    - **Production branch**: `main`
-   - **Build command**: `pnpm run build`
+   - **Build command**: `bash scripts/build-site.sh`
    - **Build output directory**: `dist`
    - **Root directory**: (留空)
 6. 添加环境变量：
@@ -118,9 +118,9 @@ git push -u origin main
 ```bash
 cd E:/代码/onnx-web-package-test/onnx-apps
 
-# 清理并构建
+# 清理并构建整个站点
 rm -rf dist
-pnpm run build
+bash scripts/build-site.sh
 
 # 验证 dist 目录
 ls dist/
@@ -160,10 +160,10 @@ VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main
 
 ### COOP/COEP 头部
 
-`public/_headers` 文件已配置：
+`scripts/build-site.sh` 生成的 `dist/_headers` 已配置（只作用于 `/onnx/*`）：
 
 ```
-/*
+/onnx/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
@@ -171,8 +171,8 @@ VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main
 
 ### 构建配置
 
-- **框架**：React + Vite
-- **构建命令**：`pnpm run build`
+- **框架**：React + Vite（ONNX SPA）+ 纯静态 PDF 工具箱
+- **构建命令**：`bash scripts/build-site.sh`
 - **输出目录**：`dist`
 - **Node 版本**：自动检测
 
@@ -286,8 +286,8 @@ VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main
 ### Q4: COOP/COEP 错误？
 
 **A**: 确保：
-1. `public/_headers` 文件存在
-2. 文件内容包含 COOP/COEP 配置
+1. `dist/_headers` 文件存在（由 `scripts/build-site.sh` 生成）
+2. 文件内容包含 COOP/COEP 配置（作用于 `/onnx/*`）
 3. 文件已部署到 `dist/` 目录
 
 ---

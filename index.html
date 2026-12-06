@@ -1,19 +1,107 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- 重要：为 ONNXRuntime Web 和 SharedArrayBuffer 启用必要的头部 -->
-    <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin">
-    <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp">
-
-    <title>ONNX Web 应用集合</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>indie 工具箱 | 免费在线去背景、图像修复、图像增强、语音转文字、小说去水、PDF 工具</title>
+<meta name="description" content="免费在线工具箱：图片一键去背景、图像修复、图像超分辨率增强、语音转文字、AI 小说去水，还有 21 个本地 PDF 工具：合并、拆分、压缩、OCR……全部在浏览器本地运行，图片、音频和文件不上传。">
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #f5f7fa; color: #111827; }
+  a { color: #2563eb; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid #e5e7eb; }
+  header .wrap { display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+  .brand { font-weight: 800; font-size: 18px; color: #111827; text-decoration: none; }
+  .badge { margin-left: auto; font-size: 12px; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .hero { padding: 44px 0 8px; }
+  .hero h1 { font-size: 30px; margin: 0 0 12px; }
+  .hero p { font-size: 16px; color: #4b5563; line-height: 1.7; margin: 0; }
+  .section-label { font-size: 13px; font-weight: 700; color: #6b7280; margin: 32px 0 14px; }
+  .collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card { display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; text-decoration: none; color: #111827; }
+  .card:hover { border-color: #2563eb; }
+  .card h2 { font-size: 20px; margin: 0 0 8px; }
+  .card p { font-size: 14px; color: #4b5563; line-height: 1.7; margin: 0 0 12px; }
+  .card .go { font-size: 14px; font-weight: 700; color: #2563eb; }
+  .tool-list { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px 24px 20px; }
+  .tool-list h3 { font-size: 16px; margin: 16px 0 8px; }
+  .tool-list ul { margin: 0; padding-left: 20px; columns: 2; column-gap: 40px; }
+  .tool-list li { font-size: 14px; line-height: 2; break-inside: avoid; }
+  .tool-list li a { text-decoration: none; }
+  .tool-list li a:hover { text-decoration: underline; }
+  footer { padding: 36px 0; font-size: 13px; color: #6b7280; }
+  @media (max-width: 560px) { .badge { display: none; } .tool-list ul { columns: 1; } }
+</style>
 </head>
 <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">indie 工具箱</a>
+    <span class="badge">✓ 全部在浏览器本地运行，不上传</span>
+  </div>
+</header>
 
+<main class="wrap">
+  <section class="hero">
+    <h1>免费在线工具箱</h1>
+    <p>图片一键去背景、图像修复、图像超分辨率增强、语音转文字、AI 小说去水，还有 21 个本地 PDF 工具：合并、拆分、压缩、OCR……全部在浏览器本地运行，图片、音频和文件不上传服务器。</p>
+  </section>
+
+  <div class="section-label">工具合集</div>
+  <div class="collections">
+    <a class="card" href="/onnx/">
+      <h2>AI 工具</h2>
+      <p>一键去背景、图像修复、图像增强、语音识别、去水阅读。基于 ONNX Runtime Web，模型在浏览器里本地推理。</p>
+      <span class="go">进入 AI 工具 →</span>
+    </a>
+    <a class="card" href="/pdftools/">
+      <h2>PDF 工坊</h2>
+      <p>21 个 PDF 工具：合并、拆分、旋转、删页、提取、重排、OCR 识别、图片转 PDF、压缩、加水印。纯前端，文件不出本机。</p>
+      <span class="go">进入 PDF 工坊 →</span>
+    </a>
+  </div>
+
+  <div class="section-label">全部工具</div>
+  <div class="tool-list">
+    <h3>AI 工具</h3>
+    <ul>
+      <li><a href="/onnx/">一键去背景</a> —— 智能移除图片背景</li>
+      <li><a href="/onnx/">图像修复</a> —— 涂抹遮挡，一键补全</li>
+      <li><a href="/onnx/">图像增强</a> —— 超分辨率放大，提升清晰度</li>
+      <li><a href="/onnx/">去水阅读</a> —— AI 小说去水，提取核心情节</li>
+      <li><a href="/onnx/">语音识别</a> —— Whisper 语音转文字</li>
+    </ul>
+    <h3>PDF 工坊</h3>
+    <ul>
+      <li><a href="/pdftools/tools/merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
+      <li><a href="/pdftools/tools/split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+      <li><a href="/pdftools/tools/rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
+      <li><a href="/pdftools/tools/delete.html">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
+      <li><a href="/pdftools/tools/extract.html">提取 PDF 页面</a> —— 按范围导出指定页</li>
+      <li><a href="/pdftools/tools/organize.html">PDF 页面重排</a> —— 拖拽调整顺序</li>
+      <li><a href="/pdftools/tools/crop.html">PDF 页面裁剪</a> —— 四边裁掉留白</li>
+      <li><a href="/pdftools/tools/nup.html">PDF N-up 拼版</a> —— 多页合一页打印</li>
+      <li><a href="/pdftools/tools/grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+      <li><a href="/pdftools/tools/watermark.html">PDF 加水印</a> —— 文字或图片水印</li>
+      <li><a href="/pdftools/tools/pagenum.html">PDF 添加页码</a> —— 位置格式可选</li>
+      <li><a href="/pdftools/tools/metadata.html">PDF 元数据</a> —— 查看与清除</li>
+      <li><a href="/pdftools/tools/compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
+      <li><a href="/pdftools/tools/img2pdf.html">图片转 PDF</a> —— JPG/PNG/WebP 转 PDF</li>
+      <li><a href="/pdftools/tools/imgcompress.html">图片压缩</a> —— 批量压缩 JPG/PNG/WebP，可选目标体积</li>
+      <li><a href="/pdftools/tools/pdf2img.html">PDF 转图片</a> —— 导出 JPG/PNG/WebP</li>
+      <li><a href="/pdftools/tools/extractimg.html">提取 PDF 图片</a> —— 导出内嵌图片</li>
+      <li><a href="/pdftools/tools/pdftotext.html">PDF 提取文字</a> —— 转成 TXT 下载</li>
+      <li><a href="/pdftools/tools/ocr.html">OCR 文字识别</a> —— 扫描件转文字，本地识别</li>
+      <li><a href="/pdftools/tools/scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
+      <li><a href="/pdftools/tools/compare.html">PDF 对比</a> —— 两个 PDF 逐页并排比较</li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">indie 工具箱 —— 免费在线工具，全部在浏览器本地运行，文件不上传。</div>
+</footer>
 </body>
 </html>

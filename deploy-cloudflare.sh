@@ -26,7 +26,8 @@ fi
 # 确保构建通过
 echo ""
 echo "🔨 正在构建..."
-pnpm run build
+# 构建整个站点（枢纽首页 + ONNX SPA + PDF 工具箱）
+bash scripts/build-site.sh
 
 if [ $? -ne 0 ]; then
     echo "❌ 构建失败，请修复错误后重试"
@@ -48,9 +49,10 @@ echo ""
 
 # 显示必要文件
 echo "✅ 必要文件检查："
-[ -f "dist/index.html" ] && echo "  ✓ index.html" || echo "  ✗ index.html 缺失"
-[ -f "dist/assets/worker-Dkh-YTfp.js" ] && echo "  ✓ worker.js" || echo "  ✗ worker.js 缺失"
-[ -f "public/_headers" ] && echo "  ✓ _headers" || echo "  ✗ _headers 缺失"
+[ -f "dist/index.html" ] && echo "  ✓ dist/index.html（枢纽首页）" || echo "  ✗ dist/index.html 缺失"
+[ -f "dist/onnx/index.html" ] && echo "  ✓ dist/onnx/index.html（AI 工具）" || echo "  ✗ dist/onnx/index.html 缺失"
+[ -f "dist/pdftools/index.html" ] && echo "  ✓ dist/pdftools/index.html（PDF 工坊）" || echo "  ✗ dist/pdftools/index.html 缺失"
+[ -f "dist/_headers" ] && echo "  ✓ dist/_headers" || echo "  ✗ dist/_headers 缺失"
 echo ""
 
 # Git 配置检查
@@ -70,7 +72,7 @@ echo "  2. 访问 https://dash.cloudflare.com/"
 echo "  3. 选择 Workers & Pages → Create application"
 echo "  4. 连接 GitHub 仓库"
 echo "  5. 配置构建设置："
-echo "     - Build command: pnpm run build"
+echo "     - Build command: bash scripts/build-site.sh"
 echo "     - Build output: dist"
 echo "     - Environment: NODE_ENV=production"
 echo "     - Environment: VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main"

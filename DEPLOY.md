@@ -1,5 +1,25 @@
 # 🚀 快速部署到 Cloudflare Pages
 
+## 项目结构（平级工具集）
+
+```
+.
+├── index.html            # 枢纽首页（静态）
+├── tools/
+│   ├── onnx/             # ONNX SPA（Vite + React 19 + TS，部署在 /onnx/）
+│   └── pdftools/         # PDF 工具箱（纯静态，21 个工具）
+├── scripts/
+│   └── build-site.sh     # 组装 dist/ 的构建脚本
+```
+
+构建产物 `dist/` = 枢纽首页 + `onnx/` + `pdftools/` + `_headers`
+（COOP/COEP 只作用于 `/onnx/*`，由构建脚本生成）。
+
+> 例外：仓库根目录的 `public/bge-small-zh-v1.5/model_int8.ort`（24MB）暂时留
+> 在原处，没有跟着搬进 `tools/onnx/public/`。BGE 模型运行时从 HF/ModelScope
+> 加载，本地这份目前用不上；它留在这里是因为文件推送通道传不了二进制大
+> 文件。以后用正常 git 提交做一次清理时可以删掉它（以及整个根 `public/`）。
+
 ## 方式 1：通过 GitHub 自动部署（推荐）
 
 ### 步骤 1：准备 Git 仓库
@@ -34,14 +54,22 @@ git push -u origin main
 ```
 Project name: onnx-apps
 Production branch: main
-Build command: pnpm install --ignore-scripts && pnpm run build
+Build command: bash scripts/build-site.sh
 Build output directory: dist
+Root directory: (留空)
 ```
 
-> 构建命令必须带 `--ignore-scripts`：`@huggingface/transformers 3.8.1` 依赖的
-> `onnxruntime-node@1.21.0` 其 postinstall 会下载预编译二进制，当前该地址
-> 404，导致 `pnpm install` 失败、构建无法开始。该包只在 Node 环境用得上，
-> 浏览器构建不需要它。`pnpm-lock.yaml` 已提交，依赖版本已锁定。
+> ⚠️ 构建命令必须改成 `bash scripts/build-site.sh`。旧命令
+> `pnpm install --ignore-scripts && pnpm run build` 只构建 ONNX SPA，
+> 会丢掉枢纽首页和 PDF 工具。
+>
+> 脚本内部会构建 ONNX SPA（`tools/onnx` 里 `pnpm install --ignore-scripts`
+> 仍需要：`@huggingface/transformers 3.8.1` 依赖的 `onnxruntime-node@1.21.0`
+> 其 postinstall 会下载预编译二进制，当前该地址 404，导致 `pnpm install`
+> 失败、构建无法开始。该包只在 Node 环境用得上，浏览器构建不需要它。
+> `pnpm-lock.yaml` 已提交，依赖版本已锁定。）
+> 脚本在本机没有 pnpm 时会直接用 `tools/onnx/node_modules/.bin/` 里的
+> tsc + vite 构建（与 `pnpm run build` 等价）。
 
 8. 添加环境变量：
 
@@ -81,12 +109,14 @@ VITE_MODEL_CHANNELS=hf,ms
 ### 步骤 1：构建
 
 ```bash
-# 构建生产版本
-pnpm run build
+# 构建整个站点（枢纽首页 + ONNX SPA + PDF 工具箱）
+bash scripts/build-site.sh
 
 # 检查构建产物
 ls dist/
 ```
+
+应该看到：`index.html`（枢纽首页）、`onnx/`、`pdftools/`、`_headers`。
 
 ### 步骤 2：上传
 
@@ -114,15 +144,18 @@ ls dist/
 
 ## 🔧 配置文件说明
 
-### `public/_headers`
+### `dist/_headers`（由 `scripts/build-site.sh` 生成）
 
-配置 COOP/COEP 头部以支持 `SharedArrayBuffer`：
+配置 COOP/COEP 头部以支持 `SharedArrayBuffer`，**只作用于 `/onnx/*`**：
 
 ```
-/*
+/onnx/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 ```
+
+枢纽首页和 PDF 工具不加 COOP/COEP（PDF 工具的全部资源均为同源，不受影响）。
+不要在 `tools/onnx/public/` 里再放一份 `_headers`——根 `_headers` 是唯一的来源。
 
 ### `wrangler.toml.example`
 

@@ -67,7 +67,8 @@ temp/
 nul
 
 # ========== 开发脚本和工具（不上传到公开仓库） ==========
-scripts/
+scripts/*
+!scripts/build-site.sh
 switch-dependency.js
 switch-dependency.sh
 wrangler.toml.example
@@ -112,9 +113,9 @@ $RECYCLE.BIN/
 .stylelintcache
 
 # ========== 本地模型文件（使用 Hugging Face 托管） ==========
-public/onnx-models/
-!public/onnx-models/.gitkeep
-public/test-env.html
+**/public/onnx-models/
+!**/public/onnx-models/.gitkeep
+**/public/test-env.html
 
 # ========== 必须保留的文件 ==========
 # public/_headers（Cloudflare Pages COOP/COEP 配置）

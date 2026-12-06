@@ -1,11 +1,26 @@
 # Cloudflare Pages 部署指南
 
+## 项目结构（平级工具集）
+
+```
+.
+├── index.html            # 枢纽首页（静态）
+├── tools/
+│   ├── onnx/             # ONNX SPA（Vite + React 19 + TS，部署在 /onnx/）
+│   └── pdftools/         # PDF 工具箱（纯静态，21 个工具）
+├── scripts/
+│   └── build-site.sh     # 组装 dist/ 的构建脚本
+```
+
+构建产物 `dist/` = 枢纽首页 + `onnx/` + `pdftools/` + `_headers`
+（COOP/COEP 只作用于 `/onnx/*`，由构建脚本生成）。
+
 ## 📋 部署前检查清单
 
 ### ✅ 已完成的配置
 
-- [x] 生产构建成功（`pnpm run build`）
-- [x] COOP/COEP 头部配置（`public/_headers`）
+- [x] 生产构建成功（`bash scripts/build-site.sh`）
+- [x] COOP/COEP 头部配置（`scripts/build-site.sh` 生成的 `dist/_headers`）
 - [x] Git 依赖配置（GitHub）
 - [x] 模型托管（Hugging Face）
 - [x] 环境变量配置（`.env`）
@@ -67,13 +82,16 @@ git push -u origin main
 ```
 Project name: onnx-apps (或自定义)
 Production branch: main
-Build command: pnpm install --ignore-scripts && pnpm run build
+Build command: bash scripts/build-site.sh
 Build output directory: dist
 Root directory: (留空)
 ```
 
-> 构建命令必须带 `--ignore-scripts`：`onnxruntime-node@1.21.0` 的 postinstall
-> 下载 404，会导致 `pnpm install` 失败、构建无法开始（该包浏览器构建不需要）。
+> ⚠️ 构建命令必须改成 `bash scripts/build-site.sh`。旧命令
+> `pnpm install --ignore-scripts && pnpm run build` 只构建 ONNX SPA，
+> 会丢掉枢纽首页和 PDF 工具。脚本内部构建 ONNX SPA 时仍会用
+> `pnpm install --ignore-scripts`（`onnxruntime-node@1.21.0` 的 postinstall
+> 下载 404，会导致 `pnpm install` 失败、构建无法开始；该包浏览器构建不需要）。
 
 **环境变量（Environment Variables）：**
 
@@ -91,9 +109,8 @@ VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main
 
 点击 **Save and Deploy**，Cloudflare Pages 会：
 1. 克隆你的代码
-2. 运行 `pnpm install --ignore-scripts` 安装依赖
-3. 运行 `pnpm run build` 构建
-4. 将 `dist/` 目录部署到 CDN
+2. 运行 `bash scripts/build-site.sh`（安装 ONNX SPA 依赖并构建、组装枢纽首页与 PDF 工具）
+3. 将 `dist/` 目录部署到 CDN
 
 #### 5. 验证部署
 
@@ -128,8 +145,8 @@ cd E:/代码/onnx-web-package-test/onnx-apps
 # 清理旧构建
 rm -rf dist
 
-# 构建
-pnpm run build
+# 构建整个站点（枢纽首页 + ONNX SPA + PDF 工具箱）
+bash scripts/build-site.sh
 
 # 验证 dist 目录存在
 ls dist
@@ -138,13 +155,21 @@ ls dist
 应该看到：
 ```
 dist/
-├── index.html
-├── assets/
-│   ├── worker-*.js
-│   ├── onnxruntime-*.js
-│   ├── onnxruntime-worker-*.js
-│   ├── ort-wasm-*.wasm
-│   └── ...
+├── index.html            # 枢纽首页
+├── _headers              # COOP/COEP 仅 /onnx/*
+├── onnx/
+│   ├── index.html
+│   └── assets/
+│       ├── worker-*.js
+│       ├── onnxruntime-*.js
+│       ├── onnxruntime-worker-*.js
+│       ├── ort-wasm-*.wasm
+│       └── ...
+└── pdftools/
+    ├── index.html
+    ├── tools/
+    ├── assets/
+    └── vendor/
 ```
 
 #### 2. 在 Cloudflare Pages 创建项目
@@ -270,10 +295,10 @@ NODE_ENV=production
 
 **解决方案**：
 
-确保 `public/_headers` 文件存在且包含：
+确保 `scripts/build-site.sh` 生成的 `dist/_headers` 存在且包含：
 
 ```
-/*
+/onnx/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 ```
@@ -310,9 +335,9 @@ VITE_MODEL_BASE_URL=https://huggingface.co/ryanli123/onnx/resolve/main
 
 **解决方案**：
 
-确保 `public/_headers` 中包含 WASM 缓存规则：
+确保 `dist/_headers` 中包含 WASM 缓存规则：
 ```
-/*.wasm
+/onnx/*.wasm
   Cache-Control: public, max-age=31536000, immutable
 ```
 
@@ -369,10 +394,10 @@ Cloudflare Pages 默认启用 HTTPS。
 
 ### 2. 设置 CSP（可选）
 
-在 `_headers` 中添加：
+在 `dist/_headers` 中添加（COOP/COEP 只给 `/onnx/*`，其他头部可按需放宽到全站）：
 
 ```
-/*
+/onnx/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff

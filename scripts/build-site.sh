@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# 组装工具站：把各平级工具集拼成一个 dist/，供 Cloudflare Pages 部署。
+#
+# 布局：
+#   index.html        -> dist/index.html            （枢纽首页，静态）
+#   tools/onnx/       -> dist/onnx/                 （ONNX SPA，Vite 构建）
+#   tools/pdftools/   -> dist/pdftools/             （PDF 工具箱，纯静态）
+#   dist/_headers     （本脚本生成；COOP/COEP 只作用于 /onnx/*）
+#
+# Cloudflare Pages 构建设置：
+#   Build command:         bash scripts/build-site.sh
+#   Build output directory: dist
+#   Root directory:        （留空，仓库根目录即站点根目录）
+#
+# 注意：构建命令不要再用 `pnpm install --ignore-scripts && pnpm run build`
+# （那是重组前的单 SPA 命令，只会构建 tools/onnx，丢掉枢纽首页和 PDF 工具）。
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+# ---- 1. 构建 ONNX SPA（tools/onnx）----
+if [ ! -d tools/onnx/node_modules ]; then
+  if command -v pnpm >/dev/null 2>&1; then
+    (cd tools/onnx && pnpm install --ignore-scripts)
+  else
+    echo "错误：tools/onnx/node_modules 不存在，且本机没有 pnpm，无法安装依赖" >&2
+    exit 1
+  fi
+fi
+
+if command -v pnpm >/dev/null 2>&1; then
+  (cd tools/onnx && pnpm run build)
+else
+  # 本机（无 pnpm 时）直接用已安装的本地二进制构建，与 pnpm run build 等价
+  (cd tools/onnx && ./node_modules/.bin/tsc -b && ./node_modules/.bin/vite build)
+fi
+
+# ---- 2. 组装 dist/ ----
+rm -rf dist
+mkdir -p dist/onnx dist/pdftools
+
+cp -r tools/onnx/dist/. dist/onnx/
+cp -r tools/pdftools/. dist/pdftools/
+cp index.html dist/index.html
+
+# ---- 3. 根 _headers：COOP/COEP 只给 /onnx/*（ONNX 需要 SharedArrayBuffer）----
+# 枢纽首页和 PDF 工具不加 COOP/COEP；PDF 工具全部资源同源，不受影响。
+cat > dist/_headers <<'EOF'
+# COOP/COEP：仅 ONNX 工具需要 SharedArrayBuffer
+/onnx/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+
+# ONNX 静态资源：长期缓存
+/onnx/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# ONNX WASM：长期缓存
+/onnx/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+EOF
+
+echo "构建完成："
+echo "  dist/index.html          （枢纽首页）"
+echo "  dist/onnx/               （AI 工具，$(du -sh dist/onnx | cut -f1)）"
+echo "  dist/pdftools/           （PDF 工坊，$(du -sh dist/pdftools | cut -f1)）"
+echo "  dist/_headers            （COOP/COEP 仅 /onnx/*）"
