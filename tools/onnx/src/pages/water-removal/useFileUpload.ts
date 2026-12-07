@@ -74,7 +74,7 @@ export function useFileUpload(
       // 判断文件类型
       if (file.name.endsWith(".epub")) {
         // EPUB 文件
-        const _toast_epub_parse = toast.info("📖 正在解析 EPUB 文件...", {
+        const _toast_epub_parse = toast.info("正在解析 EPUB 文件...", {
           autoClose: false,
           closeButton: false,
         });
@@ -95,11 +95,11 @@ export function useFileUpload(
 
         if (chapterData.length === 0) {
           toast.error(
-            `⚠️ EPUB 解析完成，但未找到有效章节（文件可能损坏或格式不兼容）`,
+            `EPUB 解析完成，但未找到有效章节（文件可能损坏或格式不兼容）`,
             { autoClose: 5000 },
           );
         } else {
-          toast.success(`✅ EPUB 解析成功，共 ${chapterData.length} 章`, {
+          toast.success(`EPUB 解析成功，共 ${chapterData.length} 章`, {
             autoClose: 2000,
           });
         }
@@ -111,7 +111,7 @@ export function useFileUpload(
         // 分割章节
         // toast.info("📚 正在识别章节...");
         chapterData = splitIntoChapters(cleanedText);
-        // toast.success(`✅ TXT 文件加载成功，共 ${chapterData.length} 章`);
+        // toast.success(`TXT 文件加载成功，共 ${chapterData.length} 章`);
       }
 
       setRawText(cleanedText);

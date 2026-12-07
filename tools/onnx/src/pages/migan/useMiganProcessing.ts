@@ -51,7 +51,7 @@ export function useMiganProcessing({
 
     try {
       console.log("[MIGANApp] 开始处理...");
-      toast.info("⏳ 正在修复...");
+      toast.info("正在修复...");
 
       const maskDataUrl = maskCanvasRef.current.toDataURL();
       const result = await inpaint(imageFile, maskDataUrl);
@@ -109,10 +109,11 @@ export function useMiganProcessing({
             label: `修复 #${repairCount}`,
           };
 
-          setHistory((prev) => [...prev, newHistoryItem]);
+          // 历史里存的是整张图片的 DataURL，限制条数避免持续修复后内存累积
+          setHistory((prev) => [...prev, newHistoryItem].slice(-8));
           setCurrentHistoryId(newHistoryId);
 
-          toast.success("✅ 修复完成！可继续修复或点击对比");
+          toast.success("修复完成！可继续修复或点击对比");
         }
       };
       img.src = result;

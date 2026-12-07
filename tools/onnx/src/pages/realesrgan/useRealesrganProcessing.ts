@@ -75,7 +75,7 @@ export function useRealesrganProcessing({
       setProcessingProgress(1);
       setProcessingStatus("处理完成");
 
-      toast.success("✅ 增强完成！拖动滑块对比效果");
+      toast.success("增强完成！拖动滑块对比效果");
     } catch (error) {
       if (error instanceof Error && error.message.includes("cancelled")) {
         toast.info("已取消处理");

@@ -86,7 +86,7 @@ export function useBatchProcessing(
     for (let i = 0; i < chapters.length; i++) {
       // ✅ 修复1: 检查是否取消
       if (batchCancelledRef.current) {
-        toast.info("⚠️ 批量处理已取消");
+        toast.info("批量处理已取消");
         break;
       }
 
@@ -97,7 +97,7 @@ export function useBatchProcessing(
 
       // 再次检查取消（可能暂停期间被取消）
       if (batchCancelledRef.current) {
-        toast.info("⚠️ 批量处理已取消");
+        toast.info("批量处理已取消");
         break;
       }
 
@@ -193,17 +193,17 @@ export function useBatchProcessing(
     if (!batchCancelledRef.current && failCount === 0) {
       await deleteBatchProgressFromIndexedDB();
       console.log("[批量处理完成] 已清除保存的进度");
-      toast.success(`✅ 批量处理完成！共处理 ${successCount} 章`);
+      toast.success(`批量处理完成！共处理 ${successCount} 章`);
     } else if (!batchCancelledRef.current) {
       // 有失败的章节，保存当前进度
       await saveBatchProgressToIndexedDB(batchChapters);
       toast.warn(
-        `⚠️ 批量处理完成！成功 ${successCount} 章，失败 ${failCount} 章\n进度已保存，可继续处理失败的章节`,
+        `批量处理完成！成功 ${successCount} 章，失败 ${failCount} 章\n进度已保存，可继续处理失败的章节`,
       );
     } else {
       // 被取消，保存当前进度
       await saveBatchProgressToIndexedDB(batchChapters);
-      toast.info(`⏸️ 批量处理已取消，已处理 ${successCount} 章的进度已保存`);
+      toast.info(`批量处理已取消，已处理 ${successCount} 章的进度已保存`);
     }
   };
 

@@ -45,7 +45,7 @@ export function useWhisperTranscribe({
     setChunks([]);
 
     try {
-      toast.info("⏳ 正在加载模型...");
+      toast.info("正在加载模型...");
 
       console.log("[WhisperApp] Starting transcription with model:", model);
       console.log(
@@ -75,7 +75,7 @@ export function useWhisperTranscribe({
       setTranscript(result.text);
       setChunks(result.chunks);
 
-      toast.success("✅ 转录完成！");
+      toast.success("转录完成！");
     } catch (error) {
       console.error("[WhisperApp] Transcription error:", error);
       toast.error(

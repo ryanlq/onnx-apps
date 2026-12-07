@@ -12,7 +12,7 @@ export function useRealesrganInit() {
       try {
         console.log("[RealESRGANApp] 开始初始化 ONNX Worker...");
 
-        const loadingToast = toast.info("⏳ 正在加载模型...", {
+        const loadingToast = toast.info("正在加载模型...", {
           autoClose: false,
           closeButton: false,
           closeOnClick: false,
@@ -28,7 +28,7 @@ export function useRealesrganInit() {
           await manager.loadModel("realesrgan", modelUrls, {
             onProgress: (progress) => {
               toast.update(loadingToast, {
-                render: `⏳ 正在加载模型... ${progress}%`,
+                render: `正在加载模型... ${progress}%`,
               });
             },
           });
@@ -38,8 +38,8 @@ export function useRealesrganInit() {
 
         setIsInitialized(true);
         toast.dismiss(loadingToast);
-        toast.success("✅ 模型已就绪！上传图片开始增强");
-        console.log("✅ [RealESRGANApp] 初始化完成");
+        toast.success("模型已就绪");
+        console.log("[RealESRGANApp] 初始化完成");
       } catch (error) {
         console.error("[RealESRGANApp] 初始化错误:", error);
         toast.error(

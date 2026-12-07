@@ -65,7 +65,7 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
         // 显示图片信息
         const fileSize = (file.size / 1024 / 1024).toFixed(2);
         toast.success(
-          `✅ 图片已加载: ${img.width}×${img.height} (${fileSize} MB)`,
+          `图片已加载: ${img.width}×${img.height} (${fileSize} MB)`,
         );
       };
       img.src = e.target?.result as string;

@@ -219,7 +219,7 @@ export function useRmbgInference(
         console.log("[RMBGWorkerApp] 开始初始化 ONNX Worker...");
 
         // 显示持久化的加载提示
-        const loadingToast = toast.info("⏳ 正在加载模型...", {
+        const loadingToast = toast.info("正在加载模型...", {
           autoClose: false,
           closeButton: false,
           closeOnClick: false,
@@ -237,7 +237,7 @@ export function useRmbgInference(
             onProgress: (progress) => {
               // 更新 toast 显示进度
               toast.update(loadingToast, {
-                render: `⏳ 正在加载模型... ${progress}%`,
+                render: `正在加载模型... ${progress}%`,
               });
             },
           });
@@ -247,8 +247,8 @@ export function useRmbgInference(
 
         setIsInitialized(true);
         toast.dismiss(loadingToast);
-        toast.success("✅ 模型已就绪");
-        console.log("✅ [RMBGWorkerApp] 初始化完成 (Worker 模式)");
+        toast.success("模型已就绪");
+        console.log("[RMBGWorkerApp] 初始化完成 (Worker 模式)");
       } catch (error) {
         console.error("[RMBGWorkerApp] 初始化错误:", error);
         toast.error(
@@ -269,7 +269,7 @@ export function useRmbgInference(
     if (!image) return;
 
     setIsProcessing(true);
-    toast.info("⏳ 正在处理...");
+    toast.info("正在处理...");
 
     try {
       const manager = ONNXWorkerManager.getInstance();
@@ -298,7 +298,7 @@ export function useRmbgInference(
 
       setProcessedResult(resultDataUrl);
       onProcessed();
-      toast.success("✅ 处理完成！拖动滑块对比效果");
+      toast.success("处理完成！拖动滑块对比效果");
     } catch (error) {
       console.error("[RMBGWorkerApp] 处理失败:", error);
       toast.error(`处理失败: ${error instanceof Error ? error.message : "未知错误"}`);

@@ -60,7 +60,7 @@ export function useBookStorage(s: WaterRemovalState) {
               setChapters(savedProgress.chapters as ReaderChapter[]);
               chaptersRef.current = savedProgress.chapters as ReaderChapter[];
               toast.dismiss(restoreToast);
-              toast.success(`✅ 已恢复 ${savedProgress.processedCount} 章的处理进度`);
+              toast.success(`已恢复 ${savedProgress.processedCount} 章的处理进度`);
             },
           },
         );
@@ -133,7 +133,7 @@ export function useBookStorage(s: WaterRemovalState) {
           (ch: { paragraphs?: unknown[] }) => ch.paragraphs && ch.paragraphs.length > 0,
         ).length;
         toast.success(
-          `✅ 已自动恢复：${savedBook.bookTitle}\n` +
+          `已自动恢复：${savedBook.bookTitle}\n` +
             `📚 共 ${savedBook.chapters.length} 章，已处理 ${processedCount} 章\n` +
             `📍 当前位置：第 ${savedBook.currentChapter + 1} 章`,
           { autoClose: 5000 },
@@ -180,7 +180,7 @@ export function useBookStorage(s: WaterRemovalState) {
       // 重置自动处理触发器
       autoProcessTriggeredRef.current = false;
 
-      toast.success("✅ 已清空所有数据！\n可以上传新书籍了", { autoClose: 3000 });
+      toast.success("已清空数据", { autoClose: 3000 });
     } catch (error) {
       console.error("[清空书籍] 失败:", error);
       toast.error("清空书籍失败，请重试");

@@ -13,7 +13,7 @@ export function useMiganInit() {
         console.log("[MIGANApp] 开始初始化 ONNX Worker...");
 
         // 显示持久化的加载提示
-        const loadingToast = toast.info("⏳ 正在加载模型...", {
+        const loadingToast = toast.info("正在加载模型...", {
           autoClose: false,
           closeButton: false,
           closeOnClick: false,
@@ -32,7 +32,7 @@ export function useMiganInit() {
             onProgress: (progress) => {
               // 更新 toast 显示进度
               toast.update(loadingToast, {
-                render: `⏳ 正在加载模型... ${progress}%`,
+                render: `正在加载模型... ${progress}%`,
               });
             },
           });
@@ -45,8 +45,8 @@ export function useMiganInit() {
 
         setIsInitialized(true);
         toast.dismiss(loadingToast);
-        toast.success('✅ 模型已就绪！上传图片并涂抹蒙版后点击"开始修复"');
-        console.log("✅ [MIGANApp] 初始化完成");
+        toast.success("模型已就绪");
+        console.log("[MIGANApp] 初始化完成");
       } catch (error) {
         console.error("[MIGANApp] 初始化错误:", error);
         toast.error(

@@ -26,7 +26,7 @@ export function useModelInit(s: WaterRemovalState) {
       modelInitializingRef.current = true;
 
       try {
-        const loadingToast = toast.info("⏳ 正在加载 BGE 模型...", {
+        const loadingToast = toast.info("正在加载 BGE 模型...", {
           autoClose: false,
           closeButton: false,
           closeOnClick: false,
@@ -39,7 +39,7 @@ export function useModelInit(s: WaterRemovalState) {
         toast.dismiss(loadingToast);
         // 只在第一次初始化时显示成功 toast
         if (!modelInitToastShownRef.current) {
-          toast.success("✅ 模型加载完成");
+          toast.success("模型加载完成");
           modelInitToastShownRef.current = true;
         }
       } catch (error) {

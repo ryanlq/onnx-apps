@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { ToastContainer } from "react-toastify";
 import "./App.css";
-import { apps } from "./app/registry";
+import { apps, STATUS_TOAST } from "./app/registry";
 import { useToolRoute } from "./app/router";
 
 // 加载状态组件
@@ -46,7 +46,7 @@ function App() {
   // 首页应用列表
   return (
     <>
-      <ToastContainer />
+      <ToastContainer {...STATUS_TOAST} />
       <div className="home-container">
         <div className="home-header">
           <h1 className="home-title">AI 工具</h1>

@@ -59,7 +59,7 @@ export function useChapterProcessing(s: WaterRemovalState) {
 
     // 检查模型是否准备好
     if (!isInitialized) {
-      toast.warn("⏳ 模型正在加载中，请稍候...", {
+      toast.warn("模型正在加载中，请稍候...", {
         autoClose: 3000,
       });
       return { success: false, paragraphCount: 0 };
@@ -253,7 +253,7 @@ export function useChapterProcessing(s: WaterRemovalState) {
       });
 
       toast.success(
-        `✅ 档位应用完成！\n保留 ${visibleSet.size}/${paras.length} 段（${Math.round((visibleSet.size / paras.length) * 100)}%）\n字数：${keptWordCount}/${originalWordCount} 字（减少 ${removalRate}%）`,
+        `已应用档位，保留 ${visibleSet.size}/${paras.length} 段`,
         {
           autoClose: 5000,
         },

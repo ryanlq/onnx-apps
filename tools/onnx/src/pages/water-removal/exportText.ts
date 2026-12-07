@@ -89,5 +89,5 @@ export function exportWaterRemovedText(
   a.click();
   URL.revokeObjectURL(url);
 
-  toast.success("✅ 导出成功！");
+  toast.success("导出成功！");
 }

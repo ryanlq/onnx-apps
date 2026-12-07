@@ -72,3 +72,40 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* ========== 状态条（react-toastify 外观覆盖） ==========
+ * 底部居中的深色紧凑胶囊：单一状态、无图标、无进度条、无关闭按钮。
+ * 运行时注入的 toastify 样式优先级较高，这里对必要属性使用 !important。 */
+.Toastify__toast-container {
+  width: auto !important;
+  max-width: min(92vw, 460px);
+  padding: 0 !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+}
+
+.Toastify__toast {
+  background: rgba(24, 24, 27, 0.94) !important;
+  color: #e5e7eb !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px !important;
+  padding: 8px 18px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.Toastify__toast-body {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.Toastify__toast--error {
+  border-color: rgba(248, 113, 113, 0.45) !important;
+}
+
+.Toastify__toast--success {
+  border-color: rgba(74, 222, 128, 0.35) !important;
+}

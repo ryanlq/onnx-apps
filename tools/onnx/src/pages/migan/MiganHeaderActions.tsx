@@ -40,14 +40,7 @@ const MiganHeaderActions: React.FC<MiganHeaderActionsProps> = ({
       <>
         {!showComparison && (
           <>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                marginRight: "12px",
-              }}
-            >
+            <div className="migan-brush-row">
               <label
                 style={{
                   color: "#9ca3af",
@@ -58,12 +51,12 @@ const MiganHeaderActions: React.FC<MiganHeaderActionsProps> = ({
                 笔刷: {brushSize}
               </label>
               <input
+                className="migan-brush-slider"
                 type="range"
                 min="10"
                 max="100"
                 value={brushSize}
                 onChange={(e) => onBrushChange(Number(e.target.value))}
-                style={{ width: "80px" }}
               />
             </div>
             <ActionButton variant="secondary" onClick={onClearMask} disabled={!hasMask}>

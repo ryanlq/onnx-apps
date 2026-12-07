@@ -40,7 +40,8 @@ const RealesrganResult: React.FC<RealesrganResultProps> = ({
           padding: "10px 20px",
           borderRadius: "8px",
           zIndex: 100,
-          minWidth: "300px",
+          width: "min(300px, calc(100% - 24px))",
+          boxSizing: "border-box",
           textAlign: "center",
         }}
       >

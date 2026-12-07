@@ -6,6 +6,7 @@ import { useMiganCanvas } from "./useMiganCanvas";
 import MiganWorkspace from "./MiganWorkspace";
 import { useMiganProcessing } from "./useMiganProcessing";
 import MiganHeaderActions from "./MiganHeaderActions";
+import { downscaleImageFile } from "../../utils/downscaleImage";
 import "../../styles/tool-common.css";
 import "../../styles/components.css";
 import "./MiganApp.css";
@@ -94,13 +95,17 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
   }, [showComparison]);
 
   // 文件上传处理
-  const handleFileSelect = (file: File) => {
+  const handleFileSelect = async (file: File) => {
     if (!file || !file.type.startsWith("image/")) {
       toast.error("请选择图片文件");
       return;
     }
 
-    setImageFile(file);
+    // 移动端内存保护：限制推理输入的最长边，避免 canvas / 张量爆内存导致页面被回收
+    const { file: prepared, resized } = await downscaleImageFile(file);
+    if (resized) toast.info("图片已缩小至 1600px 以内以保证稳定运行");
+
+    setImageFile(prepared);
     const reader = new FileReader();
     reader.onload = (e) => {
       const src = e.target?.result as string;
@@ -125,7 +130,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
       // 图片加载完成后初始化canvas
       loadImageToCanvas(src);
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(prepared);
   };
 
   // 下载修复结果

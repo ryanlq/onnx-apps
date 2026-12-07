@@ -26,8 +26,13 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
   task,
   setTask,
 }) => {
-  const { openPicker, handleFileInputChange, handleDragOver, handleDrop } =
-    useFileDrop(onFile, { toggleDragOver: false });
+  const {
+    inputRef,
+    openPicker,
+    handleFileInputChange,
+    handleDragOver,
+    handleDrop,
+  } = useFileDrop(onFile, { toggleDragOver: false });
 
   return (
     <div className="whisper-upload-section">
@@ -57,6 +62,7 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
           或拖拽音频文件到这里
         </div>
         <input
+          ref={inputRef}
           type="file"
           onChange={handleFileInputChange}
           accept="audio/*"

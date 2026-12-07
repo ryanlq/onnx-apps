@@ -24,7 +24,25 @@ export interface ToolToastProps {
   limit?: number;
   newestOnTop?: boolean;
   position?: ToastPosition;
+  theme?: "light" | "dark" | "colored";
+  hideProgressBar?: boolean;
+  closeButton?: boolean;
+  icon?: false;
 }
+
+/**
+ * 全站统一的状态条配置：底部居中、深色、单条、无图标、无关闭按钮。
+ * 外观由 styles/base.css 里的 .Toastify__toast 覆盖为紧凑胶囊（状态栏观感）。
+ */
+export const STATUS_TOAST: ToolToastProps = {
+  position: "bottom-center",
+  theme: "dark",
+  autoClose: 2400,
+  hideProgressBar: true,
+  closeButton: false,
+  icon: false,
+  limit: 1,
+};
 
 export interface ToolEntry {
   id: string;
@@ -55,7 +73,7 @@ export const apps: ToolEntry[] = [
     icon: "⚡",
     category: "image",
     badge: "NEW",
-    toast: { rtl: true, autoClose: 2000, position: "bottom-right" },
+    toast: STATUS_TOAST,
     component: RMBGApp,
   },
   {
@@ -66,7 +84,7 @@ export const apps: ToolEntry[] = [
     icon: "✨",
     category: "image",
     badge: "NEW",
-    toast: { rtl: true, autoClose: 2000, position: "bottom-right" },
+    toast: STATUS_TOAST,
     component: MIGANApp,
   },
   {
@@ -77,7 +95,7 @@ export const apps: ToolEntry[] = [
     icon: "🔍",
     category: "image",
     badge: "NEW",
-    toast: { rtl: true, autoClose: 2000, position: "bottom-right" },
+    toast: STATUS_TOAST,
     component: RealESRGANApp,
   },
   {
@@ -88,7 +106,7 @@ export const apps: ToolEntry[] = [
     icon: "📖",
     category: "other",
     badge: "NEW",
-    toast: { autoClose: 5000, position: "bottom-right", limit: 3, newestOnTop: true },
+    toast: STATUS_TOAST,
     component: WaterRemovalReader,
   },
   {
@@ -99,7 +117,7 @@ export const apps: ToolEntry[] = [
     icon: "🎤",
     category: "audio",
     badge: "NEW",
-    toast: { rtl: true, autoClose: 2000, position: "bottom-right" },
+    toast: STATUS_TOAST,
     component: WhisperApp,
   },
 ];

@@ -44,10 +44,7 @@ const MiganWorkspace: React.FC<MiganWorkspaceProps> = ({
   onFile,
   onSlide,
 }) => (
-  <div
-    className="app-content"
-    style={{ display: "flex", flexDirection: "row" }}
-  >
+  <div className="app-content migan-workspace">
     {/* 历史记录侧边栏 */}
     {history.length > 0 && (
       <MiganHistory
@@ -58,16 +55,7 @@ const MiganWorkspace: React.FC<MiganWorkspaceProps> = ({
     )}
 
     {/* 主内容区域 */}
-    <div
-      className="app-main-content"
-      style={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        overflow: "hidden",
-      }}
-    >
+    <div className="app-main-content migan-main">
       {!imageSrc ? (
         <MiganUpload onFile={onFile} />
       ) : (

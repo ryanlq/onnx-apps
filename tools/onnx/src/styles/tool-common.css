@@ -91,6 +91,7 @@
 /* 结果展示区域 */
 .rmbg-result-section,
 .app-result-section {
+  position: relative; /* 进度浮层以结果区为定位基准，避免跑到页面顶部 */
   flex: 1;
   align-items: center;
   min-height: 0; /* 允许收缩以适应可用空间 */

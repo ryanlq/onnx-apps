@@ -90,36 +90,16 @@ export function useMiganCanvas() {
 
     maskCtx.lineTo(x, y);
     maskCtx.stroke();
+    // 画过一笔就认为有蒙版。原实现在这里对整张 canvas 调 getImageData，
+    // 大图上会一次性分配几十 MB 并反复触发，移动端容易被系统回收页面。
+    setHasMask(true);
   };
 
-  // 停止绘制（并检测蒙版是否有内容）
+  // 停止绘制
   const stopDrawing = () => {
     if (!isDrawing) return;
     setIsDrawing(false);
-
-    const maskCanvas = maskCanvasRef.current;
-    if (!maskCanvas) return;
-
-    const maskCtx = maskCanvas.getContext("2d");
-    if (!maskCtx) return;
-
-    maskCtx.closePath();
-
-    // 检查是否有蒙版
-    const imageData = maskCtx.getImageData(
-      0,
-      0,
-      maskCanvas.width,
-      maskCanvas.height,
-    );
-    const data = imageData.data;
-    for (let i = 3; i < data.length; i += 4) {
-      if (data[i] > 0) {
-        setHasMask(true);
-        return;
-      }
-    }
-    setHasMask(false);
+    maskCanvasRef.current?.getContext("2d")?.closePath();
   };
 
   // 清空蒙版
