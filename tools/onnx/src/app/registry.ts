@@ -43,7 +43,7 @@ export interface ToolEntry {
 const RMBGApp = lazy(() => import("../pages/rmbg"));
 const MIGANApp = lazy(() => import("../pages/migan"));
 const WhisperApp = lazy(() => import("../pages/WhisperApp"));
-const RealESRGANApp = lazy(() => import("../pages/RealESRGANApp"));
+const RealESRGANApp = lazy(() => import("../pages/realesrgan"));
 const WaterRemovalReader = lazy(() => import("../pages/WaterRemovalReader"));
 
 export const apps: ToolEntry[] = [
