@@ -101,8 +101,13 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
       return;
     }
 
-    // 移动端内存保护：限制推理输入的最长边，避免 canvas / 张量爆内存导致页面被回收
-    const { file: prepared, resized } = await downscaleImageFile(file);
+    // 移动端内存保护：仅窄屏（移动端布局）限制推理输入的最长边，桌面端保留原图分辨率
+    const isMobileViewport =
+      typeof window !== "undefined" &&
+      !!window.matchMedia?.("(max-width: 768px)").matches;
+    const { file: prepared, resized } = isMobileViewport
+      ? await downscaleImageFile(file)
+      : { file, resized: false };
     if (resized) toast.info("图片已缩小至 1600px 以内以保证稳定运行");
 
     setImageFile(prepared);
