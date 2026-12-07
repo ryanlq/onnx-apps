@@ -42,7 +42,7 @@ export interface ToolEntry {
 // 优势：减少首屏加载时间 ~70%
 const RMBGApp = lazy(() => import("../pages/rmbg"));
 const MIGANApp = lazy(() => import("../pages/migan"));
-const WhisperApp = lazy(() => import("../pages/WhisperApp"));
+const WhisperApp = lazy(() => import("../pages/whisper"));
 const RealESRGANApp = lazy(() => import("../pages/realesrgan"));
 const WaterRemovalReader = lazy(() => import("../pages/WaterRemovalReader"));
 
