@@ -57,7 +57,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
       const img = new Image();
       img.onload = () => {
         setCurrentImage(img);
-            clearResult(); // 清空之前的结果
+        clearResult(); // 清空之前的结果
         setSliderValue(100); // 设置为只显示原图（divider 在最右侧）
       };
       img.src = e.target?.result as string;
@@ -83,10 +83,9 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
     if (!processedResult) return;
 
     const link = document.createElement("a");
-    link.download = `rmbg-${Date.now()}.png`;
+    link.download = `rmbg_worker_result_${Date.now()}.png`;
     link.href = processedResult;
     link.click();
-    toast.success("💾 结果已下载");
   };
 
   // 重置到初始状态
@@ -96,8 +95,15 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
     setSliderValue(100);
   };
 
-  // 滑块容器尺寸
+  // 滑块容器尺寸（无尺寸时容器不给 width/height，内层滑块保留 100% 回退）
   const sliderBoxStyle = imageSize
+    ? {
+        width: imageSize.width,
+        height: imageSize.height,
+        maxHeight: imageSize.height,
+      }
+    : {};
+  const sliderStyle = imageSize
     ? {
         width: imageSize.width,
         height: imageSize.height,
@@ -164,7 +170,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
                 border: "1px solid rgba(255, 255, 255, 0.05)",
               }}
               className="img-slider"
-              style={sliderBoxStyle}
+              style={sliderStyle}
               value={sliderValue}
               // 只在有结果时才允许拖动
               onSlide={
@@ -181,9 +187,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
         <BackgroundPicker backgroundType={backgroundType} onChange={setBackgroundType} />
       )}
 
-      {isProcessing && (
-        <ProcessingOverlay title="⚙️ 正在使用 Worker 处理图片..." />
-      )}
+      {isProcessing && <ProcessingOverlay title="正在处理中..." />}
     </div>
   );
 };

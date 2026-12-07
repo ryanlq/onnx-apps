@@ -3,15 +3,6 @@ import ONNXWorkerManager from "../../utils/onnxWorkerManager";
 import { getModelUrls } from "../../config/deployment";
 import { toast } from "react-toastify";
 
-/** 模型加载进度 toast（模块级单例） */
-const loadingToast = toast.info("⏳ 正在加载模型...", {
-  closeOnClick: false,
-  autoClose: false,
-  hideProgressBar: false,
-  position: "top-center",
-  pauseOnFocusLoss: false,
-});
-
 /** manager.run 的结果结构（仅取用到的字段） */
 interface RmbgRunResult {
   output?: RmbgTensor;
@@ -225,6 +216,15 @@ export function useRmbgInference(
   useEffect(() => {
     const initialize = async () => {
       try {
+        console.log("[RMBGWorkerApp] 开始初始化 ONNX Worker...");
+
+        // 显示持久化的加载提示
+        const loadingToast = toast.info("⏳ 正在加载模型...", {
+          autoClose: false,
+          closeButton: false,
+          closeOnClick: false,
+          draggable: false,
+        });
         const manager = ONNXWorkerManager.getInstance();
 
         // 加载模型（如果尚未加载）
@@ -266,7 +266,7 @@ export function useRmbgInference(
   }, []);
 
   const processImage = async () => {
-    if (!image || !isInitialized) return;
+    if (!image) return;
 
     setIsProcessing(true);
     toast.info("⏳ 正在处理...");

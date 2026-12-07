@@ -130,6 +130,9 @@
   background: transparent;
   color: var(--color-text-secondary);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  /* 头部次要按钮（原 .app-header-btn.app-header-btn-secondary 的紧凑内边距） */
+  padding: 6px 10px;
+  min-width: 36px;
 }
 
 .ui-btn-secondary:hover {

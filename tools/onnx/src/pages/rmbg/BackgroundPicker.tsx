@@ -33,33 +33,30 @@ const BackgroundPicker: React.FC<BackgroundPickerProps> = ({
 
   return (
     <div className="background-picker-container" ref={backgroundPickerRef}>
-      <div
-        className={`background-picker-trigger ${
-          showBackgroundPicker ? "active" : ""
-        }`}
+      <button
+        className="background-picker-toggle"
         onClick={() => setShowBackgroundPicker(!showBackgroundPicker)}
+        title="切换背景"
       >
-        <div className="background-picker-icon">🎨</div>
-        <span className="background-picker-text">背景</span>
-      </div>
-
+        🎨
+      </button>
       {showBackgroundPicker && (
         <div className="background-picker-panel">
-          {Object.entries(backgroundStyles).map(([key, config]) => (
-            <div
-              key={key}
-              className={`background-picker-item ${
-                backgroundType === key ? "selected" : ""
-              }`}
-              onClick={() => {
-                onChange(key);
-                setShowBackgroundPicker(false);
-              }}
-            >
-              <div className="background-picker-color" style={config.style}></div>
-              <span>{config.name}</span>
-            </div>
-          ))}
+          <div className="background-picker-header">背景样式</div>
+          <div className="background-picker-options">
+            {Object.entries(backgroundStyles).map(([key, config]) => (
+              <button
+                key={key}
+                className={`background-option ${backgroundType === key ? "active" : ""}`}
+                onClick={() => {
+                  onChange(key);
+                }}
+                title={config.name}
+              >
+                <div className="background-preview" style={config.style} />
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>
