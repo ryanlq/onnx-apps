@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>提取 PDF 图片 - 导出内嵌图片，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线提取 PDF 内嵌图片：把 PDF 里嵌入的原图导出为文件，自动去重打包 ZIP。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "能提取所有内嵌图片吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以，逐页扫描 PDF 里嵌入的原图并导出，自动去重后打包 ZIP。" } },
+    { "@type": "Question", "name": "提取的是原图质量吗？", "acceptedAnswer": { "@type": "Answer", "text": "是，直接导出内嵌的原始图片，不重新编码。" } },
+    { "@type": "Question", "name": "一张页面有多张图怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "每张图单独导出，去重后统一打包。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -44,6 +55,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>能提取所有内嵌图片吗？</summary>
+    <p>可以，逐页扫描 PDF 里嵌入的原图并导出，自动去重后打包 ZIP。</p>
+  </details>
+  <details class="faq-item">
+    <summary>提取的是原图质量吗？</summary>
+    <p>是，直接导出内嵌的原始图片，不重新编码。</p>
+  </details>
+  <details class="faq-item">
+    <summary>一张页面有多张图怎么办？</summary>
+    <p>每张图单独导出，去重后统一打包。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="pdf2img.html">PDF 转图片</a> —— 导出 JPG/PNG/WebP</li>
+    <li><a href="img2pdf.html">图片转 PDF</a> —— 图片按顺序合成 PDF</li>
+    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="pdftotext.html">PDF 提取文字</a> —— 转成 TXT 下载</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/jszip.min.js"></script>
 <script type="module" src="../assets/tools/extractimg.js"></script>

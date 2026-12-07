@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { useState, lazy, Suspense, useEffect } from "react";
 import { ToastContainer } from "react-toastify";
 import "./App.css";
 
@@ -91,6 +91,12 @@ const apps: AppItem[] = [
 
 function App() {
   const [currentApp, setCurrentApp] = useState<string | null>(null);
+
+  // 静态落地页通过 ?app=<id> 直接打开对应工具（如 /onnx/?app=rmbg）
+  useEffect(() => {
+    const app = new URLSearchParams(window.location.search).get("app");
+    if (app && apps.some((a) => a.id === app)) setCurrentApp(app);
+  }, []);
 
   // 如果选择了某个应用，显示该应用
   if (currentApp) {

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>旋转 PDF 页面 - 90/180/270 度，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线旋转 PDF 页面：勾选页面后顺时针旋转 90、180 或 270 度。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "可以只旋转部分页面吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以，勾选要旋转的页面后只处理选中的页，其余页面不动。" } },
+    { "@type": "Question", "name": "支持哪些角度？", "acceptedAnswer": { "@type": "Answer", "text": "顺时针 90°、180°、270° 三种，可对选中的页面批量应用。" } },
+    { "@type": "Question", "name": "旋转会改动原文件吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会，结果导出为新文件，原文件保持不变。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -59,6 +70,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>可以只旋转部分页面吗？</summary>
+    <p>可以，勾选要旋转的页面后只处理选中的页，其余页面不动。</p>
+  </details>
+  <details class="faq-item">
+    <summary>支持哪些角度？</summary>
+    <p>顺时针 90°、180°、270° 三种，可对选中的页面批量应用。</p>
+  </details>
+  <details class="faq-item">
+    <summary>旋转会改动原文件吗？</summary>
+    <p>不会，结果导出为新文件，原文件保持不变。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
+    <li><a href="crop.html">PDF 页面裁剪</a> —— 四边裁掉留白</li>
+    <li><a href="delete.html">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
+    <li><a href="organize.html">PDF 页面重排</a> —— 拖拽调整顺序</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/rotate.js"></script>

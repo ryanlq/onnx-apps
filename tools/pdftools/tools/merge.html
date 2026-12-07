@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>合并 PDF - 多个 PDF 合成一个，本地处理不上传 - PDF 工坊</title>
 <meta name="description" content="免费在线合并 PDF：把多个 PDF 文件按顺序合并成一个，支持调整顺序。全部在浏览器本地完成，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "可以合并多少个 PDF？", "acceptedAnswer": { "@type": "Answer", "text": "没有固定上限，实际受浏览器内存限制，建议单次不超过几十个文件、总大小几百 MB 以内。" } },
+    { "@type": "Question", "name": "合并后可以调整顺序吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以，文件列表支持拖拽调整顺序，合并按列表自上而下的顺序拼接。" } },
+    { "@type": "Question", "name": "合并会修改原文件吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。所有处理在内存里完成，原文件保持不变，结果另存为新文件。" } },
+    { "@type": "Question", "name": "加密的 PDF 能合并吗？", "acceptedAnswer": { "@type": "Answer", "text": "带打开密码的 PDF 无法直接处理，需要先用其他工具解除密码。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -33,6 +45,34 @@
     </div>
     <div class="msg" id="msg"></div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>可以合并多少个 PDF？</summary>
+    <p>没有固定上限，实际受浏览器内存限制，建议单次不超过几十个文件、总大小几百 MB 以内。</p>
+  </details>
+  <details class="faq-item">
+    <summary>合并后可以调整顺序吗？</summary>
+    <p>可以，文件列表支持拖拽调整顺序，合并按列表自上而下的顺序拼接。</p>
+  </details>
+  <details class="faq-item">
+    <summary>合并会修改原文件吗？</summary>
+    <p>不会。所有处理在内存里完成，原文件保持不变，结果另存为新文件。</p>
+  </details>
+  <details class="faq-item">
+    <summary>加密的 PDF 能合并吗？</summary>
+    <p>带打开密码的 PDF 无法直接处理，需要先用其他工具解除密码。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+    <li><a href="organize.html">PDF 页面重排</a> —— 拖拽调整顺序</li>
+    <li><a href="extract.html">提取 PDF 页面</a> —— 按范围导出指定页</li>
+    <li><a href="img2pdf.html">图片转 PDF</a> —— 图片按顺序合成 PDF</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/merge.js"></script>

@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF N-up 拼版 - 多页合一页打印，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线 PDF 拼版（N-up）：把 2、4、9 页合并到一张纸上，节省纸张，支持页边距。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "支持几合一？", "acceptedAnswer": { "@type": "Answer", "text": "支持 2 页合一、4 页合一、9 页合一等拼版方式。" } },
+    { "@type": "Question", "name": "适合什么场景？", "acceptedAnswer": { "@type": "Answer", "text": "打印讲义、节省纸张，把多页内容排到一张纸上。" } },
+    { "@type": "Question", "name": "拼版后清晰度会下降吗？", "acceptedAnswer": { "@type": "Answer", "text": "页面等比缩放到格子内，倍率较大时清晰度会略降。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -71,6 +82,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>支持几合一？</summary>
+    <p>支持 2 页合一、4 页合一、9 页合一等拼版方式。</p>
+  </details>
+  <details class="faq-item">
+    <summary>适合什么场景？</summary>
+    <p>打印讲义、节省纸张，把多页内容排到一张纸上。</p>
+  </details>
+  <details class="faq-item">
+    <summary>拼版后清晰度会下降吗？</summary>
+    <p>页面等比缩放到格子内，倍率较大时清晰度会略降。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="crop.html">PDF 页面裁剪</a> —— 四边裁掉留白</li>
+    <li><a href="rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
+    <li><a href="organize.html">PDF 页面重排</a> —— 拖拽调整顺序</li>
+    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/nup.js"></script>

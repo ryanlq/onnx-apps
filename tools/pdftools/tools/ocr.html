@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OCR 文字识别 - 扫描件 PDF / 图片转文字，本地识别不上传 - PDF 工坊</title>
 <meta name="description" content="免费在线 OCR：把扫描件 PDF 或图片里的文字识别成可复制文本，支持中英文混排，浏览器本地识别，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "支持什么语言？", "acceptedAnswer": { "@type": "Answer", "text": "中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。" } },
+    { "@type": "Question", "name": "识别结果是什么样？", "acceptedAnswer": { "@type": "Answer", "text": "按文字位置还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。" } },
+    { "@type": "Question", "name": "扫描件 PDF 和图片都支持吗？", "acceptedAnswer": { "@type": "Answer", "text": "都支持，PDF 会自动逐页渲染后识别。" } },
+    { "@type": "Question", "name": "文件会上传吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会，引擎和模型都随站点打包，识别完全离线，断网也能用。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -75,6 +87,34 @@
     <p class="hint" id="stats"></p>
     <div id="results"></div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>支持什么语言？</summary>
+    <p>中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。</p>
+  </details>
+  <details class="faq-item">
+    <summary>识别结果是什么样？</summary>
+    <p>按文字位置还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。</p>
+  </details>
+  <details class="faq-item">
+    <summary>扫描件 PDF 和图片都支持吗？</summary>
+    <p>都支持，PDF 会自动逐页渲染后识别。</p>
+  </details>
+  <details class="faq-item">
+    <summary>文件会上传吗？</summary>
+    <p>不会，引擎和模型都随站点打包，识别完全离线，断网也能用。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="pdftotext.html">PDF 提取文字</a> —— 转成 TXT 下载</li>
+    <li><a href="scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
+    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
+    <li><a href="extractimg.html">提取 PDF 图片</a> —— 导出内嵌图片</li>
+  </ul>
+</div>
 </main>
 <script type="module" src="../assets/tools/ocr.js"></script>
 </body>

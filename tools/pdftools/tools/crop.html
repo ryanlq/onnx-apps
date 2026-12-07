@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 页面裁剪 - 四边裁掉留白，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线裁剪 PDF 页面：按百分比设置四边裁剪量，统一应用到所有页，去除留白或统一版心。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "怎么设置裁剪量？", "acceptedAnswer": { "@type": "Answer", "text": "按百分比设置四边裁剪量，统一应用到所有页。" } },
+    { "@type": "Question", "name": "适合什么场景？", "acceptedAnswer": { "@type": "Answer", "text": "去除扫描件四周留白、统一版心、裁掉多余的空白边。" } },
+    { "@type": "Question", "name": "裁剪会改动原文件吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会，结果导出为新文件；建议先用较小比例试裁确认效果。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -59,6 +70,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>怎么设置裁剪量？</summary>
+    <p>按百分比设置四边裁剪量，统一应用到所有页。</p>
+  </details>
+  <details class="faq-item">
+    <summary>适合什么场景？</summary>
+    <p>去除扫描件四周留白、统一版心、裁掉多余的空白边。</p>
+  </details>
+  <details class="faq-item">
+    <summary>裁剪会改动原文件吗？</summary>
+    <p>不会，结果导出为新文件；建议先用较小比例试裁确认效果。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
+    <li><a href="rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
+    <li><a href="nup.html">PDF N-up 拼版</a> —— 多页合一页打印</li>
+    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/crop.js"></script>

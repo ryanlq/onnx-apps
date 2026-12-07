@@ -45,6 +45,9 @@ cp -r tools/onnx/dist/. dist/onnx/
 cp -r tools/pdftools/. dist/pdftools/
 cp index.html dist/index.html
 
+# ---- 4. SEO：robots.txt + sitemap.xml（新增页面后记得更新根目录 sitemap.xml）----
+cp robots.txt sitemap.xml dist/
+
 # ---- 3. 根 _headers：COOP/COEP 只给 /onnx/*（ONNX 需要 SharedArrayBuffer）----
 # 枢纽首页和 PDF 工具不加 COOP/COEP；PDF 工具全部资源同源，不受影响。
 cat > dist/_headers <<'EOF'

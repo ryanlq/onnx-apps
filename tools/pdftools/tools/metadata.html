@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 元数据 - 查看与清除，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线查看和清除 PDF 元数据：作者、标题、创建工具等隐藏信息一键去除，保护隐私。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "元数据里有什么？", "acceptedAnswer": { "@type": "Answer", "text": "标题、作者、主题、关键词、创建工具、创建时间等文档属性。" } },
+    { "@type": "Question", "name": "为什么要清除元数据？", "acceptedAnswer": { "@type": "Answer", "text": "作者、公司等隐藏信息可能在分享或投稿时泄露隐私，建议清除。" } },
+    { "@type": "Question", "name": "清除元数据会改变内容吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会，只清掉文档属性，正文完全不变。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -42,6 +53,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>元数据里有什么？</summary>
+    <p>标题、作者、主题、关键词、创建工具、创建时间等文档属性。</p>
+  </details>
+  <details class="faq-item">
+    <summary>为什么要清除元数据？</summary>
+    <p>作者、公司等隐藏信息可能在分享或投稿时泄露隐私，建议清除。</p>
+  </details>
+  <details class="faq-item">
+    <summary>清除元数据会改变内容吗？</summary>
+    <p>不会，只清掉文档属性，正文完全不变。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
+    <li><a href="grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+    <li><a href="watermark.html">PDF 加水印</a> —— 文字或图片水印</li>
+    <li><a href="ocr.html">OCR 文字识别</a> —— 扫描件转文字</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/metadata.js"></script>

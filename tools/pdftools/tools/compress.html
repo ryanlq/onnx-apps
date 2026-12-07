@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 压缩 - 扫描件瘦身，体积大幅减小，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线压缩 PDF：把扫描件、图片型 PDF 重新压缩成更小的文件，可选压缩强度和目标体积。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "压缩原理是什么？", "acceptedAnswer": { "@type": "Answer", "text": "扫描件、图片型 PDF 逐页重编码为 JPEG 再重建，可选压缩强度和目标体积。" } },
+    { "@type": "Question", "name": "压缩后文字还能复制吗？", "acceptedAnswer": { "@type": "Answer", "text": "不能，压缩后页面会变成图片，原有文字层会丢失，页面会做检测与提示。" } },
+    { "@type": "Question", "name": "压缩效果怎么样？", "acceptedAnswer": { "@type": "Answer", "text": "扫描件通常能明显缩小；指定目标体积时可按目标大小控制输出。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -77,6 +88,30 @@
     <p class="hint" id="resultHint"></p>
     <div class="size-compare" id="sizeCompare"></div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>压缩原理是什么？</summary>
+    <p>扫描件、图片型 PDF 逐页重编码为 JPEG 再重建，可选压缩强度和目标体积。</p>
+  </details>
+  <details class="faq-item">
+    <summary>压缩后文字还能复制吗？</summary>
+    <p>不能，压缩后页面会变成图片，原有文字层会丢失，页面会做检测与提示。</p>
+  </details>
+  <details class="faq-item">
+    <summary>压缩效果怎么样？</summary>
+    <p>扫描件通常能明显缩小；指定目标体积时可按目标大小控制输出。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+    <li><a href="imgcompress.html">图片压缩</a> —— 批量压缩 JPG/PNG/WebP</li>
+    <li><a href="scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
+    <li><a href="pdf2img.html">PDF 转图片</a> —— 导出 JPG/PNG/WebP</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/compress.js"></script>

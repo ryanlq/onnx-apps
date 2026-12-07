@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费在线图像增强 · 超分辨率放大提升清晰度 - indie 工具箱</title>
+<meta name="description" content="免费在线图像增强工具：AI 超分辨率算法把低清图片放大 4 倍并补细节，老照片、截图、小图变清晰。全部在浏览器本地运行，图片不上传。">
+<meta name="keywords" content="图像增强, 超分辨率, super resolution, 图片放大, 提升清晰度, RealESRGAN">
+<link rel="icon" href="/vite.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "图像增强",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "description": "AI 超分辨率放大 4 倍并补细节，老照片、截图、小图变清晰，全部在浏览器本地运行。"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "能放大多少倍？", "acceptedAnswer": { "@type": "Answer", "text": "基于 RealESRGAN 4 倍超分模型，输出尺寸为原图的 4 倍，长边同步放大。" } },
+    { "@type": "Question", "name": "增强后画质会变模糊吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。AI 超分不是简单插值，会按纹理生成细节，线条边缘比直接放大更锐利。" } },
+    { "@type": "Question", "name": "大图或多大的图都行吗？", "acceptedAnswer": { "@type": "Answer", "text": "大图自动分块推理再无缝拼合，避免显存/内存超限。" } },
+    { "@type": "Question", "name": "图片会上传到服务器吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。图片在本机浏览器里推理，不上传、不经过服务器，断网也能用。" } }
+  ]
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #f5f7fa; color: #111827; line-height: 1.7; font-size: 15px; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid #e5e7eb; }
+  header .wrap { display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
+  .brand { font-weight: 800; font-size: 17px; color: #111827; }
+  .badge { margin-left: auto; font-size: 12px; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .hero { padding: 40px 0 8px; }
+  .hero h1 { font-size: 30px; margin: 0 0 12px; }
+  .hero p { font-size: 16px; color: #4b5563; margin: 0 0 20px; }
+  .cta { display: inline-block; background: #2563eb; color: #fff; font-weight: 700; padding: 12px 26px; border-radius: 10px; font-size: 16px; }
+  .cta:hover { background: #1d4ed8; text-decoration: none; }
+  section { margin-top: 30px; }
+  h2 { font-size: 20px; margin: 0 0 14px; }
+  ul.feat { list-style: none; padding: 0; display: grid; gap: 10px; }
+  ul.feat li { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; }
+  ul.feat li b { margin-right: 6px; }
+  ol.steps { padding-left: 22px; }
+  ol.steps li { margin-bottom: 8px; }
+  .faq-item { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  .faq-item summary { font-weight: 600; cursor: pointer; }
+  .faq-item p { margin: 10px 0 0; color: #6b7280; }
+  .related { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+  .related a { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px 16px; display: block; font-weight: 600; }
+  .related small { display: block; color: #6b7280; font-weight: 400; }
+  footer { padding: 36px 0; font-size: 13px; color: #6b7280; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">indie 工具箱</a>
+    <span class="badge">✓ 本地运行，不上传</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>免费在线图像增强</h1>
+    <p>AI 超分辨率把低清图片放大 4 倍并补出细节——老照片、手机截图、小图变清晰。全程在浏览器本地运行，图片不上传。</p>
+    <a class="cta" href="/onnx/?app=realesrgan">打开图像增强工具 →</a>
+  </section>
+
+  <section>
+    <h2>特点</h2>
+    <ul class="feat">
+      <li><b>🔍 4 倍超分</b>基于 RealESRGAN 模型，输出尺寸为原图 4 倍，线条边缘更锐利</li>
+      <li><b>🧩 大图分块</b>自动分块推理再无缝拼合，避免内存超限，拼合处做了边缘融合</li>
+      <li><b>🖼️ 常见格式</b>支持 JPG、PNG、WebP 输入，处理完直接下载</li>
+      <li><b>🔒 隐私安全</b>图片在本机浏览器推理，不上传服务器，断网可用</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>怎么用</h2>
+    <ol class="steps">
+      <li>上传低清图片（JPG、PNG、WebP）</li>
+      <li>等待超分推理完成，对比原图与增强结果</li>
+      <li>点击下载保存放大后的图片</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>常见问题</h2>
+    <details class="faq-item" open>
+      <summary>能放大多少倍？</summary>
+      <p>基于 RealESRGAN 4 倍超分模型，输出尺寸为原图的 4 倍，长边同步放大。</p>
+    </details>
+    <details class="faq-item">
+      <summary>增强后画质会变模糊吗？</summary>
+      <p>不会。AI 超分不是简单插值，会按纹理生成细节，线条边缘比直接放大更锐利。</p>
+    </details>
+    <details class="faq-item">
+      <summary>大图或多大的图都行吗？</summary>
+      <p>大图自动分块推理再无缝拼合，避免显存/内存超限。</p>
+    </details>
+    <details class="faq-item">
+      <summary>图片会上传到服务器吗？</summary>
+      <p>不会。图片在本机浏览器里推理，不上传、不经过服务器，断网也能用。</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>相关工具</h2>
+    <div class="related">
+      <a href="/onnx/rmbg/">一键去背景<small>AI 智能移除图片背景</small></a>
+      <a href="/onnx/migan/">图像修复<small>涂抹遮挡，一键补全</small></a>
+      <a href="/onnx/whisper/">语音识别<small>Whisper 语音转文字</small></a>
+      <a href="/pdftools/tools/pdf2img.html">PDF 转图片<small>导出 JPG/PNG/WebP</small></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">indie 工具箱 —— 免费在线工具，全部在浏览器本地运行，文件不上传。</div>
+</footer>
+</body>
+</html>

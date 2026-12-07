@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 提取文字 - 转成 TXT 下载，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线提取 PDF 文字：把 PDF 里的文字内容提取为纯文本 TXT 下载，无需重新排版。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "提取出来的是什么？", "acceptedAnswer": { "@type": "Answer", "text": "可复制、可编辑的纯文本 TXT，按阅读顺序排列。" } },
+    { "@type": "Question", "name": "扫描件能用这个吗？", "acceptedAnswer": { "@type": "Answer", "text": "不能，扫描件没有文字层，需要先用 OCR 识别。" } },
+    { "@type": "Question", "name": "需要重新排版吗？", "acceptedAnswer": { "@type": "Answer", "text": "不需要，提取后直接下载 TXT。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -41,6 +52,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>提取出来的是什么？</summary>
+    <p>可复制、可编辑的纯文本 TXT，按阅读顺序排列。</p>
+  </details>
+  <details class="faq-item">
+    <summary>扫描件能用这个吗？</summary>
+    <p>不能，扫描件没有文字层，需要先用 OCR 识别。</p>
+  </details>
+  <details class="faq-item">
+    <summary>需要重新排版吗？</summary>
+    <p>不需要，提取后直接下载 TXT。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="ocr.html">OCR 文字识别</a> —— 扫描件转文字</li>
+    <li><a href="extractimg.html">提取 PDF 图片</a> —— 导出内嵌图片</li>
+    <li><a href="split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+    <li><a href="metadata.html">PDF 元数据</a> —— 查看与清除</li>
+  </ul>
+</div>
 </main>
 <script type="module" src="../assets/tools/pdftotext.js"></script>
 </body>

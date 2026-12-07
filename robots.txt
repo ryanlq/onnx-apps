@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# 重型资源不需要被索引（模型、WASM、vendor 库、构建产物）
+Disallow: /onnx/bge-small-zh-v1.5/
+Disallow: /onnx/assets/
+Disallow: /onnx/*.wasm
+Disallow: /pdftools/vendor/
+Disallow: /pdftools/assets/
+
+Sitemap: https://indie.de5.net/sitemap.xml

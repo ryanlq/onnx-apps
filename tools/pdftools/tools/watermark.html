@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 加水印 - 文字或图片水印，透明度可调，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线给 PDF 加水印：文字水印支持中文与平铺，图片水印支持 Logo 位置放置，透明度可调。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "支持什么水印？", "acceptedAnswer": { "@type": "Answer", "text": "文字水印支持中文与平铺，图片水印支持 Logo 位置放置，透明度可调。" } },
+    { "@type": "Question", "name": "水印会遮挡正文吗？", "acceptedAnswer": { "@type": "Answer", "text": "透明度可调，调到既可见又不遮挡阅读的程度即可。" } },
+    { "@type": "Question", "name": "平铺水印怎么设置？", "acceptedAnswer": { "@type": "Answer", "text": "文字水印开启平铺后会在页面重复铺满，适合版权标记。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -73,6 +84,30 @@
       <div class="msg" id="msg"></div>
     </div>
   </div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>支持什么水印？</summary>
+    <p>文字水印支持中文与平铺，图片水印支持 Logo 位置放置，透明度可调。</p>
+  </details>
+  <details class="faq-item">
+    <summary>水印会遮挡正文吗？</summary>
+    <p>透明度可调，调到既可见又不遮挡阅读的程度即可。</p>
+  </details>
+  <details class="faq-item">
+    <summary>平铺水印怎么设置？</summary>
+    <p>文字水印开启平铺后会在页面重复铺满，适合版权标记。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="pagenum.html">PDF 添加页码</a> —— 位置格式可选</li>
+    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="metadata.html">PDF 元数据</a> —— 查看与清除</li>
+    <li><a href="grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+  </ul>
+</div>
 </main>
 <script src="../vendor/pdf-lib.min.js"></script>
 <script type="module" src="../assets/tools/watermark.js"></script>

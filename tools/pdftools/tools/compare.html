@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PDF 对比 - 两个 PDF 逐页并排比较，本地处理 - PDF 工坊</title>
 <meta name="description" content="免费在线对比两个 PDF：逐页并排渲染，自动标记内容不同的页面，快速定位差异。浏览器本地处理，文件不上传。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "怎么对比两个 PDF？", "acceptedAnswer": { "@type": "Answer", "text": "上传两个 PDF，逐页并排渲染，自动标记内容不同的页面。" } },
+    { "@type": "Question", "name": "页数不一样怎么办？", "acceptedAnswer": { "@type": "Answer", "text": "按页码对齐显示，多出的页面单独列出。" } },
+    { "@type": "Question", "name": "可以只对比部分页吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以选择页范围，只对比选中的页面。" } }
+  ]
+}
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
 <style>
@@ -51,6 +62,30 @@
     <div id="pairs"></div>
   </div>
   <div class="msg" id="msg"></div>
+<div class="faq">
+  <h2>常见问题</h2>
+  <details class="faq-item" open>
+    <summary>怎么对比两个 PDF？</summary>
+    <p>上传两个 PDF，逐页并排渲染，自动标记内容不同的页面。</p>
+  </details>
+  <details class="faq-item">
+    <summary>页数不一样怎么办？</summary>
+    <p>按页码对齐显示，多出的页面单独列出。</p>
+  </details>
+  <details class="faq-item">
+    <summary>可以只对比部分页吗？</summary>
+    <p>可以选择页范围，只对比选中的页面。</p>
+  </details>
+</div>
+<div class="related">
+  <h2>相关工具</h2>
+  <ul>
+    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+    <li><a href="rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
+    <li><a href="delete.html">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
+  </ul>
+</div>
 </main>
 <script type="module" src="../assets/tools/compare.js"></script>
 </body>

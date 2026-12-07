@@ -110,6 +110,34 @@ h1.tool-title { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; margi
 }
 .notice b { color: var(--ink); font-weight: 600; }
 
+/* ---- FAQ / 相关工具 ---- */
+.faq { margin-top: 26px; }
+.faq h2, .related h2 { font-size: 19px; font-weight: 800; margin-bottom: 14px; }
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+}
+.faq-item summary { font-weight: 600; cursor: pointer; font-size: 14.5px; }
+.faq-item p { margin: 10px 0 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+.related ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+.related li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+.related li a { font-weight: 600; }
+.related li p { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+
 /* ---- 卡片 + 区块 ---- */
 .card {
   background: var(--card);
