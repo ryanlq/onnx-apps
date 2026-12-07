@@ -18,21 +18,23 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 加水印</div>
-  <h1 class="tool-title">PDF 加水印</h1>
-  <p class="tool-desc">给 PDF 每页添加文字水印（支持中文、可平铺）或图片水印（Logo 半透明放置）。水印绘制在新图层上，原内容不受影响。</p>
-  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / 加水印</div>
+  <h1 class="tool-title" data-i18n="PDF 加水印">PDF 加水印</h1>
+  <p class="tool-desc" data-i18n="给 PDF 每页添加文字水印（支持中文、可平铺）或图片水印（Logo 半透明放置）。水印绘制在新图层上，原内容不受影响。">给 PDF 每页添加文字水印（支持中文、可平铺）或图片水印（Logo 半透明放置）。水印绘制在新图层上，原内容不受影响。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6-4 10-2v14c-4-2-10 2-10 2s-6-4-10-2V1c4-2 10 2 10 2"/><path d="M12 3v16"/></svg>
       </div>
-      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
-      <div class="z-sub">文字水印支持中文，平铺全页</div>
+      <div class="z-main" data-i18n="把一个 PDF 拖到这里，或点击选择">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="文字水印支持中文，平铺全页">文字水印支持中文，平铺全页</div>
     </div>
 
     <div class="hidden" id="panel">
@@ -40,7 +42,7 @@
         <span class="fname" id="fname"></span>
         <span class="fmeta" id="fmeta"></span>
         <span class="spacer"></span>
-        <button class="small" id="btnChange">换一个文件</button>
+        <button class="small" id="btnChange" data-i18n="换一个文件">换一个文件</button>
       </div>
 
       <div class="radio-group" style="margin-bottom:14px">
@@ -53,13 +55,13 @@
           <input type="text" id="wtext" value="机密文件" style="flex:1;min-width:220px">
         </label>
         <label class="field">字号
-          <select id="tsize"><option value="24">小</option><option value="36" selected>中</option><option value="52">大</option><option value="72">特大</option></select>
+          <select id="tsize"><option value="24" data-i18n="小">小</option><option value="36" selected data-i18n="中">中</option><option value="52" data-i18n="大">大</option><option value="72" data-i18n="特大">特大</option></select>
         </label>
       </div>
       <div class="row hidden" id="imgRow">
         <div class="dropzone" id="imgzone" style="padding:24px 16px">
-          <div class="z-main" style="font-size:14px">选择水印图片（PNG 带透明最佳）</div>
-          <div class="z-sub">只支持 PNG / JPG</div>
+          <div class="z-main" style="font-size:14px" data-i18n="选择水印图片（PNG 带透明最佳）">选择水印图片（PNG 带透明最佳）</div>
+          <div class="z-sub" data-i18n="只支持 PNG / JPG">只支持 PNG / JPG</div>
         </div>
         <label class="field">图片占页面宽
           <select id="iscale"><option value="0.15">15%</option><option value="0.25" selected>25%</option><option value="0.4">40%</option><option value="0.6">60%</option></select>
@@ -68,10 +70,10 @@
 
       <div class="row">
         <label class="field">不透明度
-          <select id="opacity"><option value="0.06">6%（极淡）</option><option value="0.12" selected>12%（推荐）</option><option value="0.2">20%</option><option value="0.35">35%</option><option value="0.6">60%</option></select>
+          <select id="opacity"><option value="0.06" data-i18n="6%（极淡）">6%（极淡）</option><option value="0.12" selected data-i18n="12%（推荐）">12%（推荐）</option><option value="0.2">20%</option><option value="0.35">35%</option><option value="0.6">60%</option></select>
         </label>
         <label class="field">位置
-          <select id="pos"><option value="center" selected>居中</option><option value="tile">平铺全页</option><option value="br">右下角</option><option value="tr">右上角</option></select>
+          <select id="pos"><option value="center" selected data-i18n="居中">居中</option><option value="tile" data-i18n="平铺全页">平铺全页</option><option value="br" data-i18n="右下角">右下角</option><option value="tr" data-i18n="右上角">右上角</option></select>
         </label>
         <label class="field">旋转
           <select id="rot"><option value="0">0°</option><option value="30">30°</option><option value="45" selected>45°</option><option value="-30">-30°</option></select>
@@ -79,33 +81,33 @@
       </div>
 
       <div class="btn-row">
-        <button class="primary" id="btnApply" disabled>添加水印并下载</button>
+        <button class="primary" id="btnApply" disabled data-i18n="添加水印并下载">添加水印并下载</button>
       </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>支持什么水印？</summary>
-    <p>文字水印支持中文与平铺，图片水印支持 Logo 位置放置，透明度可调。</p>
+    <summary data-i18n="支持什么水印？">支持什么水印？</summary>
+    <p data-i18n="文字水印支持中文与平铺，图片水印支持 Logo 位置放置，透明度可调。">文字水印支持中文与平铺，图片水印支持 Logo 位置放置，透明度可调。</p>
   </details>
   <details class="faq-item">
-    <summary>水印会遮挡正文吗？</summary>
-    <p>透明度可调，调到既可见又不遮挡阅读的程度即可。</p>
+    <summary data-i18n="水印会遮挡正文吗？">水印会遮挡正文吗？</summary>
+    <p data-i18n="透明度可调，调到既可见又不遮挡阅读的程度即可。">透明度可调，调到既可见又不遮挡阅读的程度即可。</p>
   </details>
   <details class="faq-item">
-    <summary>平铺水印怎么设置？</summary>
-    <p>文字水印开启平铺后会在页面重复铺满，适合版权标记。</p>
+    <summary data-i18n="平铺水印怎么设置？">平铺水印怎么设置？</summary>
+    <p data-i18n="文字水印开启平铺后会在页面重复铺满，适合版权标记。">文字水印开启平铺后会在页面重复铺满，适合版权标记。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="pagenum.html">PDF 添加页码</a> —— 位置格式可选</li>
-    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
-    <li><a href="metadata.html">PDF 元数据</a> —— 查看与清除</li>
-    <li><a href="grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+    <li><a href="pagenum.html" data-i18n="PDF 添加页码">PDF 添加页码</a> —— 位置格式可选</li>
+    <li><a href="merge.html" data-i18n="合并 PDF">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="metadata.html" data-i18n="PDF 元数据">PDF 元数据</a> —— 查看与清除</li>
+    <li><a href="grayscale.html" data-i18n="PDF 灰度化">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
   </ul>
 </div>
 </main>

@@ -40,9 +40,9 @@ export function chrome(active) {
   ];
   const docIcon = '<svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
   const sideNav = groups.map(([label, items]) =>
-    `<div class="side-group-label">${label}</div>` +
+    `<div class="side-group-label" data-i18n="${label}">${label}</div>` +
     items.map(([id, name, href]) =>
-      `<a class="side-link${id === active ? ' active' : ''}" href="${href}"${id === active ? ' aria-current="page"' : ''}>${docIcon}<span>${name}</span></a>`
+      `<a class="side-link${id === active ? ' active' : ''}" href="${href}"${id === active ? ' aria-current="page"' : ''}>${docIcon}<span data-i18n="${name}">${name}</span></a>`
     ).join('')
   ).join('');
 
@@ -52,12 +52,12 @@ export function chrome(active) {
     <div class="inner">
       <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.svg" alt="">Indie Tools</a>
       <nav class="main-nav">
-        <a class="nav-link active" href="../index.html">工具</a>
-        <a class="nav-link" href="/guides/">指南</a>
-        <a class="nav-link" href="/about/">关于</a>
+        <a class="nav-link active" href="../index.html" data-i18n="工具">工具</a>
+        <a class="nav-link" href="/guides/" data-i18n="指南">指南</a>
+        <a class="nav-link" href="/about/" data-i18n="关于">关于</a>
       </nav>
-      <a class="back-home" href="/">← 返回首页</a>
-      <span class="badge-privacy">✓ 文件只在本机处理，不上传</span>
+      <a class="back-home" href="/" data-i18n="← 返回首页">← 返回首页</a>
+      <span class="badge-privacy" data-i18n="✓ 文件只在本机处理，不上传">✓ 文件只在本机处理，不上传</span>
     </div>`;
   document.body.prepend(header);
 
@@ -65,7 +65,7 @@ export function chrome(active) {
   layout.className = 'tool-layout';
   const aside = document.createElement('aside');
   aside.className = 'tool-sidebar';
-  aside.innerHTML = `<div class="side-title">PDF 工具</div><nav>${sideNav}</nav>`;
+  aside.innerHTML = `<div class="side-title" data-i18n="PDF 工具">PDF 工具</div><nav>${sideNav}</nav>`;
   const main = document.querySelector('main.page');
   layout.appendChild(aside);
   if (main && main.parentNode) {
@@ -80,10 +80,10 @@ export function chrome(active) {
   footer.innerHTML = `
     <div class="footer-inner">
       <div><img class="footer-cat" src="/assets/cat-footer.svg" alt=""></div>
-      <div class="footer-brand">Indie Tools<small>强大工具，就在你的浏览器里。</small></div>
+      <div class="footer-brand">Indie Tools<small data-i18n="强大工具，就在你的浏览器里。">强大工具，就在你的浏览器里。</small></div>
       <div class="footer-links">
-        <a href="/about/">关于</a><a href="/contact/">联系</a>
-        <a href="/privacy/">隐私政策</a><a href="/terms/">服务条款</a>
+        <a href="/about/" data-i18n="关于">关于</a><a href="/contact/" data-i18n="联系">联系</a>
+        <a href="/privacy/" data-i18n="隐私政策">隐私政策</a><a href="/terms/" data-i18n="服务条款">服务条款</a>
       </div>
       <div class="footer-social">
         <a href="/" aria-label="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>

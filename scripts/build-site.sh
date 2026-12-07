@@ -52,6 +52,32 @@ cp shared/design-tokens.css dist/design-tokens.css
 cp -r shared/assets/. dist/assets/
 cp -r shared/pages/. dist/
 
+# ---- 2.6 i18n：语言包（唯一真源）+ 静态页运行时 ----
+# pack.js 把 zh/en 两套查表挂到 window.I18N，静态页用 <script> 同步加载，
+# 不依赖 fetch / CORS，file:// 本地预览同样可用。
+mkdir -p dist/i18n
+cp shared/i18n/i18n.js dist/i18n/i18n.js
+python3 - <<'PY'
+import json
+for name in ('zh', 'en'):
+    packs = json.load(open('shared/i18n/%s.json' % name, encoding='utf-8'))
+    flat = {}
+    for ns in packs.values():
+        flat.update(ns)
+    with open('dist/i18n/%s.js' % name, 'w', encoding='utf-8') as f:
+        f.write('window.I18N = window.I18N || {};\n')
+        f.write('window.I18N.%s = %s;\n' % (name, json.dumps(flat, ensure_ascii=False)))
+p = {}
+for name in ('zh', 'en'):
+    packs = json.load(open('shared/i18n/%s.json' % name, encoding='utf-8'))
+    flat = {}
+    for ns in packs.values():
+        flat.update(ns)
+    p[name] = flat
+with open('dist/i18n/pack.js', 'w', encoding='utf-8') as f:
+    f.write('window.I18N = %s;\n' % json.dumps(p, ensure_ascii=False))
+PY
+
 # ---- 4. SEO：robots.txt + sitemap.xml（新增页面后记得更新根目录 sitemap.xml）----
 cp robots.txt sitemap.xml dist/
 

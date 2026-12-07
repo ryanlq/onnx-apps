@@ -18,21 +18,23 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 灰度化</div>
-  <h1 class="tool-title">PDF 灰度化</h1>
-  <p class="tool-desc">把彩色 PDF 转为灰度（黑白）版本：适合打印省墨、统一扫描件风格。处理后为图像式页面（2x 高清渲染），原矢量文字将不可选中。</p>
-  <div class="notice"><b>隐私：</b>文件只在本机浏览器里渲染和转换，不上传、不经过服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / 灰度化</div>
+  <h1 class="tool-title" data-i18n="PDF 灰度化">PDF 灰度化</h1>
+  <p class="tool-desc" data-i18n="把彩色 PDF 转为灰度（黑白）版本：适合打印省墨、统一扫描件风格。处理后为图像式页面（2x 高清渲染），原矢量文字将不可选中。">把彩色 PDF 转为灰度（黑白）版本：适合打印省墨、统一扫描件风格。处理后为图像式页面（2x 高清渲染），原矢量文字将不可选中。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里渲染和转换，不上传、不经过服务器，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="#2563eb" stroke="none"/></svg>
       </div>
-      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
-      <div class="z-sub">每页渲染为高清灰度图后重建</div>
+      <div class="z-main" data-i18n="把一个 PDF 拖到这里，或点击选择">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="每页渲染为高清灰度图后重建">每页渲染为高清灰度图后重建</div>
     </div>
 
     <div class="hidden" id="panel">
@@ -40,53 +42,53 @@
         <span class="fname" id="fname"></span>
         <span class="fmeta" id="fmeta"></span>
         <span class="spacer"></span>
-        <button class="small" id="btnChange">换一个文件</button>
+        <button class="small" id="btnChange" data-i18n="换一个文件">换一个文件</button>
       </div>
 
       <div class="row">
         <label class="field">渲染清晰度
           <select id="dpi">
-            <option value="1.5">1.5x（快）</option>
-            <option value="2" selected>2x（推荐）</option>
-            <option value="3">3x（高清）</option>
+            <option value="1.5" data-i18n="1.5x（快）">1.5x（快）</option>
+            <option value="2" selected data-i18n="2x（推荐）">2x（推荐）</option>
+            <option value="3" data-i18n="3x（高清）">3x（高清）</option>
           </select>
         </label>
         <label class="field">输出格式
           <select id="fmt">
-            <option value="image/jpeg" selected>JPG（体积小）</option>
-            <option value="image/png">PNG（无损）</option>
+            <option value="image/jpeg" selected data-i18n="JPG（体积小）">JPG（体积小）</option>
+            <option value="image/png" data-i18n="PNG（无损）">PNG（无损）</option>
           </select>
         </label>
       </div>
 
       <div class="btn-row">
-        <button class="primary" id="btnApply">灰度化并下载</button>
+        <button class="primary" id="btnApply" data-i18n="灰度化并下载">灰度化并下载</button>
       </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>灰度化后还能恢复彩色吗？</summary>
-    <p>不能，灰度转换不可逆，建议处理前备份原文件。</p>
+    <summary data-i18n="灰度化后还能恢复彩色吗？">灰度化后还能恢复彩色吗？</summary>
+    <p data-i18n="不能，灰度转换不可逆，建议处理前备份原文件。">不能，灰度转换不可逆，建议处理前备份原文件。</p>
   </details>
   <details class="faq-item">
-    <summary>适合什么场景？</summary>
-    <p>黑白打印机省墨、减小文件体积，某些场景也便于后续 OCR 预处理。</p>
+    <summary data-i18n="适合什么场景？">适合什么场景？</summary>
+    <p data-i18n="黑白打印机省墨、减小文件体积，某些场景也便于后续 OCR 预处理。">黑白打印机省墨、减小文件体积，某些场景也便于后续 OCR 预处理。</p>
   </details>
   <details class="faq-item">
-    <summary>会改动原文件吗？</summary>
-    <p>不会，结果导出为新文件，原文件保持不变。</p>
+    <summary data-i18n="会改动原文件吗？">会改动原文件吗？</summary>
+    <p data-i18n="不会，结果导出为新文件，原文件保持不变。">不会，结果导出为新文件，原文件保持不变。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
-    <li><a href="scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
-    <li><a href="ocr.html">OCR 文字识别</a> —— 扫描件转文字</li>
-    <li><a href="metadata.html">PDF 元数据</a> —— 查看与清除</li>
+    <li><a href="compress.html" data-i18n="PDF 压缩">PDF 压缩</a> —— 扫描件瘦身</li>
+    <li><a href="scanfix.html" data-i18n="扫描件整理">扫描件整理</a> —— 旋转纠正、去白边</li>
+    <li><a href="ocr.html" data-i18n="OCR 文字识别">OCR 文字识别</a> —— 扫描件转文字</li>
+    <li><a href="metadata.html" data-i18n="PDF 元数据">PDF 元数据</a> —— 查看与清除</li>
   </ul>
 </div>
 </main>

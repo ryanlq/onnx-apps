@@ -36,23 +36,25 @@
   .pair.same .pwrap canvas { border-color: #a7f3d0; }
   .pair .pnum { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
 </style>
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / PDF 对比</div>
-  <h1 class="tool-title">PDF 对比</h1>
-  <p class="tool-desc">上传两个 PDF，逐页并排渲染比较。页面渲染一致标绿、不一致标红，页数不同也会提示。适合检查修改前后的版本差异。</p>
-  <div class="notice"><b>隐私：</b>文件只在本机浏览器里渲染和比对，不上传、不经过服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / PDF 对比</div>
+  <h1 class="tool-title" data-i18n="PDF 对比">PDF 对比</h1>
+  <p class="tool-desc" data-i18n="上传两个 PDF，逐页并排渲染比较。页面渲染一致标绿、不一致标红，页数不同也会提示。适合检查修改前后的版本差异。">上传两个 PDF，逐页并排渲染比较。页面渲染一致标绿、不一致标红，页数不同也会提示。适合检查修改前后的版本差异。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里渲染和比对，不上传、不经过服务器，断网也能用。</div>
 
   <div class="cmp-row">
     <div class="cmp-side card">
-      <h2>文件 A（原始）</h2>
-      <div class="dropzone" id="zoneA"><div class="z-main">文件 A 拖这里或点击选择</div></div>
+      <h2 data-i18n="文件 A（原始）">文件 A（原始）</h2>
+      <div class="dropzone" id="zoneA"><div class="z-main" data-i18n="文件 A 拖这里或点击选择">文件 A 拖这里或点击选择</div></div>
       <div class="filebar hidden" id="barA"><span class="fname" id="fnameA"></span><span class="fmeta" id="fmetaA"></span></div>
     </div>
     <div class="cmp-side card">
-      <h2>文件 B（修改后）</h2>
-      <div class="dropzone" id="zoneB"><div class="z-main">文件 B 拖这里或点击选择</div></div>
+      <h2 data-i18n="文件 B（修改后）">文件 B（修改后）</h2>
+      <div class="dropzone" id="zoneB"><div class="z-main" data-i18n="文件 B 拖这里或点击选择">文件 B 拖这里或点击选择</div></div>
       <div class="filebar hidden" id="barB"><span class="fname" id="fnameB"></span><span class="fmeta" id="fmetaB"></span></div>
     </div>
   </div>
@@ -63,27 +65,27 @@
   </div>
   <div class="msg" id="msg"></div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>怎么对比两个 PDF？</summary>
-    <p>上传两个 PDF，逐页并排渲染，自动标记内容不同的页面。</p>
+    <summary data-i18n="怎么对比两个 PDF？">怎么对比两个 PDF？</summary>
+    <p data-i18n="上传两个 PDF，逐页并排渲染，自动标记内容不同的页面。">上传两个 PDF，逐页并排渲染，自动标记内容不同的页面。</p>
   </details>
   <details class="faq-item">
-    <summary>页数不一样怎么办？</summary>
-    <p>按页码对齐显示，多出的页面单独列出。</p>
+    <summary data-i18n="页数不一样怎么办？">页数不一样怎么办？</summary>
+    <p data-i18n="按页码对齐显示，多出的页面单独列出。">按页码对齐显示，多出的页面单独列出。</p>
   </details>
   <details class="faq-item">
-    <summary>可以只对比部分页吗？</summary>
-    <p>可以选择页范围，只对比选中的页面。</p>
+    <summary data-i18n="可以只对比部分页吗？">可以只对比部分页吗？</summary>
+    <p data-i18n="可以选择页范围，只对比选中的页面。">可以选择页范围，只对比选中的页面。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
-    <li><a href="split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
-    <li><a href="rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
-    <li><a href="delete.html">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
+    <li><a href="merge.html" data-i18n="合并 PDF">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="split.html" data-i18n="拆分 PDF">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+    <li><a href="rotate.html" data-i18n="旋转 PDF 页面">旋转 PDF 页面</a> —— 90/180/270 度</li>
+    <li><a href="delete.html" data-i18n="删除 PDF 页面">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
   </ul>
 </div>
 </main>

@@ -3,30 +3,34 @@ import { ToastContainer } from "react-toastify";
 import "./App.css";
 import { apps, STATUS_TOAST } from "./app/registry";
 import { useToolRoute } from "./app/router";
+import { useT } from "./i18n";
+import LangSwitcher from "./i18n/LangSwitcher";
 
 // 加载状态组件
 function AppLoader() {
+  const t = useT();
   return (
     <div className="app-loader">
       <div className="loader-spinner"></div>
-      <p>加载中...</p>
+      <p>{t("加载中...")}</p>
     </div>
   );
 }
 
 // 获取分类标签
-function getCategoryLabel(category: string): string {
+function getCategoryLabel(category: string, t: (k: string) => string): string {
   const labels: Record<string, string> = {
-    image: "图像处理",
-    video: "视频处理",
-    audio: "音频处理",
-    other: "其他工具",
+    image: t("图像处理"),
+    video: t("视频处理"),
+    audio: t("音频处理"),
+    other: t("其他工具"),
   };
   return labels[category] || category;
 }
 
 function App() {
   const { navigate, activeTool } = useToolRoute();
+  const t = useT();
 
   // 打开工具：唯一 ToastContainer 按注册表渲染（首页时为默认 props）
   if (activeTool) {
@@ -55,20 +59,20 @@ function App() {
               Indie Tools
             </a>
             <nav className="main-nav">
-              <a href="/">首页</a>
-              <a className="active" href="/onnx/">AI 工具</a>
-              <a href="/guides/">指南</a>
-              <a href="/about/">关于</a>
+              <a href="/">{t("首页")}</a>
+              <a className="active" href="/onnx/">{t("AI 工具")}</a>
+              <a href="/guides/">{t("指南")}</a>
+              <a href="/about/">{t("关于")}</a>
             </nav>
-            <span className="lang-pill">🌐 中文</span>
+            <LangSwitcher />
           </div>
         </header>
 
         <div className="home-container">
           <div className="home-layout">
             <aside className="tool-sidebar">
-              <div className="side-title">全部工具</div>
-              <div className="side-group-label">AI 工具</div>
+              <div className="side-title">{t("全部工具")}</div>
+              <div className="side-group-label">{t("AI 工具")}</div>
               {apps.map((app) => (
                 <button
                   key={app.id}
@@ -77,43 +81,42 @@ function App() {
                   onClick={() => navigate(app.id)}
                 >
                   <span className="side-ico" aria-hidden="true">{app.icon}</span>
-                  <span>{app.title}</span>
+                  <span>{t(app.title)}</span>
                 </button>
               ))}
-              <div className="side-group-label">其他</div>
+              <div className="side-group-label">{t("其他")}</div>
               <a className="side-link" href="/pdftools/">
                 <span className="side-ico" aria-hidden="true">📄</span>
-                <span>PDF 工坊</span>
+                <span>{t("PDF 工坊")}</span>
               </a>
               <a className="side-link" href="/guides/">
                 <span className="side-ico" aria-hidden="true">📖</span>
-                <span>使用指南</span>
+                <span>{t("使用指南")}</span>
               </a>
             </aside>
 
             <div className="home-main">
               <nav className="crumbs">
-                <a href="/">首页</a> / AI 工具
+                <a href="/">{t("首页")}</a> / {t("AI 工具")}
               </nav>
 
               <section className="home-hero">
                 <div className="hero-copy">
-                  <h1 className="home-title">AI 工具</h1>
-                  <p className="home-subtitle">简单 · 私密 · 强大</p>
+                  <h1 className="home-title">{t("AI 工具")}</h1>
+                  <p className="home-subtitle">{t("简单 · 私密 · 强大")}</p>
                   <p>
-                    图片一键去背景、图像修复、超分辨率增强、语音转文字、AI
-                    小说去水——全部在浏览器本地运行
+                    {t("图片一键去背景、图像修复、超分辨率增强、语音转文字、AI 小说去水——全部在浏览器本地运行")}
                   </p>
                 </div>
                 <div className="hero-art">
                   <img
                     className="hero-cat"
                     src="/assets/cat-hero.svg"
-                    alt="抱着笔记本电脑的小猫"
+                    alt={t("抱着笔记本电脑的小猫")}
                   />
                   <div className="bubble">
-                    你的文件<br />
-                    <u>始终留在设备上！</u>
+                    {t("你的文件")}<br />
+                    <u>{t("始终留在设备上！")}</u>
                   </div>
                 </div>
               </section>
@@ -127,29 +130,29 @@ function App() {
                   >
                     {app.badge && <div className="app-badge">{app.badge}</div>}
                     <div className="app-icon">{app.icon}</div>
-                    <h3 className="app-title">{app.title}</h3>
-                    <p className="app-description">{app.description}</p>
+                    <h3 className="app-title">{t(app.title)}</h3>
+                    <p className="app-description">{t(app.description)}</p>
                     <div className="app-category">
                       <span className={`category-badge ${app.category}`}>
-                        {getCategoryLabel(app.category)}
+                        {getCategoryLabel(app.category, t)}
                       </span>
                     </div>
                   </div>
                 ))}
                 <a className="app-card" href="/pdftools/">
                   <div className="app-icon">📄</div>
-                  <h3 className="app-title">PDF 工坊</h3>
+                  <h3 className="app-title">{t("PDF 工坊")}</h3>
                   <p className="app-description">
-                    21 个本地 PDF 工具：合并、拆分、压缩、OCR……文件不上传
+                    {t("21 个本地 PDF 工具：合并、拆分、压缩、OCR……文件不上传")}
                   </p>
                   <div className="app-category">
-                    <span className="category-badge other">其他工具</span>
+                    <span className="category-badge other">{t("其他工具")}</span>
                   </div>
                 </a>
               </div>
 
               <div className="home-footer">
-                Powered by ONNX Runtime Web · <a href="/">← 返回 indie 工具箱</a>
+                Powered by ONNX Runtime Web · <a href="/">{t("← 返回 indie 工具箱")}</a>
               </div>
             </div>
           </div>

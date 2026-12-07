@@ -18,25 +18,27 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 扫描件整理</div>
-  <h1 class="tool-title">扫描件整理</h1>
-  <p class="tool-desc">多张扫描图或照片批量整理：自动按拍摄方向摆正、自动裁掉四周白边、可选统一灰度，最后合成一个干净的 PDF。全程在本机浏览器完成，不上传。</p>
-  <div class="notice"><b>隐私：</b>图片只在本机内存里处理和编码，不经过任何服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / 扫描件整理</div>
+  <h1 class="tool-title" data-i18n="扫描件整理">扫描件整理</h1>
+  <p class="tool-desc" data-i18n="多张扫描图或照片批量整理：自动按拍摄方向摆正、自动裁掉四周白边、可选统一灰度，最后合成一个干净的 PDF。全程在本机浏览器完成，不上传。">多张扫描图或照片批量整理：自动按拍摄方向摆正、自动裁掉四周白边、可选统一灰度，最后合成一个干净的 PDF。全程在本机浏览器完成，不上传。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>图片只在本机内存里处理和编码，不经过任何服务器，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone" data-multiple="1" data-accept="image/*,.jpg,.jpeg,.png,.webp">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85 1 6.6 2.6L21 8"/><path d="M21 3v5h-5"/></svg>
       </div>
-      <div class="z-main">把扫描图 / 拍照文件拖到这里，或点击选择</div>
-      <div class="z-sub">可一次选多张，支持 JPG / PNG / WebP</div>
+      <div class="z-main" data-i18n="把扫描图 / 拍照文件拖到这里，或点击选择">把扫描图 / 拍照文件拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="可一次选多张，支持 JPG / PNG / WebP">可一次选多张，支持 JPG / PNG / WebP</div>
     </div>
 
     <div class="hidden" id="listWrap">
-      <h2 style="margin:16px 0 10px">图片列表（自上而下为 PDF 页序）</h2>
+      <h2 style="margin:16px 0 10px" data-i18n="图片列表（自上而下为 PDF 页序）">图片列表（自上而下为 PDF 页序）</h2>
       <div id="filelist"></div>
 
       <div class="row" style="margin-top:16px">
@@ -44,24 +46,24 @@
         <label class="field"><input type="checkbox" id="optGray"> 统一灰度</label>
         <label class="field">页面版式
           <select id="layout">
-            <option value="a4" selected>A4 纵向（自适应居中）</option>
-            <option value="a4l">A4 横向</option>
-            <option value="orig">图片原始尺寸</option>
+            <option value="a4" selected data-i18n="A4 纵向（自适应居中）">A4 纵向（自适应居中）</option>
+            <option value="a4l" data-i18n="A4 横向">A4 横向</option>
+            <option value="orig" data-i18n="图片原始尺寸">图片原始尺寸</option>
           </select>
         </label>
         <label class="field">页边距
           <select id="margin">
-            <option value="0">无</option>
-            <option value="24" selected>适中（约 8mm）</option>
-            <option value="48">较宽（约 17mm）</option>
+            <option value="0" data-i18n="无">无</option>
+            <option value="24" selected data-i18n="适中（约 8mm）">适中（约 8mm）</option>
+            <option value="48" data-i18n="较宽（约 17mm）">较宽（约 17mm）</option>
           </select>
         </label>
       </div>
     </div>
 
     <div class="btn-row">
-      <button class="primary" id="btnFix" disabled>开始整理</button>
-      <button id="btnClear" disabled>清空列表</button>
+      <button class="primary" id="btnFix" disabled data-i18n="开始整理">开始整理</button>
+      <button id="btnClear" disabled data-i18n="清空列表">清空列表</button>
     </div>
 
     <div class="hidden" id="progWrap">
@@ -72,27 +74,27 @@
     <div class="msg" id="msg"></div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>能自动纠正方向吗？</summary>
-    <p>按 EXIF 方向批量纠正旋转，也支持手动旋转。</p>
+    <summary data-i18n="能自动纠正方向吗？">能自动纠正方向吗？</summary>
+    <p data-i18n="按 EXIF 方向批量纠正旋转，也支持手动旋转。">按 EXIF 方向批量纠正旋转，也支持手动旋转。</p>
   </details>
   <details class="faq-item">
-    <summary>白边怎么去掉？</summary>
-    <p>智能检测内容包围盒，自动裁掉四周留白。</p>
+    <summary data-i18n="白边怎么去掉？">白边怎么去掉？</summary>
+    <p data-i18n="智能检测内容包围盒，自动裁掉四周留白。">智能检测内容包围盒，自动裁掉四周留白。</p>
   </details>
   <details class="faq-item">
-    <summary>整理完是什么格式？</summary>
-    <p>所有图片整理合成一个 PDF，可顺带统一转灰度。</p>
+    <summary data-i18n="整理完是什么格式？">整理完是什么格式？</summary>
+    <p data-i18n="所有图片整理合成一个 PDF，可顺带统一转灰度。">所有图片整理合成一个 PDF，可顺带统一转灰度。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
-    <li><a href="crop.html">PDF 页面裁剪</a> —— 四边裁掉留白</li>
-    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
-    <li><a href="grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+    <li><a href="rotate.html" data-i18n="旋转 PDF 页面">旋转 PDF 页面</a> —— 90/180/270 度</li>
+    <li><a href="crop.html" data-i18n="PDF 页面裁剪">PDF 页面裁剪</a> —— 四边裁掉留白</li>
+    <li><a href="compress.html" data-i18n="PDF 压缩">PDF 压缩</a> —— 扫描件瘦身</li>
+    <li><a href="grayscale.html" data-i18n="PDF 灰度化">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
   </ul>
 </div>
 </main>

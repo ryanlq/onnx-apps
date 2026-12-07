@@ -18,21 +18,23 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 页面重排</div>
-  <h1 class="tool-title">页面重排</h1>
-  <p class="tool-desc">拖动缩略图调整页面顺序，右上角数字显示当前顺序。排好后点按钮按新顺序导出。</p>
-  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / 页面重排</div>
+  <h1 class="tool-title" data-i18n="页面重排">页面重排</h1>
+  <p class="tool-desc" data-i18n="拖动缩略图调整页面顺序，右上角数字显示当前顺序。排好后点按钮按新顺序导出。">拖动缩略图调整页面顺序，右上角数字显示当前顺序。排好后点按钮按新顺序导出。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       </div>
-      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
-      <div class="z-sub">读取后直接拖动缩略图排序</div>
+      <div class="z-main" data-i18n="把一个 PDF 拖到这里，或点击选择">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="读取后直接拖动缩略图排序">读取后直接拖动缩略图排序</div>
     </div>
 
     <div class="hidden" id="panel">
@@ -40,44 +42,44 @@
         <span class="fname" id="fname"></span>
         <span class="fmeta" id="fmeta"></span>
         <span class="spacer"></span>
-        <button class="small" id="btnChange">换一个文件</button>
+        <button class="small" id="btnChange" data-i18n="换一个文件">换一个文件</button>
       </div>
 
       <div class="row" style="justify-content:space-between">
-        <div class="hint" style="font-size:13px;color:var(--muted)">拖动缩略图可调整顺序；点击「重置」恢复原始顺序</div>
-        <button class="small" id="btnReset">重置顺序</button>
+        <div class="hint" style="font-size:13px;color:var(--muted)" data-i18n="拖动缩略图可调整顺序；点击「重置」恢复原始顺序">拖动缩略图可调整顺序；点击「重置」恢复原始顺序</div>
+        <button class="small" id="btnReset" data-i18n="重置顺序">重置顺序</button>
       </div>
 
       <div class="thumbs" id="thumbs"></div>
 
       <div class="btn-row">
-        <button class="primary" id="btnApply">按当前顺序导出</button>
+        <button class="primary" id="btnApply" data-i18n="按当前顺序导出">按当前顺序导出</button>
       </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>怎么调整页面顺序？</summary>
-    <p>拖拽页面缩略图即可上下移动，按拖好的顺序导出新文件。</p>
+    <summary data-i18n="怎么调整页面顺序？">怎么调整页面顺序？</summary>
+    <p data-i18n="拖拽页面缩略图即可上下移动，按拖好的顺序导出新文件。">拖拽页面缩略图即可上下移动，按拖好的顺序导出新文件。</p>
   </details>
   <details class="faq-item">
-    <summary>重排会改变页面内容吗？</summary>
-    <p>不会，只改变页面排列顺序，页面内容不变。</p>
+    <summary data-i18n="重排会改变页面内容吗？">重排会改变页面内容吗？</summary>
+    <p data-i18n="不会，只改变页面排列顺序，页面内容不变。">不会，只改变页面排列顺序，页面内容不变。</p>
   </details>
   <details class="faq-item">
-    <summary>整本 PDF 都能重排吗？</summary>
-    <p>可以，所有页面都参与拖拽排序，导出时按新顺序拼接。</p>
+    <summary data-i18n="整本 PDF 都能重排吗？">整本 PDF 都能重排吗？</summary>
+    <p data-i18n="可以，所有页面都参与拖拽排序，导出时按新顺序拼接。">可以，所有页面都参与拖拽排序，导出时按新顺序拼接。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
-    <li><a href="split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
-    <li><a href="delete.html">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
-    <li><a href="nup.html">PDF N-up 拼版</a> —— 多页合一页打印</li>
+    <li><a href="merge.html" data-i18n="合并 PDF">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="split.html" data-i18n="拆分 PDF">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+    <li><a href="delete.html" data-i18n="删除 PDF 页面">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
+    <li><a href="nup.html" data-i18n="PDF N-up 拼版">PDF N-up 拼版</a> —— 多页合一页打印</li>
   </ul>
 </div>
 </main>

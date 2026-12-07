@@ -19,21 +19,23 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / OCR 识别</div>
-  <h1 class="tool-title">OCR 文字识别</h1>
-  <p class="tool-desc">把扫描件 PDF、照片、截图里的文字识别成可复制、可搜索的纯文本，中文英文混排都支持。识别后会按文字位置自动还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。识别在本机浏览器完成，文件不上传。首次使用需要加载约 10 MB 的识别引擎，之后由浏览器缓存。</p>
-  <div class="notice"><b>隐私：</b>识别引擎和模型都随站点一起打包，识别过程完全离线，扫描件不会离开您的电脑，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / OCR 识别</div>
+  <h1 class="tool-title" data-i18n="OCR 文字识别">OCR 文字识别</h1>
+  <p class="tool-desc" data-i18n="把扫描件 PDF、照片、截图里的文字识别成可复制、可搜索的纯文本，中文英文混排都支持。识别后会按文字位置自动还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。识别在本机浏览器完成，文件不上传。首次使用需要加载约 10 MB 的识别引擎，之后由浏览器缓存。">把扫描件 PDF、照片、截图里的文字识别成可复制、可搜索的纯文本，中文英文混排都支持。识别后会按文字位置自动还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。识别在本机浏览器完成，文件不上传。首次使用需要加载约 10 MB 的识别引擎，之后由浏览器缓存。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>识别引擎和模型都随站点一起打包，识别过程完全离线，扫描件不会离开您的电脑，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone" data-multiple="1">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
       </div>
-      <div class="z-main">把扫描件 PDF 或图片拖到这里，或点击选择</div>
-      <div class="z-sub">支持 PDF、JPG、PNG、WebP；也可以一次选多张图片</div>
+      <div class="z-main" data-i18n="把扫描件 PDF 或图片拖到这里，或点击选择">把扫描件 PDF 或图片拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="支持 PDF、JPG、PNG、WebP；也可以一次选多张图片">支持 PDF、JPG、PNG、WebP；也可以一次选多张图片</div>
     </div>
 
     <div class="hidden" id="panel">
@@ -41,16 +43,16 @@
         <span class="fname" id="fname"></span>
         <span class="fmeta" id="fmeta"></span>
         <span class="spacer"></span>
-        <button class="small" id="btnChange">换一个文件</button>
+        <button class="small" id="btnChange" data-i18n="换一个文件">换一个文件</button>
       </div>
 
       <div id="pickWrap">
         <div class="row" id="pickBar" style="justify-content:space-between;margin-bottom:4px">
           <span class="hint" id="pickHint" style="margin:0"></span>
           <span class="row" style="gap:8px">
-            <button class="small" id="btnAll">全选</button>
-            <button class="small" id="btnInvert">反选</button>
-            <button class="small" id="btnNone">清空</button>
+            <button class="small" id="btnAll" data-i18n="全选">全选</button>
+            <button class="small" id="btnInvert" data-i18n="反选">反选</button>
+            <button class="small" id="btnNone" data-i18n="清空">清空</button>
           </span>
         </div>
         <div class="thumbs" id="thumbs"></div>
@@ -58,8 +60,8 @@
       </div>
 
       <div class="btn-row">
-        <button class="primary" id="btnRun">开始识别</button>
-        <button class="small hidden" id="btnStop">停止</button>
+        <button class="primary" id="btnRun" data-i18n="开始识别">开始识别</button>
+        <button class="small hidden" id="btnStop" data-i18n="停止">停止</button>
       </div>
 
       <div class="hidden" id="progWrap">
@@ -73,46 +75,46 @@
 
   <div class="card hidden" id="resultCard">
     <div class="row" style="justify-content:space-between">
-      <h2 style="margin:0">识别结果</h2>
+      <h2 style="margin:0" data-i18n="识别结果">识别结果</h2>
       <span class="row" style="gap:12px">
         <label class="field" style="font-size:13px;cursor:pointer" title="按文字位置还原阅读顺序，把表格拼成表格、把折行拼回段落">
           <input type="checkbox" id="chkSmart" checked> 智能排版
         </label>
-        <button class="small" id="btnCopy" disabled>复制全文</button>
-        <button class="small" id="btnTxt" disabled>下载 TXT</button>
-        <button class="small" id="btnMd" disabled>下载 Markdown</button>
-        <button class="small" id="btnJson" disabled>下载 JSON</button>
+        <button class="small" id="btnCopy" disabled data-i18n="复制全文">复制全文</button>
+        <button class="small" id="btnTxt" disabled data-i18n="下载 TXT">下载 TXT</button>
+        <button class="small" id="btnMd" disabled data-i18n="下载 Markdown">下载 Markdown</button>
+        <button class="small" id="btnJson" disabled data-i18n="下载 JSON">下载 JSON</button>
       </span>
     </div>
     <p class="hint" id="stats"></p>
     <div id="results"></div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>支持什么语言？</summary>
-    <p>中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。</p>
+    <summary data-i18n="支持什么语言？">支持什么语言？</summary>
+    <p data-i18n="中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。">中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。</p>
   </details>
   <details class="faq-item">
-    <summary>识别结果是什么样？</summary>
-    <p>按文字位置还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。</p>
+    <summary data-i18n="识别结果是什么样？">识别结果是什么样？</summary>
+    <p data-i18n="按文字位置还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。">按文字位置还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。</p>
   </details>
   <details class="faq-item">
-    <summary>扫描件 PDF 和图片都支持吗？</summary>
-    <p>都支持，PDF 会自动逐页渲染后识别。</p>
+    <summary data-i18n="扫描件 PDF 和图片都支持吗？">扫描件 PDF 和图片都支持吗？</summary>
+    <p data-i18n="都支持，PDF 会自动逐页渲染后识别。">都支持，PDF 会自动逐页渲染后识别。</p>
   </details>
   <details class="faq-item">
-    <summary>文件会上传吗？</summary>
-    <p>不会，引擎和模型都随站点打包，识别完全离线，断网也能用。</p>
+    <summary data-i18n="文件会上传吗？">文件会上传吗？</summary>
+    <p data-i18n="不会，引擎和模型都随站点打包，识别完全离线，断网也能用。">不会，引擎和模型都随站点打包，识别完全离线，断网也能用。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="pdftotext.html">PDF 提取文字</a> —— 转成 TXT 下载</li>
-    <li><a href="scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
-    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
-    <li><a href="extractimg.html">提取 PDF 图片</a> —— 导出内嵌图片</li>
+    <li><a href="pdftotext.html" data-i18n="PDF 提取文字">PDF 提取文字</a> —— 转成 TXT 下载</li>
+    <li><a href="scanfix.html" data-i18n="扫描件整理">扫描件整理</a> —— 旋转纠正、去白边</li>
+    <li><a href="compress.html" data-i18n="PDF 压缩">PDF 压缩</a> —— 扫描件瘦身</li>
+    <li><a href="extractimg.html" data-i18n="提取 PDF 图片">提取 PDF 图片</a> —— 导出内嵌图片</li>
   </ul>
 </div>
 </main>

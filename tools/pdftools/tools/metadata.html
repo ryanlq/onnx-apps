@@ -18,21 +18,23 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 元数据</div>
-  <h1 class="tool-title">元数据查看与清除</h1>
-  <p class="tool-desc">查看 PDF 内嵌的隐藏信息（标题、作者、创建工具、日期等），可一键全部清除后下载，也可逐项编辑。分享文件前清掉隐私信息。</p>
-  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / 元数据</div>
+  <h1 class="tool-title" data-i18n="元数据查看与清除">元数据查看与清除</h1>
+  <p class="tool-desc" data-i18n="查看 PDF 内嵌的隐藏信息（标题、作者、创建工具、日期等），可一键全部清除后下载，也可逐项编辑。分享文件前清掉隐私信息。">查看 PDF 内嵌的隐藏信息（标题、作者、创建工具、日期等），可一键全部清除后下载，也可逐项编辑。分享文件前清掉隐私信息。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="17" r="3"/></svg>
       </div>
-      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
-      <div class="z-sub">读取后展示全部元数据字段</div>
+      <div class="z-main" data-i18n="把一个 PDF 拖到这里，或点击选择">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="读取后展示全部元数据字段">读取后展示全部元数据字段</div>
     </div>
 
     <div class="hidden" id="panel">
@@ -40,41 +42,41 @@
         <span class="fname" id="fname"></span>
         <span class="fmeta" id="fmeta"></span>
         <span class="spacer"></span>
-        <button class="small" id="btnChange">换一个文件</button>
+        <button class="small" id="btnChange" data-i18n="换一个文件">换一个文件</button>
       </div>
 
-      <h2 style="margin:6px 0 10px;font-size:15px">元数据字段</h2>
+      <h2 style="margin:6px 0 10px;font-size:15px" data-i18n="元数据字段">元数据字段</h2>
       <table class="table" id="metaTable" style="margin-bottom:16px"></table>
 
       <div class="btn-row">
-        <button class="primary" id="btnClear">清除全部并下载</button>
-        <button id="btnSave">保存修改并下载</button>
+        <button class="primary" id="btnClear" data-i18n="清除全部并下载">清除全部并下载</button>
+        <button id="btnSave" data-i18n="保存修改并下载">保存修改并下载</button>
       </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>元数据里有什么？</summary>
-    <p>标题、作者、主题、关键词、创建工具、创建时间等文档属性。</p>
+    <summary data-i18n="元数据里有什么？">元数据里有什么？</summary>
+    <p data-i18n="标题、作者、主题、关键词、创建工具、创建时间等文档属性。">标题、作者、主题、关键词、创建工具、创建时间等文档属性。</p>
   </details>
   <details class="faq-item">
-    <summary>为什么要清除元数据？</summary>
-    <p>作者、公司等隐藏信息可能在分享或投稿时泄露隐私，建议清除。</p>
+    <summary data-i18n="为什么要清除元数据？">为什么要清除元数据？</summary>
+    <p data-i18n="作者、公司等隐藏信息可能在分享或投稿时泄露隐私，建议清除。">作者、公司等隐藏信息可能在分享或投稿时泄露隐私，建议清除。</p>
   </details>
   <details class="faq-item">
-    <summary>清除元数据会改变内容吗？</summary>
-    <p>不会，只清掉文档属性，正文完全不变。</p>
+    <summary data-i18n="清除元数据会改变内容吗？">清除元数据会改变内容吗？</summary>
+    <p data-i18n="不会，只清掉文档属性，正文完全不变。">不会，只清掉文档属性，正文完全不变。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
-    <li><a href="grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
-    <li><a href="watermark.html">PDF 加水印</a> —— 文字或图片水印</li>
-    <li><a href="ocr.html">OCR 文字识别</a> —— 扫描件转文字</li>
+    <li><a href="compress.html" data-i18n="PDF 压缩">PDF 压缩</a> —— 扫描件瘦身</li>
+    <li><a href="grayscale.html" data-i18n="PDF 灰度化">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
+    <li><a href="watermark.html" data-i18n="PDF 加水印">PDF 加水印</a> —— 文字或图片水印</li>
+    <li><a href="ocr.html" data-i18n="OCR 文字识别">OCR 文字识别</a> —— 扫描件转文字</li>
   </ul>
 </div>
 </main>

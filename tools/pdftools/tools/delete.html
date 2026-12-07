@@ -29,21 +29,23 @@
     background: var(--danger) radial-gradient(circle at center, #fff 0 3px, transparent 3.5px);
   }
 </style>
+<script src="/i18n/pack.js"></script>
+<script src="/i18n/i18n.js"></script>
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html">PDF 工坊</a> / 删除页面</div>
-  <h1 class="tool-title">删除页面</h1>
-  <p class="tool-desc">点击缩略图选中要删除的页面（选中页变淡并标红），可多选，然后点「删除选中页并下载」。未被选中的页面会全部保留。</p>
-  <div class="notice"><b>隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / 删除页面</div>
+  <h1 class="tool-title" data-i18n="删除页面">删除页面</h1>
+  <p class="tool-desc" data-i18n="点击缩略图选中要删除的页面（选中页变淡并标红），可多选，然后点「删除选中页并下载」。未被选中的页面会全部保留。">点击缩略图选中要删除的页面（选中页变淡并标红），可多选，然后点「删除选中页并下载」。未被选中的页面会全部保留。</p>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
       </div>
-      <div class="z-main">把一个 PDF 拖到这里，或点击选择</div>
-      <div class="z-sub">读取后点击缩略图标记要删除的页面</div>
+      <div class="z-main" data-i18n="把一个 PDF 拖到这里，或点击选择">把一个 PDF 拖到这里，或点击选择</div>
+      <div class="z-sub" data-i18n="读取后点击缩略图标记要删除的页面">读取后点击缩略图标记要删除的页面</div>
     </div>
 
     <div class="hidden" id="panel">
@@ -51,14 +53,14 @@
         <span class="fname" id="fname"></span>
         <span class="fmeta" id="fmeta"></span>
         <span class="spacer"></span>
-        <button class="small" id="btnChange">换一个文件</button>
+        <button class="small" id="btnChange" data-i18n="换一个文件">换一个文件</button>
       </div>
 
       <div class="row" style="justify-content:space-between">
         <div class="row" style="gap:8px">
-          <button class="small" id="btnAll">全选删除</button>
-          <button class="small" id="btnNone">全不选（全保留）</button>
-          <button class="small" id="btnInvert">反选</button>
+          <button class="small" id="btnAll" data-i18n="全选删除">全选删除</button>
+          <button class="small" id="btnNone" data-i18n="全不选（全保留）">全不选（全保留）</button>
+          <button class="small" id="btnInvert" data-i18n="反选">反选</button>
         </div>
         <div class="hint" style="font-size:13px;color:var(--muted)">已选中（将删除）<b id="delCount">0</b> 页 / 共 <b id="totalCount">0</b> 页</div>
       </div>
@@ -66,34 +68,34 @@
       <div class="thumbs" id="thumbs"></div>
 
       <div class="btn-row">
-        <button class="primary" id="btnApply" disabled>删除选中页并下载</button>
-        <span style="font-size:12.5px;color:var(--muted)">保留剩余页面导出</span>
+        <button class="primary" id="btnApply" disabled data-i18n="删除选中页并下载">删除选中页并下载</button>
+        <span style="font-size:12.5px;color:var(--muted)" data-i18n="保留剩余页面导出">保留剩余页面导出</span>
       </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 <div class="faq">
-  <h2>常见问题</h2>
+  <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
-    <summary>怎么选中要删除的页面？</summary>
-    <p>点击页面缩略图选中，可多选，选好后一键移除并导出。</p>
+    <summary data-i18n="怎么选中要删除的页面？">怎么选中要删除的页面？</summary>
+    <p data-i18n="点击页面缩略图选中，可多选，选好后一键移除并导出。">点击页面缩略图选中，可多选，选好后一键移除并导出。</p>
   </details>
   <details class="faq-item">
-    <summary>删错了怎么办？</summary>
-    <p>原文件不受影响，随时重新上传处理；重要页面建议先到「提取页面」备份一份。</p>
+    <summary data-i18n="删错了怎么办？">删错了怎么办？</summary>
+    <p data-i18n="原文件不受影响，随时重新上传处理；重要页面建议先到「提取页面」备份一份。">原文件不受影响，随时重新上传处理；重要页面建议先到「提取页面」备份一份。</p>
   </details>
   <details class="faq-item">
-    <summary>删除后文件会变小吗？</summary>
-    <p>会，导出文件只包含保留的页面，体积相应减小。</p>
+    <summary data-i18n="删除后文件会变小吗？">删除后文件会变小吗？</summary>
+    <p data-i18n="会，导出文件只包含保留的页面，体积相应减小。">会，导出文件只包含保留的页面，体积相应减小。</p>
   </details>
 </div>
 <div class="related">
-  <h2>相关工具</h2>
+  <h2 data-i18n="相关工具">相关工具</h2>
   <ul>
-    <li><a href="extract.html">提取 PDF 页面</a> —— 按范围导出指定页</li>
-    <li><a href="split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
-    <li><a href="organize.html">PDF 页面重排</a> —— 拖拽调整顺序</li>
-    <li><a href="merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
+    <li><a href="extract.html" data-i18n="提取 PDF 页面">提取 PDF 页面</a> —— 按范围导出指定页</li>
+    <li><a href="split.html" data-i18n="拆分 PDF">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
+    <li><a href="organize.html" data-i18n="PDF 页面重排">PDF 页面重排</a> —— 拖拽调整顺序</li>
+    <li><a href="merge.html" data-i18n="合并 PDF">合并 PDF</a> —— 多个 PDF 合成一个</li>
   </ul>
 </div>
 </main>
