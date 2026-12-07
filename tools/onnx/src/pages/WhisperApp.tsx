@@ -8,7 +8,7 @@
 import "../utils/transformersConfig";
 
 import { useRef, useState, useEffect } from "react";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import AppHeader from "../components/AppHeader";
 import "./WhisperApp.css";
 import {
@@ -453,7 +453,6 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
         )}
       </div>
 
-      <ToastContainer rtl autoClose={2000} position="bottom-right" />
     </div>
   );
 }

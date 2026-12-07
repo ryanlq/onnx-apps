@@ -10,7 +10,7 @@ import AppHeader from "../components/AppHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import { getModelUrls } from "../config/deployment";
 import "./RMBGApp.css";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 
 interface RMBGAppProps {
   onBack: () => void;
@@ -777,7 +777,6 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
           </div>
         </div>
       )}
-      <ToastContainer rtl autoClose={2000} position="bottom-right" />
     </div>
   );
 };

@@ -5,7 +5,7 @@
  */
 
 import { useRef, useState, useEffect } from "react";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import AppHeader from "../components/AppHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
@@ -846,7 +846,6 @@ export default function MIGANAppSimple({ onBack }: MIGANAppSimpleProps) {
         </div>
       )}
 
-      <ToastContainer rtl autoClose={2000} position="bottom-right" />
     </div>
   );
 }

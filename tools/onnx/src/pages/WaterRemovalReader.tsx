@@ -16,7 +16,7 @@ import {
 } from "../adapters/waterRemoval";
 import { parseEpub } from "../utils/epubParser";
 import "./WaterRemovalReader.css";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import {
   saveBookData as saveBookDataToIndexedDB,
   loadBookData as loadBookDataFromIndexedDB,
@@ -1612,7 +1612,6 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
         )}
       </div>
 
-      <ToastContainer autoClose={5000} position="bottom-right" limit={3} newestOnTop={true} />
     </div>
   );
 };

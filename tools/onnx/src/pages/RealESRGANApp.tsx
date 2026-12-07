@@ -12,7 +12,7 @@ import AppHeader from "../components/AppHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import enhance, { type EnhanceOptions } from "../adapters/realesrgan-adapter";
 import "./RMBGApp.css";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 
 interface RealESRGANAppProps {
   onBack: () => void;
@@ -536,7 +536,6 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
         )}
       </div>
 
-      <ToastContainer rtl autoClose={2000} position="bottom-right" />
     </div>
   );
 };
