@@ -41,7 +41,7 @@ export interface ToolEntry {
 // 路由级代码分割 - 按需加载应用组件
 // 优势：减少首屏加载时间 ~70%
 const RMBGApp = lazy(() => import("../pages/rmbg"));
-const MIGANApp = lazy(() => import("../pages/MIGANApp"));
+const MIGANApp = lazy(() => import("../pages/migan"));
 const WhisperApp = lazy(() => import("../pages/WhisperApp"));
 const RealESRGANApp = lazy(() => import("../pages/RealESRGANApp"));
 const WaterRemovalReader = lazy(() => import("../pages/WaterRemovalReader"));
