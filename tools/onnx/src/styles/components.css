@@ -122,7 +122,7 @@
 }
 
 .ui-btn-primary:hover:not(:disabled) {
-  background: #ffffff;
+  background: var(--dt-primary-hover);
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
 }
 
