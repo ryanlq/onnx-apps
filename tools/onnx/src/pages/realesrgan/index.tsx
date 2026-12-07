@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { useT } from "../../i18n";
 import ToolHeader from "../../components/ui/ToolHeader";
 import { useImageSize } from "../../hooks/useImageSize";
 import RealesrganHeaderActions from "./RealesrganHeaderActions";
@@ -19,6 +20,7 @@ interface RealESRGANAppProps {
  * 上传/结果/头部为独立组件；此文件只做状态编排与布局。
  */
 const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
+  const t = useT();
   const [currentImage, setCurrentImage] = useState<HTMLImageElement | null>(
     null,
   );
@@ -50,7 +52,7 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
   // 文件上传处理
   const handleFileSelect = (file: File) => {
     if (!file || !file.type.startsWith("image/")) {
-      toast.error("请选择图片文件");
+      toast.error(t("请选择图片文件"));
       return;
     }
 
@@ -86,7 +88,7 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
   return (
     <div className="rmbg-container">
       <ToolHeader
-        title="图像增强(4x)"
+        title={t("图像增强(4x)")}
         icon="🔍"
         onBack={onBack}
         actions={

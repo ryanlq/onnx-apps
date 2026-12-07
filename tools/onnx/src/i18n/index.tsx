@@ -17,22 +17,6 @@ const STORAGE_KEY = "indie-lang";
 const packs = enPacks as unknown as Record<string, Record<string, string>>;
 const DICT: Record<string, string> = {};
 Object.keys(packs).forEach((ns) => Object.assign(DICT, packs[ns]));
-const KEYS = Object.keys(DICT).sort((a, b) => b.length - a.length);
-
-const hasZh = (s: string) => /[\u4e00-\u9fff]/.test(s);
-
-/* 精确匹配优先；再按最长子串匹配，兼容带插值的文案 */
-export function translateText(s: string): string {
-  if (!s || !hasZh(s)) return s;
-  if (DICT[s] !== undefined) return DICT[s];
-  const norm = s.replace(/\s+/g, " ").trim();
-  if (norm !== s && DICT[norm] !== undefined) return DICT[norm];
-  for (let i = 0; i < KEYS.length; i++) {
-    const k = KEYS[i];
-    if (k.length >= 2 && s.indexOf(k) !== -1) return s.split(k).join(DICT[k]);
-  }
-  return s;
-}
 
 function detectLang(): Lang {
   const m = /[?&]lang=([^&]*)/.exec(window.location.search);
@@ -72,47 +56,8 @@ export function useT(): (key: string, params?: Params) => string {
   return useContext(I18nContext).t;
 }
 
-const ATTRS = ["title", "placeholder", "aria-label", "alt", "value"];
-
-/* DOM 兜底：把 React 渲染出的中文文本节点/属性就地翻译。
- * 与 t() 并存，保证任何遗漏的文案在英文模式下也不会残留中文。 */
-function translateDom() {
-  const walk = (node: Node) => {
-    if (node.nodeType === 3) {
-      const t = node.nodeValue || "";
-      if (!hasZh(t)) return;
-      const lead = (t.match(/^\s*/) || [""])[0];
-      const trail = (t.match(/\s*$/) || [""])[0];
-      const core = t.slice(lead.length, t.length - trail.length);
-      const rep = translateText(core);
-      if (rep !== core) node.nodeValue = lead + rep + trail;
-      return;
-    }
-    if (node.nodeType !== 1) return;
-    const el = node as Element;
-    const tag = el.tagName;
-    if (tag === "SCRIPT" || tag === "STYLE") return;
-    ATTRS.forEach((a) => {
-      const v = el.getAttribute(a);
-      if (v && hasZh(v)) {
-        const r = translateText(v);
-        if (r !== v) el.setAttribute(a, r);
-      }
-    });
-    Array.from(el.childNodes).forEach(walk);
-  };
-  walk(document.body);
-  if (document.title) document.title = translateText(document.title);
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.setAttribute("content", translateText(desc.getAttribute("content") || ""));
-}
-
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => {
-    const initial = detectLang();
-    document.documentElement.lang = initial === "en" ? "en" : "zh-CN";
-    return initial;
-  });
+  const [lang, setLangState] = useState<Lang>(detectLang);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
@@ -121,36 +66,27 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     if (l === "en") u.searchParams.set("lang", "en");
     else u.searchParams.delete("lang");
     window.history.replaceState(null, "", u.toString());
-    document.documentElement.lang = l === "en" ? "en" : "zh-CN";
   }, []);
+
+  /* html lang 由 state 驱动，不再在渲染期或 DOM 兜底里写文案 */
+  useEffect(() => {
+    document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+  }, [lang]);
 
   const t = useCallback(
     (key: string, params?: Params) => {
-      let out = lang === "en" ? (DICT[key] !== undefined ? DICT[key] : key) : key;
+      /* zh 模式：key 即中文原文（gettext 风格）；缺失 key 也回退原文 */
+      let out = lang === "en" && DICT[key] !== undefined ? DICT[key] : key;
       if (params) {
-        Object.keys(params).forEach((p) => {
-          out = out.split(`{${p}}`).join(String(params[p]));
-          out = out.split(`${p}`).join(String(params[p]));
+        Object.keys(params).forEach((name) => {
+          /* 只替换 {name} 占位符，不把参数名当普通子串全局替换 */
+          out = out.split(`{${name}}`).join(String(params[name]));
         });
       }
       return out;
     },
     [lang]
   );
-
-  useEffect(() => {
-    if (lang !== "en") return;
-    let applying = false;
-    const apply = () => {
-      if (applying) return;
-      applying = true;
-      try { translateDom(); } finally { applying = false; }
-    };
-    apply();
-    const mo = new MutationObserver(apply);
-    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-    return () => mo.disconnect();
-  }, [lang]);
 
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

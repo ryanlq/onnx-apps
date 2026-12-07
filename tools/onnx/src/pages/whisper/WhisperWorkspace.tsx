@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { RefObject } from "react";
 import {
   AVAILABLE_MODELS,
@@ -33,6 +34,7 @@ const WhisperWorkspace: React.FC<WhisperWorkspaceProps> = ({
   onTranscribe,
   onClearTranscript,
 }) => {
+  const t = useT();
   // 格式化时间戳
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
@@ -59,12 +61,12 @@ const WhisperWorkspace: React.FC<WhisperWorkspaceProps> = ({
             className="whisper-transcribe-button"
             onClick={onTranscribe}
           >
-            🎙️ 开始转录
+            {t("🎙️ 开始转录")}
           </button>
           <p className="whisper-hint">
-            首次使用需要下载模型文件 (
-            {AVAILABLE_MODELS[model as keyof typeof AVAILABLE_MODELS].size}
-            )
+            {t("首次使用需要下载模型文件 ({n})", {
+              n: AVAILABLE_MODELS[model as keyof typeof AVAILABLE_MODELS].size,
+            })}
           </p>
         </div>
       )}
@@ -73,7 +75,7 @@ const WhisperWorkspace: React.FC<WhisperWorkspaceProps> = ({
       {(isProcessing || isModelLoading) && (
         <div className="whisper-loading">
           <div className="whisper-spinner"></div>
-          <h3>{isModelLoading ? "加载模型中..." : "转录中..."}</h3>
+          <h3>{isModelLoading ? t("加载模型中...") : t("转录中...")}</h3>
           {loadingProgress > 0 && (
             <div className="whisper-progress">
               <div className="whisper-progress-bar">
@@ -89,7 +91,7 @@ const WhisperWorkspace: React.FC<WhisperWorkspaceProps> = ({
           )}
           {transcript && (
             <div className="whisper-preview">
-              <h4>实时转录:</h4>
+              <h4>{t("实时转录:")}</h4>
               <p>{transcript}</p>
             </div>
           )}
@@ -100,13 +102,13 @@ const WhisperWorkspace: React.FC<WhisperWorkspaceProps> = ({
       {transcript && !isProcessing && (
         <div className="whisper-result">
           <div className="whisper-result-header">
-            <h3>转录结果</h3>
+            <h3>{t("转录结果")}</h3>
             <div className="whisper-result-actions">
               <button
                 className="whisper-action-button"
                 onClick={onClearTranscript}
               >
-                🔄 重新转录
+                {t("🔄 重新转录")}
               </button>
             </div>
           </div>
@@ -135,18 +137,18 @@ const WhisperWorkspace: React.FC<WhisperWorkspaceProps> = ({
           {/* 统计信息 */}
           <div className="whisper-stats">
             <div className="whisper-stat">
-              <span className="whisper-stat-label">字符数:</span>
+              <span className="whisper-stat-label">{t("字符数:")}</span>
               <span className="whisper-stat-value">
                 {transcript.length}
               </span>
             </div>
             <div className="whisper-stat">
-              <span className="whisper-stat-label">片段数:</span>
+              <span className="whisper-stat-label">{t("片段数:")}</span>
               <span className="whisper-stat-value">{chunks.length}</span>
             </div>
             {chunks.length > 0 && (
               <div className="whisper-stat">
-                <span className="whisper-stat-label">总时长:</span>
+                <span className="whisper-stat-label">{t("总时长:")}</span>
                 <span className="whisper-stat-value">
                   {formatTime(chunks[chunks.length - 1].timestamp[1] || 0)}
                 </span>

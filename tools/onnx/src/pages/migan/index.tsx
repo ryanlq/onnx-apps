@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useT } from "../../i18n";
 import ToolHeader from "../../components/ui/ToolHeader";
 import { ProcessingOverlay } from "../../components/ui/ProcessingOverlay";
 import { useMiganInit } from "./useMiganInit";
@@ -22,6 +23,7 @@ interface MiganAppProps {
  * 各区块 UI 为独立组件；此文件只做状态编排与布局。
  */
 export default function MiganAppSimple({ onBack }: MiganAppProps) {
+  const t = useT();
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState<string>("");
   const [showComparison, setShowComparison] = useState(false); // 是否显示对比图
@@ -97,7 +99,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
   // 文件上传处理
   const handleFileSelect = async (file: File) => {
     if (!file || !file.type.startsWith("image/")) {
-      toast.error("请选择图片文件");
+      toast.error(t("请选择图片文件"));
       return;
     }
 
@@ -108,7 +110,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
     const { file: prepared, resized } = isMobileViewport
       ? await downscaleImageFile(file)
       : { file, resized: false };
-    if (resized) toast.info("图片已缩小至 1600px 以内以保证稳定运行");
+    if (resized) toast.info(t("图片已缩小至 1600px 以内以保证稳定运行"));
 
     setImageFile(prepared);
     const reader = new FileReader();
@@ -127,7 +129,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
           id: originalId,
           imageSrc: src,
           timestamp: Date.now(),
-          label: "原始图片",
+          label: t("原始图片"),
         },
       ]);
       setCurrentHistoryId(originalId);
@@ -161,7 +163,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
   return (
     <div className="app-container">
       <ToolHeader
-        title="图像修复"
+        title={t("图像修复")}
         icon="✨"
         onBack={onBack}
         actions={
@@ -202,7 +204,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
         onFile={handleFileSelect}
         onSlide={setSliderValue}
       />
-      {isProcessing && <ProcessingOverlay title="正在修复中..." />}
+      {isProcessing && <ProcessingOverlay title={t("正在修复中...")} />}
     </div>
   );
 }

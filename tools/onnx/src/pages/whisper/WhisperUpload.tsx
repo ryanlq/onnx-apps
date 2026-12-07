@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import { useFileDrop } from "../../hooks/useFileDrop";
 import {
   SUPPORTED_LANGUAGES,
@@ -26,6 +27,7 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
   task,
   setTask,
 }) => {
+  const t = useT();
   const {
     inputRef,
     openPicker,
@@ -46,7 +48,7 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
           fontSize: "12px",
         }}
       >
-        ✨ <strong>本地运行，不会上传您的音频文件</strong>
+        ✨ <strong>{t("本地运行，不会上传您的音频文件")}</strong>
       </div>
       <div
         className="whisper-upload-area"
@@ -55,11 +57,11 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
         onClick={openPicker}
       >
         <div className="whisper-upload-icon">🎤</div>
-        <div className="whisper-upload-text">点击上传音频文件</div>
+        <div className="whisper-upload-text">{t("点击上传音频文件")}</div>
         <div className="whisper-upload-subtext">
-          支持 WAV, MP3, M4A, OGG 等格式
+          {t("支持 WAV, MP3, M4A, OGG 等格式")}
           <br />
-          或拖拽音频文件到这里
+          {t("或拖拽音频文件到这里")}
         </div>
         <input
           ref={inputRef}
@@ -73,7 +75,7 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
       {/* 设置区域 */}
       <div className="whisper-settings">
         <div className="whisper-setting-group">
-          <label>语言</label>
+          <label>{t("语言")}</label>
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
@@ -87,7 +89,7 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
         </div>
 
         <div className="whisper-setting-group">
-          <label>模型</label>
+          <label>{t("模型")}</label>
           <select
             value={model}
             onChange={(e) => setModel(e.target.value as typeof model)}
@@ -101,26 +103,26 @@ const WhisperUpload: React.FC<WhisperUploadProps> = ({
         </div>
 
         <div className="whisper-setting-group">
-          <label>任务</label>
+          <label>{t("任务")}</label>
           <select
             value={task}
             onChange={(e) => setTask(e.target.value as typeof task)}
           >
-            <option value="transcribe">转录（保持原语言）</option>
-            <option value="translate">翻译（翻译成英文）</option>
+            <option value="transcribe">{t("转录（保持原语言）")}</option>
+            <option value="translate">{t("翻译（翻译成英文）")}</option>
           </select>
         </div>
       </div>
 
       {/* 模型信息卡片 */}
       <div className="whisper-model-info">
-        <h3>模型对比</h3>
+        <h3>{t("模型对比")}</h3>
         <div className="whisper-model-table">
           <div className="whisper-model-table-header">
-            <span>模型</span>
-            <span>大小</span>
-            <span>速度</span>
-            <span>准确度</span>
+            <span>{t("模型")}</span>
+            <span>{t("大小")}</span>
+            <span>{t("速度")}</span>
+            <span>{t("准确度")}</span>
           </div>
           {Object.entries(AVAILABLE_MODELS).map(([key, info]) => (
             <div

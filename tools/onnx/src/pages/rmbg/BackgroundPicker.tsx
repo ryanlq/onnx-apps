@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useT } from "../../i18n";
 import { backgroundStyles } from "./backgroundStyles";
 
 interface BackgroundPickerProps {
@@ -11,6 +12,7 @@ const BackgroundPicker: React.FC<BackgroundPickerProps> = ({
   backgroundType,
   onChange,
 }) => {
+  const t = useT();
   const [showBackgroundPicker, setShowBackgroundPicker] = useState(false);
   const backgroundPickerRef = useRef<HTMLDivElement>(null);
 
@@ -36,13 +38,13 @@ const BackgroundPicker: React.FC<BackgroundPickerProps> = ({
       <button
         className="background-picker-toggle"
         onClick={() => setShowBackgroundPicker(!showBackgroundPicker)}
-        title="切换背景"
+        title={t("切换背景")}
       >
         🎨
       </button>
       {showBackgroundPicker && (
         <div className="background-picker-panel">
-          <div className="background-picker-header">背景样式</div>
+          <div className="background-picker-header">{t("背景样式")}</div>
           <div className="background-picker-options">
             {Object.entries(backgroundStyles).map(([key, config]) => (
               <button

@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { RefObject } from "react";
 import { ImageCompare } from "../../components/ui/ImageCompare";
 
@@ -25,7 +26,9 @@ const RealesrganResult: React.FC<RealesrganResultProps> = ({
   processingProgress,
   processingStatus,
   onSlide,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <div className="rmbg-result-section" ref={containerRef}>
     {/* 进度显示 */}
     {isProcessing && (
@@ -100,8 +103,8 @@ const RealesrganResult: React.FC<RealesrganResultProps> = ({
         onSlide={processedResult ? onSlide : undefined}
         firstSrc={currentImage?.src ?? ""}
         secondSrc={processedResult || currentImage?.src || ""}
-        firstAlt="原始图片"
-        secondAlt="增强后图片"
+        firstAlt={t("原始图片")}
+        secondAlt={t("增强后图片")}
       />
 
       {/* 显示尺寸信息 */}
@@ -127,5 +130,6 @@ const RealesrganResult: React.FC<RealesrganResultProps> = ({
     </div>
   </div>
 );
+};
 
 export default RealesrganResult;

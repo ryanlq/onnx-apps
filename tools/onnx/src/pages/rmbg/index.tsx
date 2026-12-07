@@ -1,4 +1,5 @@
 import React, { useState, useRef } from "react";
+import { useT } from "../../i18n";
 import ToolHeader from "../../components/ui/ToolHeader";
 import { useImageSize } from "../../hooks/useImageSize";
 import { Dropzone } from "../../components/ui/Dropzone";
@@ -22,6 +23,7 @@ interface RMBGAppProps {
  * 头部按钮与背景选择器为独立组件；此文件只做状态编排与布局。
  */
 const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
+  const t = useT();
   const [currentImage, setCurrentImage] = useState<HTMLImageElement | null>(
     null,
   );
@@ -48,7 +50,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
   // 文件上传处理
   const handleFileSelect = (file: File) => {
     if (!file || !file.type.startsWith("image/")) {
-      toast.error("请选择图片文件");
+      toast.error(t("请选择图片文件"));
       return;
     }
 
@@ -114,7 +116,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
   return (
     <div className="rmbg-container">
       <ToolHeader
-        title="一键去背景"
+        title={t("一键去背景")}
         icon="⚡"
         onBack={onBack}
         actions={
@@ -148,14 +150,14 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
                   fontSize: "12px",
                 }}
               >
-                ⚡ <strong>本地运行，不会上传您的照片</strong>
+                ⚡ <strong>{t("本地运行，不会上传您的照片")}</strong>
               </div>
             }
           >
             <div className="ui-dropzone-icon">📸</div>
-            <div className="ui-dropzone-text">点击上传图片</div>
+            <div className="ui-dropzone-text">{t("点击上传图片")}</div>
             <div className="ui-dropzone-subtext">
-              拖拽图片到这里 (支持 JPG, PNG, WebP)
+              {t("拖拽图片到这里 (支持 JPG, PNG, WebP)")}
             </div>
           </Dropzone>
         )}
@@ -187,7 +189,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
         <BackgroundPicker backgroundType={backgroundType} onChange={setBackgroundType} />
       )}
 
-      {isProcessing && <ProcessingOverlay title="正在处理中..." />}
+      {isProcessing && <ProcessingOverlay title={t("正在处理中...")} />}
     </div>
   );
 };

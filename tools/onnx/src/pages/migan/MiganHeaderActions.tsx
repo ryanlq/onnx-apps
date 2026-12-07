@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import { ActionButton } from "../../components/ui/ActionButton";
 
 interface MiganHeaderActionsProps {
@@ -34,7 +35,9 @@ const MiganHeaderActions: React.FC<MiganHeaderActionsProps> = ({
   onShowComparison,
   onReset,
   onDownload,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <>
     {hasImage && (
       <>
@@ -48,7 +51,7 @@ const MiganHeaderActions: React.FC<MiganHeaderActionsProps> = ({
                   whiteSpace: "nowrap",
                 }}
               >
-                笔刷: {brushSize}
+                {t("笔刷: {n}", { n: brushSize })}
               </label>
               <input
                 className="migan-brush-slider"
@@ -60,33 +63,34 @@ const MiganHeaderActions: React.FC<MiganHeaderActionsProps> = ({
               />
             </div>
             <ActionButton variant="secondary" onClick={onClearMask} disabled={!hasMask}>
-              清空蒙版
+              {t("清空蒙版")}
             </ActionButton>
             <ActionButton
               onClick={onProcess}
               disabled={!isInitialized || isProcessing || !hasMask}
             >
-              {isProcessing ? "处理中..." : "✨ 开始修复"}
+              {isProcessing ? t("处理中...") : t("✨ 开始修复")}
             </ActionButton>
           </>
         )}
         {hasResult && showComparison && (
-          <ActionButton onClick={onExitComparison}>✏️ 返回编辑</ActionButton>
+          <ActionButton onClick={onExitComparison}>{t("✏️ 返回编辑")}</ActionButton>
         )}
         {hasResult && !showComparison && (
-          <ActionButton onClick={onShowComparison}>🔍 对比原图</ActionButton>
+          <ActionButton onClick={onShowComparison}>{t("🔍 对比原图")}</ActionButton>
         )}
         {hasResult && (
           <>
             <ActionButton variant="secondary" onClick={onReset} disabled={isProcessing}>
-              🗑️ 重新开始
+              {t("🗑️ 重新开始")}
             </ActionButton>
-            <ActionButton onClick={onDownload}>💾 下载结果</ActionButton>
+            <ActionButton onClick={onDownload}>{t("💾 下载结果")}</ActionButton>
           </>
         )}
       </>
     )}
   </>
 );
+};
 
 export default MiganHeaderActions;

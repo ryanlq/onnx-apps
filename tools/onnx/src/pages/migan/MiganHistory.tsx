@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { HistoryItem } from "./useMiganProcessing";
 
 interface MiganHistoryProps {
@@ -12,10 +13,12 @@ const MiganHistory: React.FC<MiganHistoryProps> = ({
   history,
   currentHistoryId,
   onItemClick,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <div className="history-sidebar">
     <div className="history-header">
-      <h3>修复历史</h3>
+      <h3>{t("修复历史")}</h3>
     </div>
     <div className="history-list">
       {history.map((item) => (
@@ -43,5 +46,6 @@ const MiganHistory: React.FC<MiganHistoryProps> = ({
     </div>
   </div>
 );
+};
 
 export default MiganHistory;

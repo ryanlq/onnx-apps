@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import { ActionButton } from "../../components/ui/ActionButton";
 
 interface RealesrganHeaderActionsProps {
@@ -24,30 +25,33 @@ const RealesrganHeaderActions: React.FC<RealesrganHeaderActionsProps> = ({
   onUseResult,
   onReset,
   onDownload,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <>
     {hasImage && !hasResult && !isProcessing && (
       <ActionButton onClick={onProcess} disabled={!isInitialized}>
-        🔍 4x 增强
+        {t("🔍 4x 增强")}
       </ActionButton>
     )}
     {isProcessing && (
       <ActionButton variant="secondary" onClick={onCancel}>
-        ❌ 取消
+        {t("❌ 取消")}
       </ActionButton>
     )}
     {hasResult && (
-      <ActionButton onClick={onUseResult}>🔄 再次增强</ActionButton>
+      <ActionButton onClick={onUseResult}>{t("🔄 再次增强")}</ActionButton>
     )}
     {hasImage && (
       <ActionButton variant="secondary" onClick={onReset}>
-        🗑️ 重新开始
+        {t("🗑️ 重新开始")}
       </ActionButton>
     )}
     {hasResult && (
-      <ActionButton onClick={onDownload}>💾 下载结果</ActionButton>
+      <ActionButton onClick={onDownload}>{t("💾 下载结果")}</ActionButton>
     )}
   </>
 );
+};
 
 export default RealesrganHeaderActions;

@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import { useFileDrop } from "../../hooks/useFileDrop";
 
 interface RealesrganUploadProps {
@@ -7,6 +8,7 @@ interface RealesrganUploadProps {
 
 /** 上传区：提示 + 拖拽/点击上传 + 使用提示（与 RealESRGAN 原 DOM 一致） */
 const RealesrganUpload: React.FC<RealesrganUploadProps> = ({ onFile }) => {
+  const t = useT();
   const {
     inputRef,
     areaRef,
@@ -29,7 +31,7 @@ const RealesrganUpload: React.FC<RealesrganUploadProps> = ({ onFile }) => {
           fontSize: "12px",
         }}
       >
-        🔍 <strong>本地运行，支持任意尺寸图片</strong>
+        🔍 <strong>{t("本地运行，支持任意尺寸图片")}</strong>
       </div>
       <div
         className="rmbg-upload-area"
@@ -40,9 +42,9 @@ const RealesrganUpload: React.FC<RealesrganUploadProps> = ({ onFile }) => {
         onDrop={handleDrop}
       >
         <div className="rmbg-upload-icon">📸</div>
-        <div className="rmbg-upload-text">点击上传图片</div>
+        <div className="rmbg-upload-text">{t("点击上传图片")}</div>
         <div className="rmbg-upload-subtext">
-          支持 4x 超分辨率增强 • 自动切片处理大图
+          {t("支持 4x 超分辨率增强 • 自动切片处理大图")}
         </div>
         <input
           ref={inputRef}
@@ -63,14 +65,14 @@ const RealesrganUpload: React.FC<RealesrganUploadProps> = ({ onFile }) => {
         }}
       >
         <h3 style={{ margin: "0 0 10px 0", color: "#60a5fa" }}>
-          💡 使用提示
+          {t("💡 使用提示")}
         </h3>
         <ul style={{ margin: 0, paddingLeft: "20px" }}>
-          <li>✅ 支持任意尺寸的图片（自动切片处理）</li>
-          <li>✅ 大图片会分块处理，显示实时进度</li>
-          <li>✅ 处理过程中可随时取消</li>
-          <li>模型大小：5.05 MB（FP16）</li>
-          <li>首次加载需要下载模型，请耐心等待</li>
+          <li>{t("✅ 支持任意尺寸的图片（自动切片处理）")}</li>
+          <li>{t("✅ 大图片会分块处理，显示实时进度")}</li>
+          <li>{t("✅ 处理过程中可随时取消")}</li>
+          <li>{t("模型大小：5.05 MB（FP16）")}</li>
+          <li>{t("首次加载需要下载模型，请耐心等待")}</li>
         </ul>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { BatchProgress } from "./types";
 
 interface BatchProgressModalProps {
@@ -14,11 +15,13 @@ const BatchProgressModal: React.FC<BatchProgressModalProps> = ({
   batchPaused,
   onTogglePause,
   onCancel,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <div className="batch-progress-overlay">
     <div className="batch-progress-modal">
       <div className="batch-progress-header">
-        <h3>📥 批量处理中...</h3>
+        <h3>{t("📥 批量处理中...")}</h3>
       </div>
       <div className="batch-progress-body">
         <div className="progress-bar-container">
@@ -31,31 +34,35 @@ const BatchProgressModal: React.FC<BatchProgressModalProps> = ({
             />
           </div>
           <div className="progress-text">
-            {batchProgress.processed} / {batchProgress.total} 章
+            {t("{done} / {all} chapters", {
+              done: batchProgress.processed,
+              all: batchProgress.total,
+            })}{" "}
             ({Math.round((batchProgress.processed / batchProgress.total) * 100)}%)
           </div>
         </div>
 
         {batchProgress.currentChapter && (
           <div className="current-chapter">
-            当前章节：{batchProgress.currentChapter}
+            {t("当前章节：{n}", { n: batchProgress.currentChapter })}
           </div>
         )}
 
         <div className="batch-progress-actions">
           <button className="progress-btn" onClick={onTogglePause}>
-            {batchPaused ? "▶ 继续" : "⏸ 暂停"}
+            {batchPaused ? t("▶ 继续") : t("⏸ 暂停")}
           </button>
           <button
             className="progress-btn progress-btn-cancel"
             onClick={onCancel}
           >
-            ✕ 取消
+            {t("✕ 取消")}
           </button>
         </div>
       </div>
     </div>
   </div>
 );
+};
 
 export default BatchProgressModal;

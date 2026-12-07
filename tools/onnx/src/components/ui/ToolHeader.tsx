@@ -40,7 +40,7 @@ const ToolHeader: React.FC<ToolHeaderProps> = ({
           <nav className="app-header-crumbs">
             <a href="/">{t("首页")}</a> / <a href="/onnx/">{t("AI 工具")}</a> / {t(title)}
           </nav>
-          <h3 className="app-header-title">{title}</h3>
+          <h3 className="app-header-title">{t(title)}</h3>
         </div>
       </div>
       <div className="app-header-actions">

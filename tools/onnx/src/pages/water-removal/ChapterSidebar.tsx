@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { ReaderChapter } from "./types";
 
 interface ChapterSidebarProps {
@@ -14,11 +15,13 @@ const ChapterSidebar: React.FC<ChapterSidebarProps> = ({
   currentChapter,
   onSelectChapter,
   onClose,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <div className="sidebar-overlay" onClick={onClose}>
     <div className="chapter-sidebar" onClick={(e) => e.stopPropagation()}>
       <div className="sidebar-header">
-        <h3>📑 章节目录</h3>
+        <h3>{t("📑 章节目录")}</h3>
         <button className="sidebar-close" onClick={onClose}>
           ✕
         </button>
@@ -42,5 +45,6 @@ const ChapterSidebar: React.FC<ChapterSidebarProps> = ({
     </div>
   </div>
 );
+};
 
 export default ChapterSidebar;

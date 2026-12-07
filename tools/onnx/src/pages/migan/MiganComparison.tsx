@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { RefObject } from "react";
 import { ImageCompare } from "../../components/ui/ImageCompare";
 
@@ -19,7 +20,9 @@ const MiganComparison: React.FC<MiganComparisonProps> = ({
   imageSize,
   onSlide,
   containerRef,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <div className="app-result-section" ref={containerRef}>
     <div
       className="app-slider-container"
@@ -40,11 +43,12 @@ const MiganComparison: React.FC<MiganComparisonProps> = ({
         onSlide={onSlide}
         firstSrc={imageSrc}
         secondSrc={resultSrc}
-        firstAlt="原始图片"
-        secondAlt="修复结果"
+        firstAlt={t("原始图片")}
+        secondAlt={t("修复结果")}
       />
     </div>
   </div>
 );
+};
 
 export default MiganComparison;

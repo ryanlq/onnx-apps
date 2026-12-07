@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { ScoredParagraph } from "./types";
 
 interface ParagraphListProps {
@@ -15,6 +16,7 @@ const ParagraphList: React.FC<ParagraphListProps> = ({
   expandedPlaceholders,
   setExpandedPlaceholders,
 }) => {
+  const t = useT();
   // 连续被折叠的段落计数
   const countConsecutiveFolded = (index: number) => {
     let count = 0;
@@ -63,7 +65,7 @@ const ParagraphList: React.FC<ParagraphListProps> = ({
                 <div className="placeholder-content">
                   <div className="placeholder-header">
                     <span className="placeholder-icon">🔽</span>
-                    <span className="placeholder-text">点击折叠</span>
+                    <span className="placeholder-text">{t("点击折叠")}</span>
                   </div>
                   <div className="placeholder-texts">
                     {paragraphs.slice(index, index + foldedCount).map((p) => (
@@ -76,7 +78,9 @@ const ParagraphList: React.FC<ParagraphListProps> = ({
               ) : (
                 <>
                   <span className="placeholder-icon">•••</span>
-                  <span className="placeholder-text">已折叠 {foldedCount} 段</span>
+                  <span className="placeholder-text">
+                    {t("已折叠 {n} 段", { n: foldedCount })}
+                  </span>
                 </>
               )}
             </div>

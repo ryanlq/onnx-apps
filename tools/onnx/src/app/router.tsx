@@ -26,13 +26,11 @@ function readLocation(): ToolId {
 }
 
 function buildUrl(toolId: ToolId): string {
-  if (toolId) {
-    const { origin, pathname } = window.location;
-    return `${origin}${pathname}#/${toolId}`;
-  }
-  // 回到首页：去掉 hash
+  /* 从当前 URL 出发，保留除 app 外的查询参数（尤其 lang），再设置 hash。
+   * 这样分享出去的深链仍然带着语言选择。 */
   const url = new URL(window.location.href);
-  url.hash = "";
+  url.searchParams.delete("app");
+  url.hash = toolId ? `/${toolId}` : "";
   return url.toString();
 }
 

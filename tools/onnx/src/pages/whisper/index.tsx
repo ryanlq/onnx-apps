@@ -1,6 +1,7 @@
 // 必须在最开始导入配置（副作用顺序：transformersConfig 先于一切）
 import "../../utils/transformersConfig";
 
+import { useT } from "../../i18n";
 import { useRef, useState } from "react";
 import ToolHeader from "../../components/ui/ToolHeader";
 import { useWhisperInit } from "./useWhisperInit";
@@ -21,6 +22,7 @@ interface WhisperAppProps {
  * 上传/工作区为独立组件；此文件只做状态编排与布局。
  */
 export default function WhisperApp({ onBack }: WhisperAppProps) {
+  const t = useT();
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [audioUrl, setAudioUrl] = useState<string>("");
 
@@ -56,7 +58,7 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
   // 文件上传处理
   const handleFileSelect = (file: File) => {
     if (!file || !file.type.startsWith("audio/")) {
-      toast.error("请选择音频文件");
+      toast.error(t("请选择音频文件"));
       return;
     }
 
@@ -83,7 +85,7 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
   return (
     <div className="app-container">
       <ToolHeader
-        title="语音识别"
+        title={t("语音识别")}
         icon="🎤"
         onBack={onBack}
         actions={
@@ -94,14 +96,14 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
                 className="app-header-btn app-header-btn-secondary"
                 onClick={resetAll}
               >
-                🗑️ 重新开始
+                {t("🗑️ 重新开始")}
               </button>
               {transcript && (
                 <button
                   className="app-header-btn app-header-btn-primary"
                   onClick={downloadTranscript}
                 >
-                  💾 下载结果
+                  {t("💾 下载结果")}
                 </button>
               )}
             </>

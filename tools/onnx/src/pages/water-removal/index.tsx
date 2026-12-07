@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import { toast } from "react-toastify";
 import ToolHeader from "../../components/ui/ToolHeader";
 import { useWaterRemoval } from "./useWaterRemoval";
@@ -21,6 +22,7 @@ interface WaterRemovalReaderProps {
  * useFileUpload），UI 块全部拆为子组件。
  */
 const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
+  const t = useT();
   const vm = useWaterRemoval();
   const {
     rawText,
@@ -68,7 +70,7 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
   return (
     <div className="water-removal-reader">
       <ToolHeader
-        title="去水阅读"
+        title={t("去水阅读")}
         icon="📖"
         onBack={onBack}
         style={{
@@ -157,12 +159,12 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
                   setBatchPaused(newPausedState);
                 }}
                 onCancel={() => {
-                  if (window.confirm("确定要取消批量处理吗？")) {
+                  if (window.confirm(t("确定要取消批量处理吗？"))) {
                     batchCancelledRef.current = true; // ✅ 设置取消标志
                     batchPausedRef.current = false;
                     setBatchProcessing(false);
                     setBatchPaused(false);
-                    toast.info("正在取消批量处理...");
+                    toast.info(t("正在取消批量处理..."));
                   }
                 }}
               />
@@ -170,7 +172,7 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
 
             {paragraphs.length === 0 ? (
               <div className="empty-chapter-hint">
-                <p>📖 正在加载章节内容...</p>
+                <p>{t("📖 正在加载章节内容...")}</p>
               </div>
             ) : (
               <ParagraphList

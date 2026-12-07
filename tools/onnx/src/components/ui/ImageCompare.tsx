@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
+import { useT } from "../../i18n";
 
 export interface ImageCompareProps {
   /** 外层容器类名（如 "rmbg-slider-container"） */
@@ -35,6 +36,7 @@ export function ImageCompare({
   firstAlt,
   secondAlt,
 }: ImageCompareProps) {
+  const t = useT();
   return (
     <div className={containerClassName} style={containerStyle}>
       <ImgComparisonSlider
@@ -50,7 +52,7 @@ export function ImageCompare({
         <img
           slot="first"
           src={firstSrc}
-          alt={firstAlt ?? "原始图片"}
+          alt={firstAlt ?? t("原始图片")}
           style={{
             width: "100%",
             height: "100%",
@@ -61,7 +63,7 @@ export function ImageCompare({
         <img
           slot="second"
           src={secondSrc}
-          alt={secondAlt ?? "处理后图片"}
+          alt={secondAlt ?? t("处理后图片")}
           style={{
             width: "100%",
             height: "100%",

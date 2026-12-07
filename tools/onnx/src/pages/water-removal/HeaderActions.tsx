@@ -1,4 +1,5 @@
 import React from "react";
+import { useT } from "../../i18n";
 import type { RemovalStats } from "./types";
 
 interface HeaderActionsProps {
@@ -30,7 +31,9 @@ const HeaderActions: React.FC<HeaderActionsProps> = ({
   onToggleSidebar,
   onToggleSettings,
   onClearBook,
-}) => (
+}) => {
+  const t = useT();
+  return (
   <>
     {chaptersLength > 0 && (
       <>
@@ -40,16 +43,18 @@ const HeaderActions: React.FC<HeaderActionsProps> = ({
             className="app-header-btn app-header-btn-secondary"
             onClick={onPrevChapter}
             disabled={currentChapter === 0}
-            title="上一章"
+            title={t("上一章")}
           >
             ←
           </button>
-          <span className="chapter-nav-current">第{currentChapter + 1}章</span>
+          <span className="chapter-nav-current">
+            {t("第{n}章", { n: currentChapter + 1 })}
+          </span>
           <button
             className="app-header-btn app-header-btn-secondary"
             onClick={onNextChapter}
             disabled={currentChapter === chaptersLength - 1}
-            title="下一章"
+            title={t("下一章")}
           >
             →
           </button>
@@ -63,36 +68,36 @@ const HeaderActions: React.FC<HeaderActionsProps> = ({
           className="app-header-btn app-header-btn-secondary"
           onClick={onBatchProcess}
           disabled={batchProcessing || chaptersLength === 0}
-          title="批量处理所有章节"
+          title={t("批量处理所有章节")}
           style={{ marginLeft: "8px" }}
         >
-          {batchProcessing ? "🔄 处理中..." : "📥 批量处理"}
+          {batchProcessing ? t("🔄 处理中...") : t("📥 批量处理")}
         </button>
 
         <button
           className="app-header-btn app-header-btn-secondary"
           onClick={onExport}
           disabled={chaptersLength === 0}
-          title="导出去水后的文本"
+          title={t("导出去水后的文本")}
           style={{ marginLeft: "4px" }}
         >
-          📤 导出
+          {t("📤 导出")}
         </button>
 
         {/* 目录按钮 */}
         <button
           className="app-header-btn app-header-btn-secondary"
           onClick={onToggleSidebar}
-          title="目录"
+          title={t("目录")}
         >
-          📑目录({chaptersLength})
+          {t("📑目录({n})", { n: chaptersLength })}
         </button>
 
         {/* 设置按钮 */}
         <button
           className={`app-header-btn ${settingsOpen ? "app-header-btn-primary" : "app-header-btn-secondary"}`}
           onClick={onToggleSettings}
-          title="高级设置"
+          title={t("高级设置")}
         >
           ⚙️
         </button>
@@ -103,7 +108,7 @@ const HeaderActions: React.FC<HeaderActionsProps> = ({
             <span className="stats-compact-value">{removalStats.keptWords}</span>
             <span className="stats-compact-slash">/</span>
             <span className="stats-compact-total">{removalStats.originalWords}</span>
-            <span className="stats-compact-unit">字</span>
+            <span className="stats-compact-unit">{t("字")}</span>
             <span className="stats-compact-reduction">
               -{removalStats.removalRate}%
             </span>
@@ -115,11 +120,12 @@ const HeaderActions: React.FC<HeaderActionsProps> = ({
           onClick={onClearBook}
           disabled={chaptersLength === 0 || batchProcessing}
         >
-          🗑️ 新任务
+          {t("🗑️ 新任务")}
         </button>
       </>
     )}
   </>
 );
+};
 
 export default HeaderActions;
