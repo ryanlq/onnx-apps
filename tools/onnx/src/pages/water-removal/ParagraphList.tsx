@@ -5,7 +5,7 @@ interface ParagraphListProps {
   paragraphs: ScoredParagraph[];
   visibleParagraphs: Set<number>;
   expandedPlaceholders: Set<number>;
-  onTogglePlaceholder: (paraId: number) => void;
+  setExpandedPlaceholders: (next: Set<number>) => void;
 }
 
 /** 段落列表：可见段落直出，连续被折叠的段落合并成一个可展开的占位符 */
@@ -13,7 +13,7 @@ const ParagraphList: React.FC<ParagraphListProps> = ({
   paragraphs,
   visibleParagraphs,
   expandedPlaceholders,
-  onTogglePlaceholder,
+  setExpandedPlaceholders,
 }) => {
   // 连续被折叠的段落计数
   const countConsecutiveFolded = (index: number) => {
@@ -45,7 +45,19 @@ const ParagraphList: React.FC<ParagraphListProps> = ({
             <div
               key={`placeholder-${para.id}`}
               className={`folded-placeholder ${isExpanded ? "expanded" : ""}`}
-              onClick={() => onTogglePlaceholder(para.id)}
+              onClick={() => {
+                if (isExpanded) {
+                  // 恢复折叠
+                  setExpandedPlaceholders(
+                    new Set([...expandedPlaceholders].filter((id) => id !== para.id)),
+                  );
+                } else {
+                  // 展开这些段落（在占位符中显示原文）
+                  setExpandedPlaceholders(
+                    new Set([...expandedPlaceholders, para.id]),
+                  );
+                }
+              }}
             >
               {isExpanded ? (
                 <div className="placeholder-content">

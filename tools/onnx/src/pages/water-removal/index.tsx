@@ -65,19 +65,6 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
     reprocessCurrentChapter,
   } = vm;
 
-  // 折叠占位符展开 / 收起
-  const handleTogglePlaceholder = (paraId: number) => {
-    if (expandedPlaceholders.has(paraId)) {
-      // 恢复折叠
-      setExpandedPlaceholders(
-        new Set([...expandedPlaceholders].filter((id) => id !== paraId)),
-      );
-    } else {
-      // 展开这些段落（在占位符中显示原文）
-      setExpandedPlaceholders(new Set([...expandedPlaceholders, paraId]));
-    }
-  };
-
   return (
     <div className="water-removal-reader">
       <ToolHeader
@@ -190,7 +177,7 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
                 paragraphs={paragraphs}
                 visibleParagraphs={visibleParagraphs}
                 expandedPlaceholders={expandedPlaceholders}
-                onTogglePlaceholder={handleTogglePlaceholder}
+                setExpandedPlaceholders={setExpandedPlaceholders}
               />
             )}
           </div>

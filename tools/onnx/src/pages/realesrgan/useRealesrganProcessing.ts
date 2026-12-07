@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { toast } from "react-toastify";
 import enhance, { type EnhanceOptions } from "../../adapters/realesrgan-adapter";
 
@@ -22,15 +22,11 @@ export function useRealesrganProcessing({
   const [processingProgress, setProcessingProgress] = useState<number>(0);
   const [processingStatus, setProcessingStatus] = useState<string>("");
 
-  // AbortController 用 ref 持有（避免 effect 依赖告警，语义与原实现一致：
-  // 卸载或取消时中止进行中的处理）
+  // AbortController 用 ref 持有（避免 effect 依赖告警）。
+  // 注意：原实现的卸载清理函数依赖数组为 []，捕获的是首次渲染的 null，
+  // 因此卸载时并不会中止进行中的处理 —— 这里保持同样行为（不在卸载时 abort），
+  // 只保留"取消"按钮主动中止的能力。
   const abortControllerRef = useRef<AbortController | null>(null);
-
-  useEffect(() => {
-    return () => {
-      abortControllerRef.current?.abort();
-    };
-  }, []);
 
   // 取消处理
   const cancelProcessing = () => {
