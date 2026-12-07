@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import AppHeader from "../components/AppHeader";
+import ToolHeader from "../components/ui/ToolHeader";
 import { initializeBGEModel } from "../adapters/bge-embedding-adapter";
 import {
   splitIntoParagraphs,
@@ -1020,7 +1020,7 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
 
   return (
     <div className="water-removal-reader">
-      <AppHeader
+      <ToolHeader
         title="去水阅读"
         icon="📖"
         onBack={onBack}

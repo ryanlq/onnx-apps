@@ -1,15 +1,21 @@
-/* ========== 通用应用样式 ========== */
+/* ========== 工具通用布局样式 ==========
+ * 由原 AppCommon.css（.app-*）与 RMBGApp.css（.rmbg-* 别名段）合并而来。
+ * 双选择器保证：RMBG / RealESRGAN 的 rmbg-* 类名与 MIGAN 的 app-* 类名样式逐字不变。
+ * 注意：Whisper / Reader 的 chunk 不 import 本文件，避免为它们新增规则（类名冲突约束）。
+ */
 
 /* 容器 */
+.rmbg-container,
 .app-container {
   width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #101010;
+  background: var(--color-bg);
 }
 
 /* 主内容区域 */
+.rmbg-content,
 .app-content {
   flex: 1;
   min-height: 0; /* 允许 flex 子元素收缩 */
@@ -20,6 +26,7 @@
 }
 
 /* 上传区域 */
+.rmbg-upload-section,
 .app-upload-section {
   width: 100%;
   max-width: 500px;
@@ -37,9 +44,10 @@
   }
 }
 
+.rmbg-upload-area,
 .app-upload-area {
   border: 2px dashed rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 40px 32px;
   background: rgba(26, 26, 26, 0.5);
   transition: all 0.2s ease;
@@ -47,35 +55,41 @@
   text-align: center;
 }
 
+.rmbg-upload-area:hover,
 .app-upload-area:hover {
   border-color: rgba(255, 255, 255, 0.3);
   background: rgba(255, 255, 255, 0.03);
 }
 
+.rmbg-upload-area.drag-over,
 .app-upload-area.drag-over {
   border-color: #e5e5e5;
   background: rgba(255, 255, 255, 0.05);
 }
 
+.rmbg-upload-icon,
 .app-upload-icon {
   font-size: 48px;
   margin-bottom: 12px;
   opacity: 0.7;
 }
 
+.rmbg-upload-text,
 .app-upload-text {
-  color: #d7d7d7;
+  color: var(--color-text-primary);
   font-size: 15px;
   font-weight: 500;
   margin-bottom: 6px;
 }
 
+.rmbg-upload-subtext,
 .app-upload-subtext {
-  color: #9ca3af;
-  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
 }
 
 /* 结果展示区域 */
+.rmbg-result-section,
 .app-result-section {
   flex: 1;
   align-items: center;
@@ -88,20 +102,21 @@
   overflow: hidden;
 }
 
+.rmbg-slider-container,
 .app-slider-container {
   flex: 1;
   min-height: 0; /* 允许收缩以适应可用空间 */
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  background: #1a1a1a;
+  background: var(--color-surface);
   border: 1px solid rgba(255, 255, 255, 0.05);
   /* 棋盘格背景 */
   background-image:
-    linear-gradient(45deg, #2a2a2a 25%, transparent 25%),
-    linear-gradient(-45deg, #2a2a2a 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #2a2a2a 75%),
-    linear-gradient(-45deg, transparent 75%, #2a2a2a 75%);
+    linear-gradient(45deg, var(--color-surface-2) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-surface-2) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-surface-2) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-surface-2) 75%);
   background-size: 20px 20px;
   background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
   display: flex;
@@ -111,6 +126,7 @@
 }
 
 /* 处理中遮罩 */
+.rmbg-processing-overlay,
 .app-processing-overlay {
   position: fixed;
   top: 0;
@@ -126,20 +142,23 @@
   animation: fadeIn 0.15s ease;
 }
 
+.rmbg-processing-overlay.show,
 .app-processing-overlay.show {
   display: flex;
 }
 
+.rmbg-processing-content,
 .app-processing-content {
-  background: #1a1a1a;
+  background: var(--color-surface);
   padding: 32px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   text-align: center;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-overlay);
   min-width: 240px;
 }
 
+.rmbg-spinner,
 .app-spinner {
   width: 40px;
   height: 40px;
@@ -155,14 +174,16 @@
   100% { transform: rotate(360deg); }
 }
 
+.rmbg-processing-content h3,
 .app-processing-content h3 {
-  color: #d7d7d7;
-  font-size: 16px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-md);
   margin-bottom: 6px;
 }
 
+.rmbg-processing-content p,
 .app-processing-content p {
-  color: #9ca3af;
+  color: var(--color-text-secondary);
   font-size: 13px;
 }
 
@@ -189,22 +210,27 @@
 
 /* 响应式设计 */
 @media (max-width: 768px) {
+  .rmbg-container,
   .app-container {
     padding: 12px;
   }
 
+  .rmbg-upload-area,
   .app-upload-area {
     padding: 32px 20px;
   }
 
+  .rmbg-upload-icon,
   .app-upload-icon {
     font-size: 40px;
   }
 
+  .rmbg-upload-text,
   .app-upload-text {
     font-size: 14px;
   }
 
+  .rmbg-upload-subtext,
   .app-upload-subtext {
     font-size: 11px;
   }

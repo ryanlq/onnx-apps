@@ -9,7 +9,7 @@ import "../utils/transformersConfig";
 
 import { useRef, useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import AppHeader from "../components/AppHeader";
+import ToolHeader from "../components/ui/ToolHeader";
 import "./WhisperApp.css";
 import {
   transcribe,
@@ -195,7 +195,7 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
 
   return (
     <div className="app-container">
-      <AppHeader
+      <ToolHeader
         title="语音识别"
         icon="🎤"
         onBack={onBack}

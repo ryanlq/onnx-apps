@@ -6,9 +6,14 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
-import AppHeader from "../components/AppHeader";
-import { ImgComparisonSlider } from "@img-comparison-slider/react";
+import ToolHeader from "../components/ui/ToolHeader";
 import { getModelUrls } from "../config/deployment";
+import { useImageSize } from "../hooks/useImageSize";
+import { Dropzone } from "../components/ui/Dropzone";
+import { ImageCompare } from "../components/ui/ImageCompare";
+import { ProcessingOverlay } from "../components/ui/ProcessingOverlay";
+import { ActionButton } from "../components/ui/ActionButton";
+import "../styles/components.css";
 import "./RMBGApp.css";
 import { toast } from "react-toastify";
 
@@ -31,20 +36,16 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const [sliderValue, setSliderValue] = useState<number>(100); // 100 = 只显示原图，50 = 对比
-  const [imageSize, setImageSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
-  // const [processingHistory, setProcessingHistory] = useState<ProcessingHistory[]>([]);
-  // const [currentHistoryIndex, setCurrentHistoryIndex] = useState<number>(-1); // -1 表示当前正在处理的图片
+  // 图片显示尺寸由 useImageSize 统一计算（容器尺寸 + 窗口 resize）
   const [backgroundType, setBackgroundType] =
     useState<string>("checkerboard-dark"); // 背景类型
   const [showBackgroundPicker, setShowBackgroundPicker] = useState(false); // 是否显示背景选择器
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const uploadAreaRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const backgroundPickerRef = useRef<HTMLDivElement>(null);
+
+  // 图片显示尺寸（容器可见区域自适应 + resize 重算）
+  const imageSize = useImageSize(containerRef, currentImage);
 
   // 背景样式配置
   const backgroundStyles = {
@@ -131,42 +132,6 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
     return bg?.style || backgroundStyles["checkerboard-dark"].style;
   };
 
-  // 计算图片显示尺寸以适应可见区域
-  const calculateImageSize = (imgWidth: number, imgHeight: number) => {
-    if (!containerRef.current) return null;
-
-    // 获取容器尺寸
-    const container = containerRef.current;
-    const containerRect = container.getBoundingClientRect();
-
-    // 减去 padding、边框和 slider 组件内部的空间
-    const availableWidth = containerRect.width; // 预留更多空间给边框和间隙
-    const availableHeight = window.innerHeight - containerRect.top - 31; // 留出 header、底部和状态提示的空间
-
-    // 计算宽高比
-    const imgRatio = imgWidth / imgHeight;
-    const containerRatio = availableWidth / availableHeight;
-
-    let finalWidth: number;
-    let finalHeight: number;
-
-    if (imgRatio > containerRatio) {
-      // 图片更宽，以宽度为基准
-      finalWidth = availableWidth;
-      finalHeight = availableWidth / imgRatio;
-    } else {
-      // 图片更高，以高度为基准
-      finalHeight = availableHeight;
-      finalWidth = availableHeight * imgRatio;
-    }
-
-    // 向下取整避免小数
-    return {
-      width: Math.floor(finalWidth),
-      height: Math.floor(finalHeight),
-    };
-  };
-
   // 初始化 ONNX Worker（使用全局共享 Worker）
   useEffect(() => {
     const initialize = async () => {
@@ -239,11 +204,7 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
         // setProcessingHistory([]); // 清空历史记录
         // setCurrentHistoryIndex(-1);
 
-        // 计算并设置图片显示尺寸
-        const size = calculateImageSize(img.width, img.height);
-        if (size) {
-          setImageSize(size);
-        }
+        // 图片显示尺寸由 useImageSize 在图片变更时重算
       };
       img.src = e.target?.result as string;
     };
@@ -271,32 +232,9 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
       setCurrentImage(img);
       setProcessedResult(null);
       setSliderValue(100);
-
-      // 重新计算尺寸
-      const size = calculateImageSize(img.width, img.height);
-      if (size) {
-        setImageSize(size);
-      }
     };
     img.src = processedResult!;
   };
-
-  // 窗口大小改变时重新计算图片尺寸
-  useEffect(() => {
-    if (!currentImage) return;
-
-    const handleResize = () => {
-      const size = calculateImageSize(currentImage.width, currentImage.height);
-      console.log("photo size", size);
-
-      if (size) {
-        setImageSize(size);
-      }
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [currentImage]);
 
   // 点击背景选择器外部时关闭面板
   useEffect(() => {
@@ -318,29 +256,6 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
     };
   }, [showBackgroundPicker]);
 
-  const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) handleFileSelect(file);
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    uploadAreaRef.current?.classList.add("drag-over");
-  };
-
-  const handleDragLeave = (e: React.DragEvent) => {
-    e.preventDefault();
-    uploadAreaRef.current?.classList.remove("drag-over");
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    uploadAreaRef.current?.classList.remove("drag-over");
-    const file = e.dataTransfer.files[0];
-    if (file) handleFileSelect(file);
-  };
-
-  // 预处理图片
   const preprocessImage = (img: HTMLImageElement) => {
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -580,55 +495,40 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
     setCurrentImage(null);
     setProcessedResult(null);
     setSliderValue(100);
-    setImageSize(null);
     // setProcessingHistory([]);
     // setCurrentHistoryIndex(-1);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
   };
 
   return (
     <div className="rmbg-container">
-      <AppHeader
+      <ToolHeader
         title="一键去背景"
         icon="⚡"
         onBack={onBack}
         actions={
           <>
             {currentImage && !processedResult && (
-              <button
-                className="app-header-btn app-header-btn-primary"
+              <ActionButton
                 onClick={processImage}
                 disabled={!isInitialized || isProcessing}
               >
                 {isProcessing ? "处理中（Worker）..." : "⚡ Worker处理"}
-              </button>
+              </ActionButton>
             )}
             {processedResult && (
-              <button
-                className="app-header-btn app-header-btn-primary"
-                onClick={useResultAsInput}
-                disabled={isProcessing}
-              >
+              <ActionButton onClick={useResultAsInput} disabled={isProcessing}>
                 🔄 使用结果再次处理
-              </button>
+              </ActionButton>
             )}
             {currentImage && (
-              <button
-                className="app-header-btn app-header-btn-secondary"
-                onClick={resetAll}
-              >
+              <ActionButton variant="secondary" onClick={resetAll}>
                 🗑️ 重新开始
-              </button>
+              </ActionButton>
             )}
             {processedResult && (
-              <button
-                className="app-header-btn app-header-btn-primary"
-                onClick={downloadResult}
-              >
+              <ActionButton onClick={downloadResult}>
                 💾 下载结果
-              </button>
+              </ActionButton>
             )}
           </>
         }
@@ -636,49 +536,38 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
 
       <div className="rmbg-content">
         {!currentImage && (
-          <div className="rmbg-upload-section">
-            <div
-              className="upload-notice"
-              style={{
-                // background: '#e3f2fd',
-                padding: "2px",
-                borderRadius: "5px",
-                marginBottom: "5px",
-                textAlign: "center",
-                fontSize: "12px",
-              }}
-            >
-              ⚡ <strong>本地运行，不会上传您的照片</strong>
-            </div>
-            <div
-              className="rmbg-upload-area"
-              ref={uploadAreaRef}
-              onClick={() => fileInputRef.current?.click()}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              onDrop={handleDrop}
-            >
-              <div className="rmbg-upload-icon">📸</div>
-              <div className="rmbg-upload-text">点击上传图片</div>
-              <div className="rmbg-upload-subtext">
-                拖拽图片到这里 (支持 JPG, PNG, WebP)
+          <Dropzone
+            onFile={handleFileSelect}
+            accept="image/*"
+            notice={
+              <div
+                className="upload-notice"
+                style={{
+                  // background: '#e3f2fd',
+                  padding: "2px",
+                  borderRadius: "5px",
+                  marginBottom: "5px",
+                  textAlign: "center",
+                  fontSize: "12px",
+                }}
+              >
+                ⚡ <strong>本地运行，不会上传您的照片</strong>
               </div>
-              <input
-                ref={fileInputRef}
-                type="file"
-                onChange={handleFileInputChange}
-                accept="image/*"
-                style={{ display: "none" }}
-              />
+            }
+          >
+            <div className="ui-dropzone-icon">📸</div>
+            <div className="ui-dropzone-text">点击上传图片</div>
+            <div className="ui-dropzone-subtext">
+              拖拽图片到这里 (支持 JPG, PNG, WebP)
             </div>
-          </div>
+          </Dropzone>
         )}
 
         {currentImage && (
           <div className="rmbg-result-section" ref={containerRef}>
-            <div
-              className="rmbg-slider-container"
-              style={{
+            <ImageCompare
+              containerClassName="rmbg-slider-container"
+              containerStyle={{
                 ...(imageSize
                   ? {
                       width: imageSize.width,
@@ -689,49 +578,24 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
                 ...getBackgroundStyle(),
                 border: "1px solid rgba(255, 255, 255, 0.05)",
               }}
-            >
-              <ImgComparisonSlider
-                className="img-slider"
-                value={sliderValue}
-                style={
-                  imageSize
-                    ? {
-                        width: imageSize.width,
-                        height: imageSize.height,
-                        maxHeight: imageSize.height,
-                      }
-                    : { height: "100%", width: "100%" }
-                }
-                // 只在有结果时才允许拖动
-                {...(processedResult && {
-                  onSlide: (event: any) =>
-                    setSliderValue(Number(event.target.value)),
-                })}
-              >
-                <img
-                  slot="first"
-                  src={currentImage.src}
-                  alt="原始图片"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    objectPosition: "center",
-                  }}
-                />
-                <img
-                  slot="second"
-                  src={processedResult || currentImage.src}
-                  alt="处理后图片"
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    objectPosition: "center",
-                  }}
-                />
-              </ImgComparisonSlider>
-            </div>
+              className="img-slider"
+              style={
+                imageSize
+                  ? {
+                      width: imageSize.width,
+                      height: imageSize.height,
+                      maxHeight: imageSize.height,
+                    }
+                  : { height: "100%", width: "100%" }
+              }
+              value={sliderValue}
+              // 只在有结果时才允许拖动
+              onSlide={
+                processedResult ? (value) => setSliderValue(value) : undefined
+              }
+              firstSrc={currentImage.src}
+              secondSrc={processedResult || currentImage.src}
+            />
           </div>
         )}
       </div>
@@ -769,14 +633,7 @@ const RMBGAppWorker: React.FC<RMBGAppProps> = ({ onBack }) => {
         </div>
       )}
 
-      {isProcessing && (
-        <div className="rmbg-processing-overlay show">
-          <div className="rmbg-processing-content">
-            <div className="rmbg-spinner"></div>
-            <h3>正在处理中...</h3>
-          </div>
-        </div>
-      )}
+      {isProcessing && <ProcessingOverlay title="正在处理中..." />}
     </div>
   );
 };

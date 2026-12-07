@@ -1,0 +1,37 @@
+/* ========== 设计 Token ==========
+ * 取值与现有深色外观逐字等值，仅做变量化，不改变任何计算样式。
+ * 页面 CSS 在 P4 逐工具迁移时按需引用这些变量。
+ */
+:root {
+  /* 颜色 */
+  --color-bg: #101010;
+  --color-bg-template: #242424; /* Vite 模板遗留：已被 App.css 的 body 覆盖，仅保留等值定义 */
+  --color-surface: #1a1a1a;
+  --color-surface-2: #2a2a2a;
+  --color-text-primary: #d7d7d7;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+  --color-border: #2a2a2a;
+  --color-accent: #667eea;
+  --color-accent-2: #764ba2;
+  --color-link: #646cff;
+  --color-link-hover: #535bf2;
+  --color-home-gradient-start: #f4a8a8;
+  --color-home-gradient-end: #c7ff00;
+
+  /* 圆角 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* 阴影 */
+  --shadow-card: 0 12px 24px rgba(0, 0, 0, 0.4);
+  --shadow-overlay: 0 16px 32px rgba(0, 0, 0, 0.5);
+
+  /* 字号 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 42px;
+}

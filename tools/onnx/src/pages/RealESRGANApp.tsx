@@ -8,10 +8,10 @@
 import React, { useState, useRef, useEffect } from "react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
 import { getModelUrls } from "../config/deployment";
-import AppHeader from "../components/AppHeader";
+import ToolHeader from "../components/ui/ToolHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import enhance, { type EnhanceOptions } from "../adapters/realesrgan-adapter";
-import "./RMBGApp.css";
+import "../styles/tool-common.css";
 import { toast } from "react-toastify";
 
 interface RealESRGANAppProps {
@@ -301,7 +301,7 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
 
   return (
     <div className="rmbg-container">
-      <AppHeader
+      <ToolHeader
         title="图像增强(4x)"
         icon="🔍"
         onBack={onBack}

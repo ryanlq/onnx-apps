@@ -6,11 +6,11 @@
 
 import { useRef, useState, useEffect } from "react";
 import { toast } from "react-toastify";
-import AppHeader from "../components/AppHeader";
+import ToolHeader from "../components/ui/ToolHeader";
 import { ImgComparisonSlider } from "@img-comparison-slider/react";
 import ONNXWorkerManager from "../utils/onnxWorkerManager";
 import { getModelUrls } from "../config/deployment";
-import "./AppCommon.css";
+import "../styles/tool-common.css";
 import "./MIGANApp.css";
 
 // 导入适配器
@@ -553,7 +553,7 @@ export default function MIGANAppSimple({ onBack }: MIGANAppSimpleProps) {
 
   return (
     <div className="app-container">
-      <AppHeader
+      <ToolHeader
         title="图像修复"
         icon="✨"
         onBack={onBack}
