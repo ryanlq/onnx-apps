@@ -239,7 +239,7 @@ export async function parseEpub(file: File): Promise<EpubChapter[]> {
         // 清理资源
         try {
           book.destroy();
-        } catch (e) {
+        } catch {
           // ignore destroy errors
         }
 

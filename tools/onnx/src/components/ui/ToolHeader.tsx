@@ -1,7 +1,7 @@
 import React from 'react';
-import './AppHeader.css';
+import './ToolHeader.css';
 
-interface AppHeaderProps {
+interface ToolHeaderProps {
   title: string;
   icon?: string;
   actions?: React.ReactNode;
@@ -10,7 +10,7 @@ interface AppHeaderProps {
   style?: React.CSSProperties; // 自定义内联样式
 }
 
-const AppHeader: React.FC<AppHeaderProps> = ({
+const ToolHeader: React.FC<ToolHeaderProps> = ({
   title,
   icon,
   actions,
@@ -40,4 +40,4 @@ const AppHeader: React.FC<AppHeaderProps> = ({
   );
 };
 
-export default AppHeader;
+export default ToolHeader;

@@ -13,7 +13,6 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
       manifest: {
         name: 'AI 工具 | indie 工具箱',
         short_name: 'AI 工具',
@@ -21,18 +20,9 @@ export default defineConfig({
         theme_color: '#101010',
         background_color: '#101010',
         display: 'standalone',
-        icons: [
-          {
-            src: '/icon-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: '/icon-512x512.png',
-            sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
+        // 注意：icons 已移除 —— 原先引用的 /icon-192x192.png 与 /icon-512x512.png
+        // 在 public/ 中不存在，且 src 为站点根绝对路径（base=/onnx/ 下不会前缀化）。
+        // 待补生成图标资产后再恢复该数组。
       },
       workbox: {
         // 增加最大缓存文件大小限制
