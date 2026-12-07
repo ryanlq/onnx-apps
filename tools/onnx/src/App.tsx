@@ -1,7 +1,8 @@
-import { useState, Suspense } from "react";
+import { Suspense } from "react";
 import { ToastContainer } from "react-toastify";
 import "./App.css";
-import { apps, resolveToolId } from "./app/registry";
+import { apps } from "./app/registry";
+import { useToolRoute } from "./app/router";
 
 // 加载状态组件
 function AppLoader() {
@@ -25,18 +26,9 @@ function getCategoryLabel(category: string): string {
 }
 
 function App() {
-  // 静态落地页通过 ?app=<id> 直接打开对应工具（如 /onnx/?app=rmbg）
-  // legacyIds（rmbg-worker / migan-simple 等历史 id）同样命中。
-  // 用惰性初始化读取一次 URL，避免 effect 内同步 setState。
-  const [currentApp, setCurrentApp] = useState<string | null>(() => {
-    const app = new URLSearchParams(window.location.search).get("app");
-    return app ? resolveToolId(app) : null;
-  });
+  const { navigate, activeTool } = useToolRoute();
 
-  // 唯一 ToastContainer：props 按当前激活工具读取（各工具原 props 逐字保留）
-  const activeTool = currentApp ? apps.find((a) => a.id === currentApp) : null;
-
-  // 如果选择了某个应用，显示该应用
+  // 打开工具：唯一 ToastContainer 按注册表渲染（首页时为默认 props）
   if (activeTool) {
     const AppComponent = activeTool.component;
     return (
@@ -44,14 +36,14 @@ function App() {
         <ToastContainer {...activeTool.toast} />
         <Suspense fallback={<AppLoader />}>
           <div className="app-wrapper">
-            <AppComponent onBack={() => setCurrentApp(null)} />
+            <AppComponent onBack={() => navigate(null)} />
           </div>
         </Suspense>
       </>
     );
   }
 
-  // 显示首页应用列表
+  // 首页应用列表
   return (
     <>
       <ToastContainer />
@@ -72,7 +64,7 @@ function App() {
             <div
               key={app.id}
               className="app-card"
-              onClick={() => setCurrentApp(app.id)}
+              onClick={() => navigate(app.id)}
             >
               {app.badge && <div className="app-badge">{app.badge}</div>}
               <div className="app-icon">{app.icon}</div>
