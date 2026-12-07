@@ -1,6 +1,6 @@
 /* ========== RMBG 应用特有样式 ========== */
 /* 通用布局（.app-* / .rmbg-* 双选择器）已合并到 styles/tool-common.css */
-@import '../styles/tool-common.css';
+@import '../../styles/tool-common.css';
 
 /* RMBG 特有：背景选择器样式 */
 .background-picker-container {
