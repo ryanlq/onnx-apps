@@ -1,5 +1,5 @@
 ﻿/* OCR 文字识别（lw.PPOCR.C · PP-OCRv6 Tiny，全部本地运行）
- * 引擎按需加载：只有点了「开始识别」才拉 vendor/lwocr/web-sdk.js（约 10MB）
+ * 引擎按需加载：只有点了「开始识别」才从 ModelScope 拉取识别引擎 web-sdk.js（约 10MB）
  * 智能排版：用文字行坐标重建阅读顺序、段落与表格（见 ocr-layout.js）
  */
 import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, renderThumbs, pdfjs } from '../common.js';
@@ -43,9 +43,9 @@ function loadEngine() {
       if (!window.LwPpocr) {
         await new Promise((res, rej) => {
           const s = document.createElement('script');
-          s.src = new URL('../../vendor/lwocr/web-sdk.js', import.meta.url).href;
+          s.src = 'https://www.modelscope.cn/models/ryanli999/ppocr_v6/resolve/master/web-sdk.js';
           s.onload = () => { loadedScript = true; res(); };
-          s.onerror = () => rej(new Error('识别引擎加载失败，请确认 vendor/lwocr/web-sdk.js 存在，并通过本地服务器打开本页'));
+          s.onerror = () => rej(new Error('识别引擎加载失败，请检查网络后重试'));
           document.head.appendChild(s);
         });
       }
