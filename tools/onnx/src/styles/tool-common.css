@@ -46,10 +46,10 @@
 
 .rmbg-upload-area,
 .app-upload-area {
-  border: 2px dashed rgba(255, 255, 255, 0.15);
+  border: 2px dashed var(--color-border);
   border-radius: var(--radius-sm);
   padding: 40px 32px;
-  background: rgba(26, 26, 26, 0.5);
+  background: var(--color-surface);
   transition: all 0.2s ease;
   cursor: pointer;
   text-align: center;
@@ -57,14 +57,14 @@
 
 .rmbg-upload-area:hover,
 .app-upload-area:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.03);
+  border-color: #bfdbfe;
+  background: var(--dt-primary-soft);
 }
 
 .rmbg-upload-area.drag-over,
 .app-upload-area.drag-over {
-  border-color: #e5e5e5;
-  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-accent);
+  background: var(--dt-primary-soft);
 }
 
 .rmbg-upload-icon,
@@ -111,7 +111,7 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--color-surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
   /* 棋盘格背景 */
   background-image:
     linear-gradient(45deg, var(--color-surface-2) 25%, transparent 25%),
@@ -134,7 +134,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(27, 37, 89, 0.55);
   backdrop-filter: blur(4px);
   display: none;
   justify-content: center;
@@ -154,7 +154,7 @@
   padding: 32px;
   border-radius: var(--radius-md);
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border);
   box-shadow: var(--shadow-overlay);
   min-width: 240px;
 }
@@ -163,8 +163,8 @@
 .app-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid rgba(255, 255, 255, 0.1);
-  border-top: 3px solid #e5e5e5;
+  border: 3px solid var(--dt-surface-2);
+  border-top: 3px solid var(--color-accent);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   margin: 0 auto 16px;

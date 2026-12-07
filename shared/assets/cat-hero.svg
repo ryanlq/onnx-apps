@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="趴着抱笔记本电脑的小猫">
+  <ellipse cx="260" cy="170" rx="170" ry="120" fill="#e7f0ff"/>
+  <g stroke="#1b2559" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 尾巴 -->
+    <path d="M330 250c48 0 66-22 56-44-8-18-34-14-34 2 0 12 14 14 20 6" fill="#f6a45b"/>
+    <!-- 身体 -->
+    <path d="M92 258c-8-46 22-78 76-85l104-2c52 4 78 34 70 87Z" fill="#ffffff"/>
+    <path d="M108 252c-8-38 20-66 64-70l36 22-10 48Z" fill="#f6a45b" stroke="none" opacity=".95"/>
+    <!-- 头 -->
+    <path d="M158 132 148 84l42 24" fill="#f6a45b"/>
+    <path d="M258 132 268 84l-42 24" fill="#f6a45b"/>
+    <path d="M160 132c0-34 21-52 48-52s48 18 48 52c0 34-20 56-48 56s-48-22-48-56Z" fill="#ffffff"/>
+    <path d="M161 128c2-25 15-39 29-40-9 8-13 19-13 29-7-2-11-1-16-2Z" fill="#f6a45b" stroke="none"/>
+    <path d="M255 128c-2-25-15-39-29-40 9 8 13 19 13 29 7-2 11-1 16-2Z" fill="#f6a45b" stroke="none"/>
+    <path d="M185 130q8 10 16 0" fill="none"/>
+    <path d="M225 130q8 10 16 0" fill="none"/>
+    <path d="m205 146 3 3 3-3" fill="#ef8c8c"/>
+    <path d="M208 149q-4 5-8 1M208 149q4 5 8 1" fill="none"/>
+    <path d="M170 145 148 141M170 150l-22 4M246 145l22-4M246 150l22 4" fill="none" stroke-width="1.8"/>
+    <!-- 笔记本 -->
+    <path d="M118 178h138a8 8 0 0 1 8 8v56H110v-56a8 8 0 0 1 8-8Z" fill="#dbe2f0"/>
+    <path d="M102 242h170l12 16H90Z" fill="#cbd5e1"/>
+    <g fill="#8ea2c4" stroke="none">
+      <circle cx="186" cy="205" r="4"/><circle cx="176" cy="198" r="3"/><circle cx="196" cy="198" r="3"/><circle cx="166" cy="207" r="2.6"/><circle cx="206" cy="207" r="2.6"/>
+    </g>
+    <!-- 爪子 -->
+    <path d="M124 236c-8-6-10-18-2-23 7-4 15 2 16 10l2 14Z" fill="#ffffff"/>
+    <path d="M226 236c8-6 10-18 2-23-7-4-15 2-16 10l-2 14Z" fill="#ffffff"/>
+  </g>
+  <circle cx="183" cy="140" r="3" fill="#f9c7c7" opacity=".8"/>
+  <circle cx="233" cy="140" r="3" fill="#f9c7c7" opacity=".8"/>
+  <g fill="#fbbf24">
+    <path d="m96 90 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+    <path d="m348 66 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+  </g>
+</svg>

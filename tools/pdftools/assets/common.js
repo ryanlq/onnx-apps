@@ -7,29 +7,89 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mj
 
 export { pdfjs };
 
-/* ---------- 页面框架 ---------- */
+/* ---------- 页面框架（导航 / 侧边栏 / 页脚，纯外壳，不触碰工具逻辑） ---------- */
 export function chrome(active) {
-  const tools = [
-    ['merge', '合并 PDF', 'merge.html'],
-    ['split', '拆分 PDF', 'split.html'],
-    ['rotate', '旋转页面', 'rotate.html'],
-    ['delete', '删除页面', 'delete.html'],
-    ['extract', '提取页面', 'extract.html'],
-    ['organize', '页面重排', 'organize.html'],
+  const groups = [
+    ['页面组织', [
+      ['merge', '合并 PDF', 'merge.html'],
+      ['split', '拆分 PDF', 'split.html'],
+      ['rotate', '旋转页面', 'rotate.html'],
+      ['delete', '删除页面', 'delete.html'],
+      ['extract', '提取页面', 'extract.html'],
+      ['organize', '页面重排', 'organize.html'],
+    ]],
+    ['图片与 PDF', [
+      ['img2pdf', '图片转 PDF', 'img2pdf.html'],
+      ['pdf2img', 'PDF 转图片', 'pdf2img.html'],
+      ['compress', '压缩 PDF', 'compress.html'],
+      ['imgcompress', '图片压缩', 'imgcompress.html'],
+      ['scanfix', '扫描件整理', 'scanfix.html'],
+      ['extractimg', '提取图片', 'extractimg.html'],
+    ]],
+    ['编辑与增强', [
+      ['crop', '页面裁剪', 'crop.html'],
+      ['nup', 'N-up 拼版', 'nup.html'],
+      ['grayscale', '灰度化', 'grayscale.html'],
+      ['watermark', '加水印', 'watermark.html'],
+      ['pagenum', '添加页码', 'pagenum.html'],
+      ['metadata', '元数据查看', 'metadata.html'],
+      ['pdftotext', '提取文字', 'pdftotext.html'],
+      ['ocr', 'OCR 文字识别', 'ocr.html'],
+      ['compare', 'PDF 对比', 'compare.html'],
+    ]],
   ];
+  const docIcon = '<svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
+  const sideNav = groups.map(([label, items]) =>
+    `<div class="side-group-label">${label}</div>` +
+    items.map(([id, name, href]) =>
+      `<a class="side-link${id === active ? ' active' : ''}" href="${href}"${id === active ? ' aria-current="page"' : ''}>${docIcon}<span>${name}</span></a>`
+    ).join('')
+  ).join('');
+
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `
     <div class="inner">
-      <a class="brand" href="../index.html"><span class="logo">PDF</span>PDF 工坊</a>
+      <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.svg" alt="">Indie Tools</a>
+      <nav class="main-nav">
+        <a class="nav-link active" href="../index.html">工具</a>
+        <a class="nav-link" href="/guides/">指南</a>
+        <a class="nav-link" href="/about/">关于</a>
+      </nav>
+      <a class="back-home" href="/">← 返回首页</a>
       <span class="badge-privacy">✓ 文件只在本机处理，不上传</span>
     </div>`;
   document.body.prepend(header);
 
+  const layout = document.createElement('div');
+  layout.className = 'tool-layout';
+  const aside = document.createElement('aside');
+  aside.className = 'tool-sidebar';
+  aside.innerHTML = `<div class="side-title">PDF 工具</div><nav>${sideNav}</nav>`;
+  const main = document.querySelector('main.page');
+  layout.appendChild(aside);
+  if (main && main.parentNode) {
+    main.parentNode.insertBefore(layout, main);
+    layout.appendChild(main);
+  } else {
+    document.body.appendChild(layout);
+  }
+
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
-  footer.innerHTML = `全部处理在您的浏览器本地完成，文件不会离开本机。${active ? '' : ''}
-    <span class="sep">|</span><a href="../index.html">返回首页</a>`;
+  footer.innerHTML = `
+    <div class="footer-inner">
+      <div><img class="footer-cat" src="/assets/cat-footer.svg" alt=""></div>
+      <div class="footer-brand">Indie Tools<small>强大工具，就在你的浏览器里。</small></div>
+      <div class="footer-links">
+        <a href="/about/">关于</a><a href="/contact/">联系</a>
+        <a href="/privacy/">隐私政策</a><a href="/terms/">服务条款</a>
+      </div>
+      <div class="footer-social">
+        <a href="/" aria-label="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>
+        <a href="/guides/" aria-label="指南"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg></a>
+      </div>
+    </div>`;
   document.body.appendChild(footer);
 }
 

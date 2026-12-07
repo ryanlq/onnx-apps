@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何压缩 PDF 又不掉质量 - Indie Tools 指南</title>
+<meta name="description" content="用 PDF 工坊在本地压缩 PDF：按扫描件类型选强度或目标体积，在体积与清晰度之间取得平衡，文件不上传。">
+<link rel="icon" href="/assets/cat-logo.svg">
+<link rel="stylesheet" href="/design-tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.svg" alt="">Indie Tools</a>
+    <nav class="main-nav"><a href="/">首页</a><a href="/pdftools/">工具</a><a class="active" href="/guides/">指南</a><a href="/about/">关于</a></nav>
+    <span class="lang-pill">🌐 中文</span>
+  </div>
+</header>
+<main class="container">
+  <nav class="crumbs"><a href="/">首页</a> / <a href="/guides/">使用指南</a> / 压缩 PDF</nav>
+  <div class="page-head"><h1>如何压缩 PDF 又不掉质量</h1><p>扫描件动辄几十 MB？学会在体积和清晰度之间找到平衡点。</p></div>
+  <article class="article">
+    <h2>先弄清楚 PDF 里是什么</h2>
+    <p>文字型 PDF 本身很小，压缩空间主要来自图片。由扫描或拍照生成的 PDF，每一页都是位图，通常是压缩的主要对象。</p>
+    <h2>操作步骤</h2>
+    <ol>
+      <li>打开 <a href="/pdftools/tools/compress.html">压缩 PDF</a>，拖入或选择文件；</li>
+      <li>先尝试默认强度，查看压缩前后的体积对比；</li>
+      <li>若文字边缘发虚，降低一档强度；若仍太大，设置目标体积再试；</li>
+      <li>满意后点击下载，原文件不会被修改。</li>
+    </ol>
+    <div class="tip"><b>经验值：</b>彩色扫描件建议先保留较高画质；纯黑白文档可以更激进地压缩。正文小于 10pt 时，请务必放大预览后再保存。</div>
+    <h2>相关工具</h2>
+    <div class="card-links">
+      <a href="/pdftools/tools/compress.html">压缩 PDF<small>开始处理</small></a>
+      <a href="/pdftools/tools/scanfix.html">扫描件整理<small>摆正方向、去白边</small></a>
+      <a href="/pdftools/tools/imgcompress.html">图片压缩<small>先压缩原图再转 PDF</small></a>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <img class="footer-cat" src="/assets/cat-footer.svg" alt="">
+  <div class="footer-brand">Indie Tools<small>强大工具，就在你的浏览器里。</small></div>
+  <div class="footer-links"><a href="/about/">关于</a><a href="/contact/">联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">服务条款</a></div>
+</div></footer>
+</body>
+</html>

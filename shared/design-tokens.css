@@ -1,0 +1,64 @@
+/* ============================================================
+ * Indie Tools · 全站设计 Token（唯一真源）
+ * 浅色蓝白 / 白卡片 / 海军蓝文字 / 蓝色主色 / 圆角与柔和阴影
+ * 所有静态页面、PDF 工坊与 ONNX SPA 都引用本文件。
+ * 注意：只定义 --dt-* 变量，页面用自己的局部别名映射。
+ * ============================================================ */
+:root {
+  /* 颜色 */
+  --dt-bg: #f7f9fe;
+  --dt-surface: #ffffff;
+  --dt-surface-2: #eff6ff;
+  --dt-surface-3: #eef2fb;
+  --dt-ink: #1b2559;
+  --dt-ink-soft: #334155;
+  --dt-muted: #64748b;
+  --dt-border: #e2e8f5;
+  --dt-primary: #2563eb;
+  --dt-primary-hover: #1d4ed8;
+  --dt-accent-2: #60a5fa;
+  --dt-primary-soft: #eff6ff;
+  --dt-success: #16a34a;
+  --dt-success-soft: #ecfdf5;
+  --dt-warn: #b45309;
+  --dt-warn-soft: #fffbeb;
+  --dt-danger: #dc2626;
+  --dt-danger-soft: #fef2f2;
+  --dt-lavender: #f1ecff;
+  --dt-checker: #e8eef8;
+
+  /* 圆角 */
+  --dt-radius-sm: 8px;
+  --dt-radius-md: 12px;
+  --dt-radius-lg: 16px;
+  --dt-radius-xl: 22px;
+  --dt-radius-pill: 999px;
+
+  /* 阴影 */
+  --dt-shadow-sm: 0 2px 8px rgba(27, 37, 89, 0.05);
+  --dt-shadow-card: 0 8px 24px rgba(27, 37, 89, 0.07);
+  --dt-shadow-hover: 0 14px 32px rgba(37, 99, 235, 0.14);
+
+  /* 间距 */
+  --dt-space-1: 4px;
+  --dt-space-2: 8px;
+  --dt-space-3: 12px;
+  --dt-space-4: 16px;
+  --dt-space-5: 24px;
+  --dt-space-6: 32px;
+  --dt-space-7: 48px;
+  --dt-space-8: 64px;
+
+  /* 字号 */
+  --dt-font-size-xs: 12px;
+  --dt-font-size-sm: 14px;
+  --dt-font-size-md: 16px;
+  --dt-font-size-lg: 20px;
+  --dt-font-size-xl: 28px;
+  --dt-font-size-2xl: 38px;
+  --dt-font-size-3xl: 48px;
+
+  /* 字体栈（全部系统字体，无外部请求） */
+  --dt-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}

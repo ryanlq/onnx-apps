@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何移除图片背景 - Indie Tools 指南</title>
+<meta name="description" content="使用浏览器本地的 AI 去背景工具，为证件照、商品图与头像移除背景并导出透明 PNG，图片不上传。">
+<link rel="icon" href="/assets/cat-logo.svg">
+<link rel="stylesheet" href="/design-tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.svg" alt="">Indie Tools</a>
+    <nav class="main-nav"><a href="/">首页</a><a href="/onnx/">工具</a><a class="active" href="/guides/">指南</a><a href="/about/">关于</a></nav>
+    <span class="lang-pill">🌐 中文</span>
+  </div>
+</header>
+<main class="container">
+  <nav class="crumbs"><a href="/">首页</a> / <a href="/guides/">使用指南</a> / 移除背景</nav>
+  <div class="page-head"><h1>如何移除图片背景</h1><p>证件照、商品图、头像：几步得到透明背景 PNG。</p></div>
+  <article class="article">
+    <h2>适合什么图片</h2>
+    <p>主体与背景颜色区分明显、光照均匀的照片效果最好。发丝、羽毛、玻璃杯边缘等复杂场景也能处理，但可能需要多试一次。</p>
+    <h2>操作步骤</h2>
+    <ol>
+      <li>打开 <a href="/onnx/rmbg/">一键去背景</a>，首次使用需等待模型下载并缓存；</li>
+      <li>拖入 JPG / PNG / WebP 图片，AI 会自动识别主体；</li>
+      <li>用对比滑块检查边缘，必要时换一张分辨率更高的原图再试；</li>
+      <li>选择需要的背景（透明或纯色），点击下载结果。</li>
+    </ol>
+    <div class="tip"><b>让边缘更干净：</b>尽量使用原图，不要先压缩；主体不要贴着画面边缘；透明区域在棋盘格上检查，避免误以为背景不透明。</div>
+    <h2>相关工具</h2>
+    <div class="card-links">
+      <a href="/onnx/rmbg/">一键去背景<small>开始处理</small></a>
+      <a href="/onnx/realesrgan/">图像增强<small>放大后再抠图</small></a>
+      <a href="/pdftools/tools/img2pdf.html">图片转 PDF<small>把结果整理成 PDF</small></a>
+    </div>
+  </article>
+</main>
+<footer class="site-footer"><div class="footer-inner">
+  <img class="footer-cat" src="/assets/cat-footer.svg" alt="">
+  <div class="footer-brand">Indie Tools<small>强大工具，就在你的浏览器里。</small></div>
+  <div class="footer-links"><a href="/about/">关于</a><a href="/contact/">联系</a><a href="/privacy/">隐私政策</a><a href="/terms/">服务条款</a></div>
+</div></footer>
+</body>
+</html>

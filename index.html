@@ -5,103 +5,262 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>indie 工具箱 | 免费在线去背景、图像修复、图像增强、语音转文字、小说去水、PDF 工具</title>
 <meta name="description" content="免费在线工具箱：图片一键去背景、图像修复、图像超分辨率增强、语音转文字、AI 小说去水，还有 21 个本地 PDF 工具：合并、拆分、压缩、OCR……全部在浏览器本地运行，图片、音频和文件不上传。">
-<link rel="icon" href="data:,">
+<link rel="icon" href="/assets/cat-logo.svg">
+<link rel="stylesheet" href="/design-tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; background: #f5f7fa; color: #111827; }
-  a { color: #2563eb; }
-  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
-  header { background: #fff; border-bottom: 1px solid #e5e7eb; }
-  header .wrap { display: flex; align-items: center; gap: 14px; padding: 14px 20px; }
-  .brand { font-weight: 800; font-size: 18px; color: #111827; text-decoration: none; }
-  .badge { margin-left: auto; font-size: 12px; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-  .hero { padding: 44px 0 8px; }
-  .hero h1 { font-size: 30px; margin: 0 0 12px; }
-  .hero p { font-size: 16px; color: #4b5563; line-height: 1.7; margin: 0; }
-  .section-label { font-size: 13px; font-weight: 700; color: #6b7280; margin: 32px 0 14px; }
-  .collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .card { display: block; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; text-decoration: none; color: #111827; }
-  .card:hover { border-color: #2563eb; }
-  .card h2 { font-size: 20px; margin: 0 0 8px; }
-  .card p { font-size: 14px; color: #4b5563; line-height: 1.7; margin: 0 0 12px; }
-  .card .go { font-size: 14px; font-weight: 700; color: #2563eb; }
-  .tool-list { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px 24px 20px; }
-  .tool-list h3 { font-size: 16px; margin: 16px 0 8px; }
-  .tool-list ul { margin: 0; padding-left: 20px; columns: 2; column-gap: 40px; }
-  .tool-list li { font-size: 14px; line-height: 2; break-inside: avoid; }
-  .tool-list li a { text-decoration: none; }
-  .tool-list li a:hover { text-decoration: underline; }
-  footer { padding: 36px 0; font-size: 13px; color: #6b7280; }
-  @media (max-width: 560px) { .badge { display: none; } .tool-list ul { columns: 1; } }
+  .all-tools { margin-top: 36px; background: var(--dt-surface); border: 1px solid var(--dt-border); border-radius: var(--dt-radius-lg); padding: 18px 22px; box-shadow: var(--dt-shadow-sm); }
+  .all-tools summary { cursor: pointer; font-weight: 800; font-size: 18px; }
+  .all-tools h3 { font-size: 14px; margin: 18px 0 6px; }
+  .all-tools ul { columns: 2; column-gap: 36px; padding-left: 20px; margin: 0; }
+  .all-tools li { font-size: 13.5px; line-height: 2; break-inside: avoid; }
+  .all-tools li a { color: var(--dt-ink-soft); }
+  .all-tools li a:hover { color: var(--dt-primary); }
+  @media (max-width: 640px) { .all-tools ul { columns: 1; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="/">indie 工具箱</a>
-    <span class="badge">✓ 全部在浏览器本地运行，不上传</span>
+
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.svg" alt="">Indie Tools</a>
+    <nav class="main-nav">
+      <a class="nav-link active" href="/">首页</a>
+      <a class="nav-link" href="#ai-tools">工具</a>
+      <a class="nav-link" href="/guides/">指南</a>
+      <a class="nav-link" href="/about/">关于</a>
+    </nav>
+    <span class="lang-pill">🌐 中文</span>
   </div>
 </header>
 
-<main class="wrap">
+<main>
   <section class="hero">
-    <h1>免费在线工具箱</h1>
-    <p>图片一键去背景、图像修复、图像超分辨率增强、语音转文字、AI 小说去水，还有 21 个本地 PDF 工具：合并、拆分、压缩、OCR……全部在浏览器本地运行，图片、音频和文件不上传服务器。</p>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>免费在线工具箱</h1>
+        <h2>简单 · 私密 · 强大</h2>
+        <p class="hero-desc">图片、PDF 和音频，直接在浏览器里处理。不上传、不注册，打开就能用。</p>
+        <form class="search" id="searchForm" autocomplete="off">
+          <div class="search-row">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索工具，例如：去背景、压缩 PDF" aria-label="搜索工具">
+            <button type="submit">搜索</button>
+          </div>
+          <div class="search-results" id="searchResults" role="listbox"></div>
+        </form>
+      </div>
+      <div class="hero-art">
+        <img class="hero-cat" src="/assets/cat-hero.svg" alt="抱着笔记本电脑的小猫">
+        <div class="bubble">你的文件<br><u>始终留在设备上！</u></div>
+      </div>
+    </div>
   </section>
 
-  <div class="section-label">工具合集</div>
-  <div class="collections">
-    <a class="card" href="/onnx/">
-      <h2>AI 工具</h2>
-      <p>一键去背景、图像修复、图像增强、语音识别、去水阅读。基于 ONNX Runtime Web，模型在浏览器里本地推理。</p>
-      <span class="go">进入 AI 工具 →</span>
-    </a>
-    <a class="card" href="/pdftools/">
-      <h2>PDF 工坊</h2>
-      <p>21 个 PDF 工具：合并、拆分、旋转、删页、提取、重排、OCR 识别、图片转 PDF、压缩、加水印。纯前端，文件不出本机。</p>
-      <span class="go">进入 PDF 工坊 →</span>
-    </a>
-  </div>
+  <section class="section container">
+    <div class="section-head">
+      <h2 class="section-title">🔥 热门工具</h2>
+      <a class="section-link" href="#all-tools">查看全部工具 →</a>
+    </div>
+    <div class="tool-grid">
+      <a class="tool-card" href="/onnx/rmbg/"><div class="tool-icon t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div><h3>一键去背景</h3><p>智能移除图片背景，保留发丝细节。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/pdftools/tools/compress.html"><div class="tool-icon t-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4a4 4 0 0 1-4 4H3M16 3v4a4 4 0 0 0 4 4h1M8 21v-4a4 4 0 0 0-4-4H3M16 21v-4a4 4 0 0 1 4-4h1"/></svg></div><h3>压缩 PDF</h3><p>扫描件瘦身，画质损失更小。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/onnx/realesrgan/"><div class="tool-icon t-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M9 12h6M12 9v6"/></svg></div><h3>图像增强</h3><p>AI 超分辨率放大，提升清晰度。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/onnx/whisper/"><div class="tool-icon t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg></div><h3>语音识别</h3><p>Whisper 语音转文字，本地完成。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/pdftools/tools/merge.html"><div class="tool-icon t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="13" height="15" rx="2"/><path d="M4 7v13a2 2 0 0 0 2 2h10"/></svg></div><h3>合并 PDF</h3><p>多个 PDF 按顺序合成一个。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/pdftools/tools/img2pdf.html"><div class="tool-icon t-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><h3>图片转 PDF</h3><p>把图片一键整理成 PDF 文件。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/pdftools/tools/split.html"><div class="tool-icon t-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg></div><h3>拆分 PDF</h3><p>按范围或每 N 页拆成多份。</p><span class="tool-arrow">›</span></a>
+      <a class="tool-card" href="/pdftools/tools/ocr.html"><div class="tool-icon t-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8h10M7 12h10M7 16h6"/></svg></div><h3>图片与 OCR</h3><p>扫描件识别成可复制文字。</p><span class="tool-arrow">›</span></a>
+    </div>
 
-  <div class="section-label">全部工具</div>
-  <div class="tool-list">
-    <h3>AI 工具</h3>
-    <ul>
-      <li><a href="/onnx/rmbg/">一键去背景</a> —— 智能移除图片背景</li>
-      <li><a href="/onnx/migan/">图像修复</a> —— 涂抹遮挡，一键补全</li>
-      <li><a href="/onnx/realesrgan/">图像增强</a> —— 超分辨率放大，提升清晰度</li>
-      <li><a href="/onnx/water-removal/">去水阅读</a> —— AI 小说去水，提取核心情节</li>
-      <li><a href="/onnx/whisper/">语音识别</a> —— Whisper 语音转文字</li>
-    </ul>
-    <h3>PDF 工坊</h3>
-    <ul>
-      <li><a href="/pdftools/tools/merge.html">合并 PDF</a> —— 多个 PDF 合成一个</li>
-      <li><a href="/pdftools/tools/split.html">拆分 PDF</a> —— 按范围或每 N 页拆分</li>
-      <li><a href="/pdftools/tools/rotate.html">旋转 PDF 页面</a> —— 90/180/270 度</li>
-      <li><a href="/pdftools/tools/delete.html">删除 PDF 页面</a> —— 勾选删除，一键导出</li>
-      <li><a href="/pdftools/tools/extract.html">提取 PDF 页面</a> —— 按范围导出指定页</li>
-      <li><a href="/pdftools/tools/organize.html">PDF 页面重排</a> —— 拖拽调整顺序</li>
-      <li><a href="/pdftools/tools/crop.html">PDF 页面裁剪</a> —— 四边裁掉留白</li>
-      <li><a href="/pdftools/tools/nup.html">PDF N-up 拼版</a> —— 多页合一页打印</li>
-      <li><a href="/pdftools/tools/grayscale.html">PDF 灰度化</a> —— 彩色转黑白，打印省墨</li>
-      <li><a href="/pdftools/tools/watermark.html">PDF 加水印</a> —— 文字或图片水印</li>
-      <li><a href="/pdftools/tools/pagenum.html">PDF 添加页码</a> —— 位置格式可选</li>
-      <li><a href="/pdftools/tools/metadata.html">PDF 元数据</a> —— 查看与清除</li>
-      <li><a href="/pdftools/tools/compress.html">PDF 压缩</a> —— 扫描件瘦身</li>
-      <li><a href="/pdftools/tools/img2pdf.html">图片转 PDF</a> —— JPG/PNG/WebP 转 PDF</li>
-      <li><a href="/pdftools/tools/imgcompress.html">图片压缩</a> —— 批量压缩 JPG/PNG/WebP，可选目标体积</li>
-      <li><a href="/pdftools/tools/pdf2img.html">PDF 转图片</a> —— 导出 JPG/PNG/WebP</li>
-      <li><a href="/pdftools/tools/extractimg.html">提取 PDF 图片</a> —— 导出内嵌图片</li>
-      <li><a href="/pdftools/tools/pdftotext.html">PDF 提取文字</a> —— 转成 TXT 下载</li>
-      <li><a href="/pdftools/tools/ocr.html">OCR 文字识别</a> —— 扫描件转文字，本地识别</li>
-      <li><a href="/pdftools/tools/scanfix.html">扫描件整理</a> —— 旋转纠正、去白边</li>
-      <li><a href="/pdftools/tools/compare.html">PDF 对比</a> —— 两个 PDF 逐页并排比较</li>
-    </ul>
-  </div>
+    <div class="why">
+      <div class="why-title">为什么选择<br>Indie Tools？</div>
+      <div class="why-item"><span class="why-icon">🛡️</span><b>隐私优先</b><span>文件从不离开你的浏览器。</span></div>
+      <div class="why-item"><span class="why-icon">⚡</span><b>无需安装</b><span>打开网页就能立刻使用。</span></div>
+      <div class="why-item"><span class="why-icon">❤️</span><b>完全免费</b><span>无需注册，没有隐藏收费。</span></div>
+      <div class="why-item"><span class="why-icon">🔒</span><b>安全可靠</b><span>你的数据，始终由你掌控。</span></div>
+    </div>
+
+    <div id="ai-tools" class="section-head" style="margin-top:40px">
+      <h2 class="section-title">按类别浏览</h2>
+    </div>
+    <div class="category-grid">
+      <div class="category-card">
+        <div class="category-head"><h3>📄 PDF 工具</h3><a class="section-link" href="/pdftools/">查看全部 →</a></div>
+        <ul class="category-list">
+          <li><a href="/pdftools/tools/merge.html">合并 PDF</a></li>
+          <li><a href="/pdftools/tools/pdf2img.html">PDF 转图片</a></li>
+          <li><a href="/pdftools/tools/split.html">拆分 PDF</a></li>
+          <li><a href="/pdftools/tools/img2pdf.html">图片转 PDF</a></li>
+          <li><a href="/pdftools/tools/compress.html">压缩 PDF</a></li>
+          <li><a href="/pdftools/tools/rotate.html">旋转 PDF</a></li>
+        </ul>
+      </div>
+      <div class="category-card">
+        <div class="category-head"><h3>✨ AI 工具</h3><a class="section-link" href="/onnx/">查看全部 →</a></div>
+        <ul class="category-list">
+          <li><a href="/onnx/rmbg/">一键去背景</a></li>
+          <li><a href="/onnx/realesrgan/">图像增强</a></li>
+          <li><a href="/onnx/migan/">图像修复</a></li>
+          <li><a href="/onnx/whisper/">语音识别</a></li>
+          <li><a href="/onnx/water-removal/">去水阅读</a></li>
+          <li><a href="/onnx/">全部 AI 工具</a></li>
+        </ul>
+      </div>
+      <div class="category-card lavender">
+        <div class="local-card">
+          <span class="local-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>100% 本地处理</h3>
+          <p>所有处理都在你的浏览器里完成，依托现代 Web 技术，无需上传服务器。</p>
+          <a class="section-link" href="/privacy/">了解更多 →</a>
+        </div>
+      </div>
+    </div>
+
+    <details class="all-tools" id="all-tools">
+      <summary>全部工具（29 个）</summary>
+      <h3>AI 工具</h3>
+      <ul>
+        <li><a href="/onnx/rmbg/">一键去背景</a></li>
+        <li><a href="/onnx/migan/">图像修复</a></li>
+        <li><a href="/onnx/realesrgan/">图像增强</a></li>
+        <li><a href="/onnx/water-removal/">去水阅读</a></li>
+        <li><a href="/onnx/whisper/">语音识别</a></li>
+      </ul>
+      <h3>PDF 工坊</h3>
+      <ul>
+        <li><a href="/pdftools/tools/merge.html">合并 PDF</a></li>
+        <li><a href="/pdftools/tools/split.html">拆分 PDF</a></li>
+        <li><a href="/pdftools/tools/rotate.html">旋转 PDF 页面</a></li>
+        <li><a href="/pdftools/tools/delete.html">删除 PDF 页面</a></li>
+        <li><a href="/pdftools/tools/extract.html">提取 PDF 页面</a></li>
+        <li><a href="/pdftools/tools/organize.html">PDF 页面重排</a></li>
+        <li><a href="/pdftools/tools/crop.html">PDF 页面裁剪</a></li>
+        <li><a href="/pdftools/tools/nup.html">PDF N-up 拼版</a></li>
+        <li><a href="/pdftools/tools/grayscale.html">PDF 灰度化</a></li>
+        <li><a href="/pdftools/tools/watermark.html">PDF 加水印</a></li>
+        <li><a href="/pdftools/tools/pagenum.html">PDF 添加页码</a></li>
+        <li><a href="/pdftools/tools/metadata.html">PDF 元数据</a></li>
+        <li><a href="/pdftools/tools/compress.html">PDF 压缩</a></li>
+        <li><a href="/pdftools/tools/img2pdf.html">图片转 PDF</a></li>
+        <li><a href="/pdftools/tools/imgcompress.html">图片压缩</a></li>
+        <li><a href="/pdftools/tools/pdf2img.html">PDF 转图片</a></li>
+        <li><a href="/pdftools/tools/extractimg.html">提取 PDF 图片</a></li>
+        <li><a href="/pdftools/tools/pdftotext.html">PDF 提取文字</a></li>
+        <li><a href="/pdftools/tools/ocr.html">OCR 文字识别</a></li>
+        <li><a href="/pdftools/tools/scanfix.html">扫描件整理</a></li>
+        <li><a href="/pdftools/tools/compare.html">PDF 对比</a></li>
+      </ul>
+    </details>
+
+    <div class="section-head" style="margin-top:40px">
+      <h2 class="section-title">📖 使用指南</h2>
+      <a class="section-link" href="/guides/">查看全部 →</a>
+    </div>
+    <div class="guide-grid">
+      <a class="guide-card" href="/guides/compress-pdf/"><div class="guide-thumb">📄</div><h3>如何压缩 PDF 又不掉质量</h3><span class="guide-meta">压缩 PDF · 5 分钟</span></a>
+      <a class="guide-card" href="/guides/remove-background/"><div class="guide-thumb g2">🖼️</div><h3>如何移除图片背景</h3><span class="guide-meta">一键去背景 · 4 分钟</span></a>
+      <a class="guide-card" href="/guides/pdf-to-jpg/"><div class="guide-thumb g3">🔄</div><h3>如何把 PDF 转成 JPG</h3><span class="guide-meta">PDF 转图片 · 3 分钟</span></a>
+      <a class="guide-card" href="/guides/extract-scanned-text/"><div class="guide-thumb g4">🔍</div><h3>如何从扫描 PDF 提取文字</h3><span class="guide-meta">OCR 识别 · 6 分钟</span></a>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">indie 工具箱 —— 免费在线工具，全部在浏览器本地运行，文件不上传。</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img class="footer-cat" src="/assets/cat-footer.svg" alt="">
+    <div class="footer-brand">Indie Tools<small>强大工具，就在你的浏览器里。</small></div>
+    <div class="footer-links">
+      <a href="/about/">关于</a><a href="/contact/">联系</a>
+      <a href="/privacy/">隐私政策</a><a href="/terms/">服务条款</a>
+    </div>
+    <div class="footer-social">
+      <a href="/" aria-label="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>
+      <a href="/guides/" aria-label="指南"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg></a>
+      <a href="/contact/" aria-label="邮件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg></a>
+    </div>
+  </div>
 </footer>
+
+<script>
+/* 客户端静态索引：无后端、无外部请求；结果用 textContent 构建，避免注入 */
+(function () {
+  var TOOLS = [
+    ['一键去背景', '智能移除图片背景，导出透明 PNG', '/onnx/rmbg/', '抠图 remove background 去背'],
+    ['图像修复', '涂抹遮挡，AI 一键补全', '/onnx/migan/', 'inpainting 去除水印 杂物'],
+    ['图像增强', '超分辨率放大，提升清晰度', '/onnx/realesrgan/', '放大 超分 老照片'],
+    ['去水阅读', 'AI 小说去水，提取核心情节', '/onnx/water-removal/', '小说 网文 精简 摘要'],
+    ['语音识别', 'Whisper 语音转文字', '/onnx/whisper/', '音频 转写 字幕 会议记录'],
+    ['AI 工具合集', '浏览器本地运行的 AI 模型', '/onnx/', 'onnx 模型'],
+    ['合并 PDF', '多个 PDF 合成一个', '/pdftools/tools/merge.html', 'pdf merge 合并'],
+    ['拆分 PDF', '按范围拆分', '/pdftools/tools/split.html', 'pdf split 分割'],
+    ['旋转 PDF 页面', '90/180/270 度', '/pdftools/tools/rotate.html', '旋转'],
+    ['删除 PDF 页面', '勾选删除', '/pdftools/tools/delete.html', '删页'],
+    ['提取 PDF 页面', '按范围导出', '/pdftools/tools/extract.html', '提取'],
+    ['PDF 页面重排', '拖拽调整顺序', '/pdftools/tools/organize.html', '排序'],
+    ['PDF 页面裁剪', '裁掉留白', '/pdftools/tools/crop.html', '裁剪'],
+    ['PDF N-up 拼版', '多页合一页', '/pdftools/tools/nup.html', '拼版 打印'],
+    ['PDF 灰度化', '彩色转黑白', '/pdftools/tools/grayscale.html', '黑白 省墨'],
+    ['PDF 加水印', '文字或图片水印', '/pdftools/tools/watermark.html', '水印'],
+    ['PDF 添加页码', '位置格式可选', '/pdftools/tools/pagenum.html', '页码'],
+    ['PDF 元数据', '查看与清除', '/pdftools/tools/metadata.html', '信息 隐私'],
+    ['压缩 PDF', '扫描件瘦身', '/pdftools/tools/compress.html', '压缩 变小'],
+    ['图片转 PDF', 'JPG/PNG/WebP 转 PDF', '/pdftools/tools/img2pdf.html', '图片 转换'],
+    ['图片压缩', '批量压缩图片', '/pdftools/tools/imgcompress.html', 'jpg png webp 变小'],
+    ['PDF 转图片', '导出 JPG/PNG/WebP', '/pdftools/tools/pdf2img.html', 'pdf 转 jpg 转图'],
+    ['提取 PDF 图片', '导出内嵌图片', '/pdftools/tools/extractimg.html', '图片 提取'],
+    ['PDF 提取文字', '转成 TXT 下载', '/pdftools/tools/pdftotext.html', '文本 导出'],
+    ['OCR 文字识别', '扫描件转文字', '/pdftools/tools/ocr.html', '识别 扫描'],
+    ['扫描件整理', '旋转纠正、去白边', '/pdftools/tools/scanfix.html', '扫描 修正'],
+    ['PDF 对比', '逐页并排比较', '/pdftools/tools/compare.html', '比较 差异'],
+    ['PDF 工坊', '21 个本地 PDF 工具', '/pdftools/', 'pdf 工具箱'],
+    ['使用指南', '压缩、去背景、格式转换教程', '/guides/', '教程 指南']
+  ];
+  var input = document.getElementById('searchInput');
+  var box = document.getElementById('searchResults');
+  var form = document.getElementById('searchForm');
+  var current = [];
+
+  function render() {
+    var q = input.value.trim().toLowerCase();
+    box.textContent = '';
+    current = [];
+    if (!q) { box.classList.remove('show'); return; }
+    for (var i = 0; i < TOOLS.length && current.length < 8; i++) {
+      var item = TOOLS[i];
+      var haystack = (item[0] + ' ' + item[1] + ' ' + item[3]).toLowerCase();
+      if (haystack.indexOf(q) !== -1) current.push(item);
+    }
+    if (!current.length) {
+      var empty = document.createElement('a');
+      empty.textContent = '没有找到匹配的工具，试试「去背景」或「PDF」';
+      empty.href = '#all-tools';
+      box.appendChild(empty);
+    } else {
+      current.forEach(function (item, idx) {
+        var a = document.createElement('a');
+        a.href = item[2];
+        if (idx === 0) a.className = 'active';
+        var b = document.createElement('b'); b.textContent = item[0];
+        var s = document.createElement('small'); s.textContent = item[1];
+        a.appendChild(b); a.appendChild(s);
+        box.appendChild(a);
+      });
+    }
+    box.classList.add('show');
+  }
+  input.addEventListener('input', render);
+  input.addEventListener('focus', render);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    render();
+    if (current.length) window.location.href = current[0][2];
+    else document.getElementById('all-tools').open = true;
+  });
+  document.addEventListener('click', function (e) {
+    if (!form.contains(e.target)) box.classList.remove('show');
+  });
+})();
+</script>
 </body>
 </html>

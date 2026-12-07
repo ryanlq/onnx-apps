@@ -17,12 +17,13 @@ export default defineConfig({
         name: 'AI 工具 | indie 工具箱',
         short_name: 'AI 工具',
         description: '图片一键去背景、图像修复、图像超分辨率增强、语音转文字、AI 小说去水——全部在浏览器本地运行',
-        theme_color: '#101010',
-        background_color: '#101010',
+        theme_color: '#f7f9fe',
+        background_color: '#f7f9fe',
         display: 'standalone',
-        // 注意：icons 已移除 —— 原先引用的 /icon-192x192.png 与 /icon-512x512.png
-        // 在 public/ 中不存在，且 src 为站点根绝对路径（base=/onnx/ 下不会前缀化）。
-        // 待补生成图标资产后再恢复该数组。
+        // 本地 SVG 图标：public/icon.svg 已存在，随构建复制到 /onnx/icon.svg。
+        icons: [
+          { src: './icon.svg', sizes: 'any', type: 'image/svg+xml' },
+        ],
       },
       workbox: {
         // 增加最大缓存文件大小限制

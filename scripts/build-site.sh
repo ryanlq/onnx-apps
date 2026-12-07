@@ -45,6 +45,13 @@ cp -r tools/onnx/dist/. dist/onnx/
 cp -r tools/pdftools/. dist/pdftools/
 cp index.html dist/index.html
 
+# ---- 2.5 全站共享设计 Token、猫咪 SVG 与新增静态页面 ----
+# design-tokens.css 是唯一真源；静态页与 PDF 工坊通过 /design-tokens.css 引用。
+mkdir -p dist/assets
+cp shared/design-tokens.css dist/design-tokens.css
+cp -r shared/assets/. dist/assets/
+cp -r shared/pages/. dist/
+
 # ---- 4. SEO：robots.txt + sitemap.xml（新增页面后记得更新根目录 sitemap.xml）----
 cp robots.txt sitemap.xml dist/
 

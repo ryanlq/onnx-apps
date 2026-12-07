@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" role="img" aria-label="探头的小猫">
+  <g stroke="#1b2559" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 44 17 19l20 11" fill="#f6a45b"/>
+    <path d="M98 44 103 19 83 30" fill="#f6a45b"/>
+    <path d="M24 44c0-20 13-31 36-31s36 11 36 31c0 19-13 30-36 30S24 63 24 44Z" fill="#ffffff"/>
+    <path d="M25 40c2-15 10-23 20-24-7 5-10 12-10 18-5-1-7-1-10-2Z" fill="#f6a45b" stroke="none"/>
+    <path d="M95 40c-2-15-10-23-20-24 7 5 10 12 10 18 5-1 7-1 10-2Z" fill="#f6a45b" stroke="none"/>
+    <path d="M42 44q6 7 12 0" fill="none"/>
+    <path d="M66 44q6 7 12 0" fill="none"/>
+    <path d="m57 55 3 3 3-3" fill="#ef8c8c"/>
+    <path d="M60 58q-3 4-6 1M60 58q3 4 6 1" fill="none"/>
+    <path d="M31 52 18 49M31 56l-13 3M89 52l13-3M89 56l13 3" fill="none" stroke-width="1.7"/>
+    <path d="M28 76h64" fill="none" stroke="none"/>
+  </g>
+  <circle cx="43" cy="51" r="2.4" fill="#f9c7c7" opacity=".8"/>
+  <circle cx="77" cy="51" r="2.4" fill="#f9c7c7" opacity=".8"/>
+</svg>

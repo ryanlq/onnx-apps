@@ -33,7 +33,12 @@ const ToolHeader: React.FC<ToolHeaderProps> = ({
           </button>
         )}
         {icon && <span className="app-header-icon">{icon}</span>}
-        <h3 className="app-header-title">{title}</h3>
+        <div className="app-header-text">
+          <nav className="app-header-crumbs">
+            <a href="/">首页</a> / <a href="/onnx/">AI 工具</a> / {title}
+          </nav>
+          <h3 className="app-header-title">{title}</h3>
+        </div>
       </div>
       {actions && <div className="app-header-actions">{actions}</div>}
     </div>
