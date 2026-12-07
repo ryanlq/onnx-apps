@@ -44,7 +44,7 @@ const RMBGApp = lazy(() => import("../pages/rmbg"));
 const MIGANApp = lazy(() => import("../pages/migan"));
 const WhisperApp = lazy(() => import("../pages/whisper"));
 const RealESRGANApp = lazy(() => import("../pages/realesrgan"));
-const WaterRemovalReader = lazy(() => import("../pages/WaterRemovalReader"));
+const WaterRemovalReader = lazy(() => import("../pages/water-removal"));
 
 export const apps: ToolEntry[] = [
   {
