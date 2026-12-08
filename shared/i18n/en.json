@@ -700,6 +700,7 @@
   "OpenAI 开源语音模型的浏览器版，中文、英文识别效果好": "Browser version of OpenAI's open-source speech model, accurate for Chinese and English",
   "TXT 文本直接处理，EPUB 按章节解析": "TXT processed directly, EPUB parsed by chapter",
   "Whisper 模型较大，首次使用需要下载，之后由浏览器缓存，再次使用就是秒开。": "The Whisper model is large; it downloads on first use and is cached by the browser, so later use is instant.",
+  "模型约 43 MB · 首次使用需下载，之后由浏览器缓存 · 建议使用现代浏览器（WebGPU 更快）": "Model ~43 MB · downloads on first use, then cached by the browser · a modern browser is recommended (faster with WebGPU)",
   "⚡ 智能抠图": "⚡ Smart Cutout",
   "✓ 本地运行，不上传": "✓ Local processing, no upload",
   "✨ 一键补全": "✨ One-click Fill",

@@ -135,6 +135,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
 
       <div className="rmbg-content">
         {!currentImage && (
+          <>
           <Dropzone
             onFile={handleFileSelect}
             accept="image/*"
@@ -160,6 +161,10 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
               {t("拖拽图片到这里 (支持 JPG, PNG, WebP)")}
             </div>
           </Dropzone>
+          <div className="rmbg-model-info">
+            {t("模型约 43 MB · 首次使用需下载，之后由浏览器缓存 · 建议使用现代浏览器（WebGPU 更快）")}
+          </div>
+          </>
         )}
 
         {currentImage && (

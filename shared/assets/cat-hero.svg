@@ -1,36 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-label="趴着抱笔记本电脑的小猫">
-  <ellipse cx="260" cy="170" rx="170" ry="120" fill="#e7f0ff"/>
+  <defs>
+    <clipPath id="heroBody"><path d="M88 258C80 210 116 178 176 172h92c54 6 76 38 70 86Z"/></clipPath>
+    <clipPath id="heroHead"><path d="M158 134c0-36 22-54 50-54s50 18 50 54c0 34-21 56-50 56s-50-22-50-56Z"/></clipPath>
+  </defs>
+  <!-- 背景光斑 -->
+  <ellipse cx="225" cy="168" rx="176" ry="120" fill="#e7f0ff"/>
+  <ellipse cx="252" cy="184" rx="138" ry="94" fill="#dce9ff" opacity=".65"/>
+  <ellipse cx="212" cy="264" rx="132" ry="10" fill="#d7e3f8"/>
   <g stroke="#1b2559" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <!-- 尾巴 -->
-    <path d="M330 250c48 0 66-22 56-44-8-18-34-14-34 2 0 12 14 14 20 6" fill="#f6a45b"/>
+    <!-- 尾巴（描边双色做出描边感，尖端向内卷） -->
+    <path d="M326 250C372 252 396 232 388 204 382 184 362 180 352 192 344 202 350 216 362 212" fill="none" stroke-width="22"/>
+    <path d="M326 250C372 252 396 232 388 204 382 184 362 180 352 192 344 202 350 216 362 212" fill="none" stroke="#f6a45b" stroke-width="14"/>
+    <path d="M372 232l13-5M380 214l12-3" fill="none" stroke-width="2.4"/>
     <!-- 身体 -->
-    <path d="M92 258c-8-46 22-78 76-85l104-2c52 4 78 34 70 87Z" fill="#ffffff"/>
-    <path d="M108 252c-8-38 20-66 64-70l36 22-10 48Z" fill="#f6a45b" stroke="none" opacity=".95"/>
-    <!-- 头 -->
-    <path d="M158 132 148 84l42 24" fill="#f6a45b"/>
-    <path d="M258 132 268 84l-42 24" fill="#f6a45b"/>
-    <path d="M160 132c0-34 21-52 48-52s48 18 48 52c0 34-20 56-48 56s-48-22-48-56Z" fill="#ffffff"/>
-    <path d="M161 128c2-25 15-39 29-40-9 8-13 19-13 29-7-2-11-1-16-2Z" fill="#f6a45b" stroke="none"/>
-    <path d="M255 128c-2-25-15-39-29-40 9 8 13 19 13 29 7-2 11-1 16-2Z" fill="#f6a45b" stroke="none"/>
-    <path d="M185 130q8 10 16 0" fill="none"/>
-    <path d="M225 130q8 10 16 0" fill="none"/>
-    <path d="m205 146 3 3 3-3" fill="#ef8c8c"/>
-    <path d="M208 149q-4 5-8 1M208 149q4 5 8 1" fill="none"/>
-    <path d="M170 145 148 141M170 150l-22 4M246 145l22-4M246 150l22 4" fill="none" stroke-width="1.8"/>
-    <!-- 笔记本 -->
-    <path d="M118 178h138a8 8 0 0 1 8 8v56H110v-56a8 8 0 0 1 8-8Z" fill="#dbe2f0"/>
-    <path d="M102 242h170l12 16H90Z" fill="#cbd5e1"/>
-    <g fill="#8ea2c4" stroke="none">
-      <circle cx="186" cy="205" r="4"/><circle cx="176" cy="198" r="3"/><circle cx="196" cy="198" r="3"/><circle cx="166" cy="207" r="2.6"/><circle cx="206" cy="207" r="2.6"/>
+    <path d="M88 258C80 210 116 178 176 172h92c54 6 76 38 70 86Z" fill="#fff9f0"/>
+    <g clip-path="url(#heroBody)">
+      <path d="M252 168c40 2 72 26 82 62 6 22 2 34-8 40-22 8-56 2-72-14-14-14-16-52-2-88Z" fill="#f6a45b"/>
+      <path d="M96 250c-6-30 8-52 34-60l26 18-8 42Z" fill="#f6a45b" opacity=".9"/>
+      <ellipse cx="150" cy="262" rx="60" ry="14" fill="#fde8d2" opacity=".8"/>
     </g>
-    <!-- 爪子 -->
-    <path d="M124 236c-8-6-10-18-2-23 7-4 15 2 16 10l2 14Z" fill="#ffffff"/>
-    <path d="M226 236c8-6 10-18 2-23-7-4-15 2-16 10l-2 14Z" fill="#ffffff"/>
+    <!-- 耳朵 -->
+    <path d="M158 134 146 82l44 26" fill="#f6a45b"/>
+    <path d="M258 134 270 82l-44 26" fill="#f6a45b"/>
+    <path d="M158 122l-6-26 20 12Z" fill="#f9a8a8" stroke="none"/>
+    <path d="M258 122l6-26-20 12Z" fill="#f9a8a8" stroke="none"/>
+    <!-- 头 -->
+    <path d="M158 134c0-36 22-54 50-54s50 18 50 54c0 34-21 56-50 56s-50-22-50-56Z" fill="#fff9f0"/>
+    <g clip-path="url(#heroHead)">
+      <ellipse cx="166" cy="70" rx="34" ry="30" fill="#f6a45b"/>
+      <ellipse cx="252" cy="64" rx="20" ry="18" fill="#f6a45b"/>
+      <ellipse cx="150" cy="118" rx="16" ry="20" fill="#f6a45b" opacity=".85"/>
+    </g>
+    <!-- 脸 -->
+    <path d="M182 108q9 11 18 0" fill="none"/>
+    <path d="M224 108q9 11 18 0" fill="none"/>
+    <path d="m203 126 5 5 5-5" fill="#ef8c8c" stroke="none"/>
+    <path d="M208 131q-4 6-9 1M208 131q4 6 9 1" fill="none"/>
+    <path d="M168 122l-24-5M168 128l-24 4M248 122l24-5M248 128l24 4" fill="none" stroke-width="1.8"/>
+    <!-- 笔记本 -->
+    <path d="M106 178h150a10 10 0 0 1 10 10v52H96v-52a10 10 0 0 1 10-10Z" fill="#8ea2c4"/>
+    <path d="M96 240h170l12 16H84Z" fill="#6b7fa3"/>
+    <g fill="#ffffff" stroke="none">
+      <ellipse cx="181" cy="210" rx="7" ry="5.5"/>
+      <circle cx="169" cy="200" r="3.4"/><circle cx="181" cy="196" r="3.4"/><circle cx="193" cy="200" r="3.4"/>
+      <circle cx="164" cy="210" r="3"/><circle cx="198" cy="210" r="3"/>
+    </g>
+    <!-- 搭在电脑两侧的爪子 -->
+    <path d="M100 226c-8-3-12-13-8-20 4-6 13-6 17 0l3 20Z" fill="#fff9f0"/>
+    <path d="M102 232v10M108 233v9" fill="none" stroke-width="1.6"/>
+    <path d="M262 226c8-3 12-13 8-20-4-6-13-6-17 0l-3 20Z" fill="#fff9f0"/>
+    <path d="M260 232v10M254 233v9" fill="none" stroke-width="1.6"/>
   </g>
-  <circle cx="183" cy="140" r="3" fill="#f9c7c7" opacity=".8"/>
-  <circle cx="233" cy="140" r="3" fill="#f9c7c7" opacity=".8"/>
+  <circle cx="180" cy="120" r="3.6" fill="#f9a8a8" opacity=".85"/>
+  <circle cx="236" cy="120" r="3.6" fill="#f9a8a8" opacity=".85"/>
   <g fill="#fbbf24">
-    <path d="m96 90 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
-    <path d="m348 66 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+    <path d="m94 88 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+    <path d="m350 64 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
+    <path d="m322 118 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
   </g>
 </svg>

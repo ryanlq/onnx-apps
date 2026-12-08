@@ -1,30 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" role="img" aria-label="抱着 PDF 文件的小猫">
+  <defs>
+    <clipPath id="pdfBody"><path d="M60 246C56 198 84 168 130 168h68c44 0 70 30 66 78Z"/></clipPath>
+    <clipPath id="pdfHead"><path d="M101 96c0-27 16-41 43-41s43 14 43 41c0 27-16 43-43 43s-43-16-43-43Z"/></clipPath>
+  </defs>
   <ellipse cx="164" cy="170" rx="130" ry="95" fill="#e7f0ff"/>
+  <ellipse cx="180" cy="182" rx="104" ry="76" fill="#dce9ff" opacity=".65"/>
+  <ellipse cx="160" cy="248" rx="100" ry="8" fill="#d7e3f8"/>
   <g stroke="#1b2559" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <!-- 身体与尾巴 -->
-    <path d="M60 246c-4-48 24-78 70-78h68c44 0 70 30 66 78Z" fill="#ffffff"/>
-    <path d="M255 238c38 2 48-22 36-36-10-12-28-6-26 8 2 10 12 12 18 6" fill="#f6a45b"/>
+    <!-- 尾巴（尖端向内卷） -->
+    <path d="M252 238C282 240 296 222 290 202 285 186 270 182 262 190 256 197 261 206 269 204" fill="none" stroke-width="18"/>
+    <path d="M252 238C282 240 296 222 290 202 285 186 270 182 262 190 256 197 261 206 269 204" fill="none" stroke="#f6a45b" stroke-width="11"/>
+    <!-- 身体 -->
+    <path d="M60 246C56 198 84 168 130 168h68c44 0 70 30 66 78Z" fill="#fff9f0"/>
+    <g clip-path="url(#pdfBody)">
+      <path d="M210 168c34 2 56 26 58 56 1 12-4 20-12 22-16 4-34-2-42-16-8-16-8-42-4-62Z" fill="#f6a45b"/>
+      <path d="M66 240c-4-24 6-42 26-50l20 14-6 36Z" fill="#f6a45b" opacity=".9"/>
+    </g>
     <!-- PDF 文件 -->
     <path d="M96 106h94l24 24v86a8 8 0 0 1-8 8H96a8 8 0 0 1-8-8v-102a8 8 0 0 1 8-8Z" fill="#ef4444"/>
     <path d="M190 106v24h24" fill="#fca5a5"/>
-    <text x="139" y="180" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff" stroke="none">PDF</text>
-    <!-- 头 -->
+    <text x="151" y="182" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff" stroke="none">PDF</text>
+    <!-- 耳朵 -->
     <path d="M99 96 90 54l36 20" fill="#f6a45b"/>
     <path d="M189 96 198 54l-36 20" fill="#f6a45b"/>
-    <path d="M101 96c0-27 16-41 43-41s43 14 43 41c0 27-16 43-43 43s-43-16-43-43Z" fill="#ffffff"/>
-    <path d="M102 92c2-20 12-30 24-31-8 6-11 15-11 23-6-1-9-1-13-2Z" fill="#f6a45b" stroke="none"/>
-    <path d="M186 92c-2-20-12-30-24-31 8 6 11 15 11 23 6-1 9-1 13-2Z" fill="#f6a45b" stroke="none"/>
+    <path d="M99 86l-5-20 16 9Z" fill="#f9a8a8" stroke="none"/>
+    <path d="M189 86l5-20-16 9Z" fill="#f9a8a8" stroke="none"/>
+    <!-- 头 -->
+    <path d="M101 96c0-27 16-41 43-41s43 14 43 41c0 27-16 43-43 43s-43-16-43-43Z" fill="#fff9f0"/>
+    <g clip-path="url(#pdfHead)">
+      <ellipse cx="118" cy="70" rx="26" ry="22" fill="#f6a45b"/>
+      <ellipse cx="172" cy="66" rx="14" ry="12" fill="#f6a45b"/>
+      <ellipse cx="106" cy="100" rx="10" ry="14" fill="#f6a45b" opacity=".85"/>
+    </g>
+    <!-- 脸 -->
     <path d="M121 95q7 9 14 0" fill="none"/>
     <path d="M155 95q7 9 14 0" fill="none"/>
-    <path d="m136 108 3 3 3-3" fill="#ef8c8c"/>
-    <path d="M139 111q-3 4-6 1M139 111q3 4 6 1" fill="none"/>
-    <path d="M110 106 92 103M110 110l-18 3M168 106l18-3M168 110l18 3" fill="none" stroke-width="1.7"/>
+    <path d="m141 108 3 3 3-3" fill="#ef8c8c" stroke="none"/>
+    <path d="M144 111q-3 4-6 1M144 111q3 4 6 1" fill="none"/>
+    <path d="M112 104 94 101M112 109l-18 3M176 104l18-3M176 109l18 3" fill="none" stroke-width="1.7"/>
     <!-- 环抱的爪子 -->
-    <path d="M82 176c-6 8-4 20 5 24 8 4 16-2 16-10l-1-14Z" fill="#ffffff"/>
-    <path d="M218 176c6 8 4 20-5 24-8 4-16-2-16-10l1-14Z" fill="#ffffff"/>
+    <path d="M82 176c-6 8-4 20 5 24 8 4 16-2 16-10l-1-14Z" fill="#fff9f0"/>
+    <path d="M86 186v9M92 187v8" fill="none" stroke-width="1.5"/>
+    <path d="M206 176c6 8 4 20-5 24-8 4-16-2-16-10l1-14Z" fill="#fff9f0"/>
+    <path d="M202 186v9M196 187v8" fill="none" stroke-width="1.5"/>
   </g>
-  <circle cx="122" cy="104" r="2.6" fill="#f9c7c7" opacity=".8"/>
-  <circle cx="156" cy="104" r="2.6" fill="#f9c7c7" opacity=".8"/>
+  <circle cx="122" cy="104" r="2.8" fill="#f9a8a8" opacity=".85"/>
+  <circle cx="166" cy="104" r="2.8" fill="#f9a8a8" opacity=".85"/>
   <g fill="#fbbf24">
     <path d="m46 74 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
     <path d="m246 46 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>

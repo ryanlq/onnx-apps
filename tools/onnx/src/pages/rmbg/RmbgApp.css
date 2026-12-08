@@ -2,6 +2,15 @@
 /* 通用布局（.app-* / .rmbg-* 双选择器）已合并到 styles/tool-common.css */
 @import '../../styles/tool-common.css';
 
+/* 模型信息条：上传区下方，呼应设计稿的 Model size / WebGPU 提示 */
+.rmbg-model-info {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
 /* RMBG 特有：背景选择器样式 */
 .background-picker-container {
   position: fixed;
