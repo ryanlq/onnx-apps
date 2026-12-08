@@ -80,17 +80,21 @@ function App() {
                   className="side-link"
                   onClick={() => navigate(app.id)}
                 >
-                  <span className="side-ico" aria-hidden="true">{app.icon}</span>
+                  {app.iconSvg ? (
+                    <svg className="side-ico" aria-hidden="true"><use href="/assets/icons.svg#{app.iconSvg}"/></svg>
+                  ) : (
+                    <span className="side-ico" aria-hidden="true">{app.icon}</span>
+                  )}
                   <span>{t(app.title)}</span>
                 </button>
               ))}
               <div className="side-group-label">{t("其他")}</div>
               <a className="side-link" href="/pdftools/">
-                <span className="side-ico" aria-hidden="true">📄</span>
+                <svg className="side-ico" aria-hidden="true"><use href="/assets/icons.svg#ic-pdf-workshop"/></svg>
                 <span>{t("PDF 工坊")}</span>
               </a>
               <a className="side-link" href="/guides/">
-                <span className="side-ico" aria-hidden="true">📖</span>
+                <svg className="side-ico" aria-hidden="true"><use href="/assets/icons.svg#ic-guide"/></svg>
                 <span>{t("使用指南")}</span>
               </a>
             </aside>
@@ -129,25 +133,39 @@ function App() {
                     onClick={() => navigate(app.id)}
                   >
                     {app.badge && <div className="app-badge">{app.badge}</div>}
-                    <div className="app-icon">{app.icon}</div>
-                    <h3 className="app-title">{t(app.title)}</h3>
-                    <p className="app-description">{t(app.description)}</p>
-                    <div className="app-category">
-                      <span className={`category-badge ${app.category}`}>
-                        {getCategoryLabel(app.category, t)}
-                      </span>
+                    <div className="app-icon">
+                      {app.iconSvg ? (
+                        <svg aria-hidden="true"><use href="/assets/icons.svg#{app.iconSvg}"/></svg>
+                      ) : (
+                        <span aria-hidden="true">{app.icon}</span>
+                      )}
                     </div>
+                    <div className="app-text">
+                      <h3 className="app-title">{t(app.title)}</h3>
+                      <p className="app-description">{app.description ? t(app.description) : ""}</p>
+                      <div className="app-category">
+                        <span className={`category-badge ${app.category}`}>
+                          {getCategoryLabel(app.category, t)}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="app-arrow" aria-hidden="true">›</span>
                   </div>
                 ))}
                 <a className="app-card" href="/pdftools/">
-                  <div className="app-icon">📄</div>
-                  <h3 className="app-title">{t("PDF 工坊")}</h3>
-                  <p className="app-description">
-                    {t("22 个本地 PDF 工具：合并、拆分、压缩、OCR……文件不上传")}
-                  </p>
-                  <div className="app-category">
-                    <span className="category-badge other">{t("其他工具")}</span>
+                  <div className="app-icon">
+                    <svg aria-hidden="true"><use href="/assets/icons.svg#ic-pdf-workshop"/></svg>
                   </div>
+                  <div className="app-text">
+                    <h3 className="app-title">{t("PDF 工坊")}</h3>
+                    <p className="app-description">
+                      {t("22 个本地 PDF 工具：合并、拆分、压缩、OCR……文件不上传")}
+                    </p>
+                    <div className="app-category">
+                      <span className="category-badge other">{t("其他工具")}</span>
+                    </div>
+                  </div>
+                  <span className="app-arrow" aria-hidden="true">›</span>
                 </a>
               </div>
 

@@ -164,7 +164,7 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
     <div className="app-container">
       <ToolHeader
         title={t("图像修复")}
-        icon="✨"
+        iconSvg="ic-migan"
         onBack={onBack}
         actions={
           <MiganHeaderActions

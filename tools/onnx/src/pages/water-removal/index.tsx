@@ -71,7 +71,7 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
     <div className="water-removal-reader">
       <ToolHeader
         title={t("去水阅读")}
-        icon="📖"
+        iconSvg="ic-water-removal"
         onBack={onBack}
         style={{
           position: "fixed",

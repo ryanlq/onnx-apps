@@ -86,7 +86,7 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
     <div className="app-container">
       <ToolHeader
         title={t("语音识别")}
-        icon="🎤"
+        iconSvg="ic-whisper"
         onBack={onBack}
         actions={
           audioFile &&

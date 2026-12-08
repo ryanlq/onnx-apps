@@ -6,6 +6,7 @@ import LangSwitcher from '../../i18n/LangSwitcher';
 interface ToolHeaderProps {
   title: string;
   icon?: string;
+  iconSvg?: string;
   actions?: React.ReactNode;
   onBack?: () => void;
   className?: string; // 自定义 CSS 类名
@@ -15,6 +16,7 @@ interface ToolHeaderProps {
 const ToolHeader: React.FC<ToolHeaderProps> = ({
   title,
   icon,
+  iconSvg,
   actions,
   onBack,
   className = "",
@@ -35,7 +37,11 @@ const ToolHeader: React.FC<ToolHeaderProps> = ({
             </svg>
           </button>
         )}
-        {icon && <span className="app-header-icon">{icon}</span>}
+        {iconSvg ? (
+          <svg className="app-header-icon" aria-hidden="true"><use href={`/assets/icons.svg#${iconSvg}`}/></svg>
+        ) : icon ? (
+          <span className="app-header-icon" aria-hidden="true">{icon}</span>
+        ) : null}
         <div className="app-header-text">
           <nav className="app-header-crumbs">
             <a href="/">{t("首页")}</a> / <a href="/onnx/">{t("AI 工具")}</a> / {t(title)}

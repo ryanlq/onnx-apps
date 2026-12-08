@@ -70,7 +70,7 @@ button, input { font-family: inherit; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   padding: 52px 0 36px;
   background: linear-gradient(180deg, #eef4ff 0%, var(--dt-bg) 100%);
 }
@@ -175,38 +175,41 @@ button, input { font-family: inherit; }
 .tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tool-card {
   position: relative;
-  display: flex; flex-direction: column; gap: 3px;
+  display: flex; align-items: flex-start; gap: 14px;
   background: var(--dt-surface);
   border: 1px solid var(--dt-border);
   border-radius: var(--dt-radius-lg);
-  padding: 20px;
-  min-height: 158px;
+  padding: 18px 20px;
+  min-height: 92px;
   color: var(--dt-ink);
   box-shadow: var(--dt-shadow-sm);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
 .tool-card:hover { transform: translateY(-3px); border-color: #bfdbfe; box-shadow: var(--dt-shadow-hover); color: var(--dt-ink); }
 .tool-icon {
-  width: 50px; height: 50px; border-radius: 13px;
+  width: 46px; height: 46px; border-radius: 12px;
   display: inline-flex; align-items: center; justify-content: center;
-  margin-bottom: 12px; flex: none;
+  flex: none;
 }
-.tool-icon svg { width: 28px; height: 28px; }
-.t-blue { background: #eaf2ff; color: #2563eb; }
-.t-red { background: #feecec; color: #ef4444; }
-.t-purple { background: #f1ebff; color: #8b5cf6; }
-.t-green { background: #e7f8f0; color: #10b981; }
-.t-orange { background: #fff1e6; color: #f97316; }
-.t-cyan { background: #e6f7fb; color: #0891b2; }
-.tool-card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
-.tool-card p { margin: 0; color: var(--dt-muted); font-size: 13px; line-height: 1.6; }
+.tool-icon svg { width: 26px; height: 26px; }
+.t-blue { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; }
+.t-red { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #ef4444; }
+.t-purple { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #8b5cf6; }
+.t-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #10b981; }
+.t-orange { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #f97316; }
+.t-cyan { background: linear-gradient(135deg, #cffafe, #a5f3fc); color: #0891b2; }
+.tool-card .tool-text { flex: 1; min-width: 0; }
+.tool-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
+.tool-card p { margin: 0; color: var(--dt-muted); font-size: 12.5px; line-height: 1.5; }
 .tool-arrow {
-  position: absolute; right: 16px; bottom: 18px;
-  width: 26px; height: 26px; border-radius: 50%;
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%;
   border: 1px solid var(--dt-border);
   display: inline-flex; align-items: center; justify-content: center;
-  color: var(--dt-primary); font-size: 14px; background: var(--dt-surface);
+  color: var(--dt-primary); font-size: 15px; background: var(--dt-surface);
+  transition: background .18s ease, color .18s ease;
 }
+.tool-card:hover .tool-arrow { background: var(--dt-primary); color: #fff; border-color: var(--dt-primary); }
 
 /* ---------- Why Choose ---------- */
 .why {

@@ -50,6 +50,7 @@ export interface ToolEntry {
   title: string;
   description: string;
   icon: string;
+  iconSvg?: string;
   category: ToolCategory;
   badge?: string;
   toast: ToolToastProps;
@@ -71,6 +72,7 @@ export const apps: ToolEntry[] = [
     title: "一键去背景",
     description: "智能移除图片背景⚡",
     icon: "⚡",
+    iconSvg: "ic-rmbg",
     category: "image",
     badge: "NEW",
     toast: STATUS_TOAST,
@@ -82,6 +84,7 @@ export const apps: ToolEntry[] = [
     title: "图像修复",
     description: "",
     icon: "✨",
+    iconSvg: "ic-migan",
     category: "image",
     badge: "NEW",
     toast: STATUS_TOAST,
@@ -93,6 +96,7 @@ export const apps: ToolEntry[] = [
     title: "图像增强",
     description: "超分辨率放大，提升图片清晰度 🔍",
     icon: "🔍",
+    iconSvg: "ic-realesrgan",
     category: "image",
     badge: "NEW",
     toast: STATUS_TOAST,
@@ -104,6 +108,7 @@ export const apps: ToolEntry[] = [
     title: "去水阅读",
     description: "AI 小说去水，智能提取核心情节 📖",
     icon: "📖",
+    iconSvg: "ic-water-removal",
     category: "other",
     badge: "NEW",
     toast: STATUS_TOAST,
@@ -115,6 +120,7 @@ export const apps: ToolEntry[] = [
     title: "语音识别 (Whisper)",
     description: "基于 Transformers.js 的语音转文字 🎤",
     icon: "🎤",
+    iconSvg: "ic-whisper",
     category: "audio",
     badge: "NEW",
     toast: STATUS_TOAST,

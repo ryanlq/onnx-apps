@@ -89,7 +89,7 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
     <div className="rmbg-container">
       <ToolHeader
         title={t("图像增强(4x)")}
-        icon="🔍"
+        iconSvg="ic-realesrgan"
         onBack={onBack}
         actions={
           <RealesrganHeaderActions

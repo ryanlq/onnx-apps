@@ -120,21 +120,23 @@ body {
 }
 .bubble u { text-decoration-color: var(--color-accent); text-underline-offset: 3px; }
 
-/* ---------- 工具卡 ---------- */
+/* ---------- 工具卡（横向布局） ---------- */
 .apps-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px; margin-top: 24px;
 }
 .app-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 22px; cursor: pointer; position: relative; overflow: hidden;
+  padding: 18px 20px;
+  cursor: pointer; position: relative; overflow: hidden;
   color: var(--color-text-primary);
   box-shadow: var(--shadow-card);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  display: flex; align-items: flex-start; gap: 14px;
 }
-a.app-card { display: block; text-decoration: none; }
+a.app-card { display: flex; text-decoration: none; }
 .app-card:hover {
   transform: translateY(-4px); border-color: #bfdbfe; box-shadow: var(--dt-shadow-hover);
 }
@@ -145,13 +147,21 @@ a.app-card { display: block; text-decoration: none; }
   z-index: 1;
 }
 .app-icon {
-  font-size: 36px; margin-bottom: 12px;
+  width: 46px; height: 46px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
+  flex: none;
+  background: linear-gradient(135deg, var(--dt-surface-2), var(--dt-surface-3));
+  color: var(--color-accent);
 }
-.app-title { font-size: 18px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 10px; }
+.app-icon svg { width: 26px; height: 26px; }
+.app-icon.image { background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #2563eb; }
+.app-icon.audio { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #10b981; }
+.app-icon.other { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #8b5cf6; }
+.app-text { flex: 1; min-width: 0; }
+.app-title { font-size: 17px; font-weight: 700; color: var(--color-text-primary); margin-bottom: 4px; }
 .app-description {
-  font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.6;
-  margin-bottom: 16px; min-height: 44px;
+  font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;
+  margin-bottom: 12px; min-height: 0;
 }
 .app-category { display: flex; align-items: center; gap: 8px; }
 .category-badge {
@@ -163,6 +173,16 @@ a.app-card { display: block; text-decoration: none; }
 .category-badge.video { background: #fce7f3; color: #db2777; }
 .category-badge.audio { background: #e7f8f0; color: #059669; }
 .category-badge.other { background: var(--dt-surface-2); color: var(--color-text-secondary); }
+.app-card .app-category { margin-top: 8px; }
+.app-arrow {
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--color-border);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--color-accent); font-size: 15px; background: var(--color-surface);
+  transition: background .18s ease, color .18s ease;
+}
+.app-card:hover .app-arrow { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
 .home-footer { text-align: center; padding: 30px; color: var(--color-text-muted); font-size: 13px; }
 
 /* ---------- 工具工作区包装 ---------- */
@@ -191,4 +211,8 @@ a.app-card { display: block; text-decoration: none; }
   .home-hero { grid-template-columns: 1fr; padding: 24px 20px; }
   .hero-art { order: -1; }
   .hero-cat { max-width: 260px; }
+  .apps-grid { grid-template-columns: 1fr; }
+  .app-card { padding: 14px 16px; }
+  .app-icon { width: 40px; height: 40px; }
+  .app-icon svg { width: 22px; height: 22px; }
 }

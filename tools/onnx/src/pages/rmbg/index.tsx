@@ -117,7 +117,7 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
     <div className="rmbg-container">
       <ToolHeader
         title={t("一键去背景")}
-        icon="⚡"
+        iconSvg="ic-rmbg"
         onBack={onBack}
         actions={
           <RmbgHeaderActions
