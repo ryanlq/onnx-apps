@@ -143,7 +143,7 @@ function App() {
                   <div className="app-icon">📄</div>
                   <h3 className="app-title">{t("PDF 工坊")}</h3>
                   <p className="app-description">
-                    {t("21 个本地 PDF 工具：合并、拆分、压缩、OCR……文件不上传")}
+                    {t("22 个本地 PDF 工具：合并、拆分、压缩、OCR……文件不上传")}
                   </p>
                   <div className="app-category">
                     <span className="category-badge other">{t("其他工具")}</span>
