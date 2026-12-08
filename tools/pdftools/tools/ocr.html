@@ -10,10 +10,10 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "支持什么语言？", "acceptedAnswer": { "@type": "Answer", "text": "中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。" } },
+    { "@type": "Question", "name": "支持什么语言？", "acceptedAnswer": { "@type": "Answer", "text": "中英文混排识别。识别引擎首次使用时从 CDN 加载约 10 MB，之后由浏览器缓存。" } },
     { "@type": "Question", "name": "识别结果是什么样？", "acceptedAnswer": { "@type": "Answer", "text": "按文字位置还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。" } },
     { "@type": "Question", "name": "扫描件 PDF 和图片都支持吗？", "acceptedAnswer": { "@type": "Answer", "text": "都支持，PDF 会自动逐页渲染后识别。" } },
-    { "@type": "Question", "name": "文件会上传吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会，引擎和模型都随站点打包，识别完全离线，断网也能用。" } }
+    { "@type": "Question", "name": "文件会上传吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。识别在本地运行，文件不上传；引擎首次使用时加载约 10 MB，之后缓存，缓存后可离线使用。" } }
   ]
 }
 </script>
@@ -27,7 +27,7 @@
   <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / OCR 识别</div>
   <h1 class="tool-title" data-i18n="OCR 文字识别">OCR 文字识别</h1>
   <p class="tool-desc" data-i18n="把扫描件 PDF、照片、截图里的文字识别成可复制、可搜索的纯文本，中文英文混排都支持。识别后会按文字位置自动还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。识别在本机浏览器完成，文件不上传。首次使用需要加载约 10 MB 的识别引擎，之后由浏览器缓存。">把扫描件 PDF、照片、截图里的文字识别成可复制、可搜索的纯文本，中文英文混排都支持。识别后会按文字位置自动还原排版：表格拼回表格、折行拼回段落、多栏按阅读顺序排好。识别在本机浏览器完成，文件不上传。首次使用需要加载约 10 MB 的识别引擎，之后由浏览器缓存。</p>
-  <div class="notice"><b data-i18n="隐私：">隐私：</b>识别引擎和模型都随站点一起打包，识别过程完全离线，扫描件不会离开您的电脑，断网也能用。</div>
+  <div class="notice"><b data-i18n="隐私：">隐私：</b>识别引擎首次使用时从 CDN 加载约 10 MB，之后由浏览器缓存；识别在本地运行，文件不上传，扫描件不会离开您的电脑。首次使用需要联网。</div>
 
   <div class="card">
     <div class="dropzone" id="dropzone" data-multiple="1">
@@ -93,7 +93,7 @@
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
     <summary data-i18n="支持什么语言？">支持什么语言？</summary>
-    <p data-i18n="中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。">中英文混排识别。识别引擎随站点打包，首次加载约 10 MB，之后由浏览器缓存。</p>
+    <p data-i18n="中英文混排识别。识别引擎首次使用时从 CDN 加载约 10 MB，之后由浏览器缓存。">中英文混排识别。识别引擎首次使用时从 CDN 加载约 10 MB，之后由浏览器缓存。</p>
   </details>
   <details class="faq-item">
     <summary data-i18n="识别结果是什么样？">识别结果是什么样？</summary>
@@ -105,7 +105,7 @@
   </details>
   <details class="faq-item">
     <summary data-i18n="文件会上传吗？">文件会上传吗？</summary>
-    <p data-i18n="不会，引擎和模型都随站点打包，识别完全离线，断网也能用。">不会，引擎和模型都随站点打包，识别完全离线，断网也能用。</p>
+    <p data-i18n="不会。识别在本地运行，文件不上传；引擎首次使用时加载约 10 MB，之后缓存，缓存后可离线使用。">不会。识别在本地运行，文件不上传；引擎首次使用时加载约 10 MB，之后缓存，缓存后可离线使用。</p>
   </details>
 </div>
 <div class="related">
