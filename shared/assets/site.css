@@ -263,6 +263,7 @@ button, input { font-family: inherit; }
 .guide-thumb.g2 { background: #eef3ff; }
 .guide-thumb.g3 { background: #f4efff; }
 .guide-thumb.g4 { background: #e8f8f3; }
+.guide-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .guide-card h3 { margin: 0; padding: 14px 16px 4px; font-size: 14.5px; font-weight: 700; line-height: 1.45; }
 .guide-card .guide-meta { display: block; padding: 0 16px 14px; color: var(--dt-muted); font-size: 12px; }
 
