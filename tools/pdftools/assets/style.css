@@ -493,7 +493,7 @@ button.small { padding: 5px 10px; font-size: 12.5px; font-weight: 500; }
 }
 .button.primary:hover { background: var(--accent-dark); text-decoration: none; }
 .hero-art { position: relative; display: flex; justify-content: center; }
-.hero-cat { width: 100%; max-width: 330px; height: auto; }
+.hero-cat { width: 100%; max-width: 330px; height: auto; border-radius: 20px; }
 .bubble {
   position: absolute; top: 0; right: 0; max-width: 170px;
   background: #fff; border: 1px solid var(--line); border-radius: 16px 16px 16px 4px;
@@ -551,7 +551,7 @@ button.small { padding: 5px 10px; font-size: 12.5px; font-weight: 500; }
   max-width: 1120px; margin: 0 auto; padding: 28px;
   display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
 }
-.footer-cat { width: 92px; height: auto; }
+.footer-cat { width: 92px; height: auto; border-radius: 12px; }
 .footer-brand { font-weight: 800; font-size: 16px; }
 .footer-brand small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; }

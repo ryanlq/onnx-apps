@@ -110,7 +110,7 @@ body {
   font-size: 14px; color: var(--color-text-secondary); max-width: 52ch;
 }
 .hero-art { position: relative; display: flex; justify-content: center; align-items: center; }
-.hero-cat { width: 100%; max-width: 310px; height: auto; display: block; }
+.hero-cat { width: 100%; max-width: 310px; height: auto; display: block; border-radius: 20px; }
 .bubble {
   position: absolute; top: 0; right: 0; max-width: 150px;
   background: var(--color-surface); border: 1px solid var(--color-border);

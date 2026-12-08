@@ -96,7 +96,7 @@ button, input { font-family: inherit; }
 }
 .hero-desc { margin: 0 0 26px; color: var(--dt-ink-soft); font-size: 16px; max-width: 54ch; }
 .hero-art { position: relative; display: flex; justify-content: center; align-items: center; }
-.hero-cat { width: 100%; max-width: 430px; height: auto; display: block; }
+.hero-cat { width: 100%; max-width: 430px; height: auto; display: block; border-radius: 20px; }
 .bubble {
   position: absolute;
   top: 2%;
@@ -306,7 +306,7 @@ button, input { font-family: inherit; }
   max-width: 1120px; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
 }
-.footer-cat { width: 96px; height: auto; flex: none; align-self: flex-end; }
+.footer-cat { width: 96px; height: auto; flex: none; align-self: flex-end; border-radius: 12px; }
 .footer-brand { font-weight: 800; font-size: 16px; color: var(--dt-ink); }
 .footer-brand small { display: block; font-weight: 400; color: var(--dt-muted); font-size: 12px; margin-top: 2px; }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; }

@@ -55,7 +55,7 @@ function App() {
         <header className="site-header">
           <div className="nav-inner">
             <a className="brand" href="/">
-              <img className="brand-cat" src="/assets/cat-logo.svg" alt="" />
+              <img className="brand-cat" src="/assets/cat-logo.webp" alt="" />
               Indie Tools
             </a>
             <nav className="main-nav">
@@ -111,7 +111,7 @@ function App() {
                 <div className="hero-art">
                   <img
                     className="hero-cat"
-                    src="/assets/cat-hero.svg"
+                    src="/assets/cat-hero.webp"
                     alt={t("抱着笔记本电脑的小猫")}
                   />
                   <div className="bubble">
