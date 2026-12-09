@@ -13,16 +13,14 @@ import "../../styles/components.css";
 import "./RmbgApp.css";
 import { toast } from "react-toastify";
 
-interface RMBGAppProps {
-  onBack: () => void;
-}
+interface RMBGAppProps {}
 
 /**
  * 一键去背景（Worker 模式）页面外壳。
  * 推理管线在 useRmbgInference，背景配置在 backgroundStyles，
  * 头部按钮与背景选择器为独立组件；此文件只做状态编排与布局。
  */
-const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
+const RMBGApp: React.FC<RMBGAppProps> = () => {
   const t = useT();
   const [currentImage, setCurrentImage] = useState<HTMLImageElement | null>(
     null,
@@ -118,7 +116,6 @@ const RMBGApp: React.FC<RMBGAppProps> = ({ onBack }) => {
       <ToolHeader
         title={t("一键去背景")}
         iconSvg="ic-rmbg"
-        onBack={onBack}
         actions={
           <RmbgHeaderActions
             hasImage={!!currentImage}

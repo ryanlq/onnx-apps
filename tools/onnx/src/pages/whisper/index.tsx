@@ -12,16 +12,12 @@ import "./WhisperApp.css";
 import { toast } from "react-toastify";
 import type { WhisperOptions } from "../../adapters/whisper-adapter";
 
-interface WhisperAppProps {
-  onBack: () => void;
-}
-
 /**
  * Whisper 语音识别页面外壳。
  * 初始化 useWhisperInit、转录管线 useWhisperTranscribe，
  * 上传/工作区为独立组件；此文件只做状态编排与布局。
  */
-export default function WhisperApp({ onBack }: WhisperAppProps) {
+export default function WhisperApp() {
   const t = useT();
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [audioUrl, setAudioUrl] = useState<string>("");
@@ -87,7 +83,6 @@ export default function WhisperApp({ onBack }: WhisperAppProps) {
       <ToolHeader
         title={t("语音识别")}
         iconSvg="ic-whisper"
-        onBack={onBack}
         actions={
           audioFile &&
           !isProcessing && (

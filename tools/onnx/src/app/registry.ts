@@ -54,7 +54,7 @@ export interface ToolEntry {
   category: ToolCategory;
   badge?: string;
   toast: ToolToastProps;
-  component: ComponentType<{ onBack: () => void }>;
+  component: ComponentType;
 }
 
 // 路由级代码分割 - 按需加载应用组件

@@ -40,7 +40,7 @@ function App() {
         <ToastContainer {...activeTool.toast} />
         <Suspense fallback={<AppLoader />}>
           <div className="app-wrapper">
-            <AppComponent onBack={() => navigate(null)} />
+            <AppComponent />
           </div>
         </Suspense>
       </>

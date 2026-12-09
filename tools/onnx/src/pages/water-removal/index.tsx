@@ -12,16 +12,14 @@ import ParagraphList from "./ParagraphList";
 import ProcessingOverlay from "./ProcessingOverlay";
 import "./WaterRemovalReader.css";
 
-interface WaterRemovalReaderProps {
-  onBack: () => void;
-}
+interface WaterRemovalReaderProps {}
 
 /**
  * 去水阅读页面外壳：状态与流程在 useWaterRemoval（内部按原顺序装配
  * useModelInit / useChapterProcessing / useBatchProcessing / useBookStorage /
  * useFileUpload），UI 块全部拆为子组件。
  */
-const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
+const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = () => {
   const t = useT();
   const vm = useWaterRemoval();
   const {
@@ -72,7 +70,6 @@ const WaterRemovalReader: React.FC<WaterRemovalReaderProps> = ({ onBack }) => {
       <ToolHeader
         title={t("去水阅读")}
         iconSvg="ic-water-removal"
-        onBack={onBack}
         style={{
           position: "fixed",
           width: "100%",

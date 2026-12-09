@@ -10,16 +10,14 @@ import { useRealesrganProcessing } from "./useRealesrganProcessing";
 import "../../styles/tool-common.css";
 import { toast } from "react-toastify";
 
-interface RealESRGANAppProps {
-  onBack: () => void;
-}
+interface RealESRGANAppProps {}
 
 /**
  * Real-ESRGAN 图像超分辨率（4x，支持切片处理）页面外壳。
  * 初始化 useRealesrganInit、处理管线 useRealesrganProcessing，
  * 上传/结果/头部为独立组件；此文件只做状态编排与布局。
  */
-const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
+const RealESRGANApp: React.FC<RealESRGANAppProps> = () => {
   const t = useT();
   const [currentImage, setCurrentImage] = useState<HTMLImageElement | null>(
     null,
@@ -90,7 +88,6 @@ const RealESRGANApp: React.FC<RealESRGANAppProps> = ({ onBack }) => {
       <ToolHeader
         title={t("图像增强(4x)")}
         iconSvg="ic-realesrgan"
-        onBack={onBack}
         actions={
           <RealesrganHeaderActions
             hasImage={!!currentImage}

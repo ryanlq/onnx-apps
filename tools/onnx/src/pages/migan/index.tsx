@@ -13,16 +13,12 @@ import "../../styles/components.css";
 import "./MiganApp.css";
 import { toast } from "react-toastify";
 
-interface MiganAppProps {
-  onBack: () => void;
-}
-
 /**
  * 图像修复（MI-GAN 简化版）页面外壳。
  * 初始化 useMiganInit、画布/笔刷 useMiganCanvas、修复管线与历史 useMiganProcessing，
  * 各区块 UI 为独立组件；此文件只做状态编排与布局。
  */
-export default function MiganAppSimple({ onBack }: MiganAppProps) {
+export default function MiganAppSimple() {
   const t = useT();
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imageSrc, setImageSrc] = useState<string>("");
@@ -165,7 +161,6 @@ export default function MiganAppSimple({ onBack }: MiganAppProps) {
       <ToolHeader
         title={t("图像修复")}
         iconSvg="ic-migan"
-        onBack={onBack}
         actions={
           <MiganHeaderActions
             hasImage={!!imageSrc}

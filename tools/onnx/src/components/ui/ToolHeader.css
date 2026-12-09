@@ -18,38 +18,6 @@
   flex: 1;
 }
 
-/* 返回按钮（Home 图标） */
-.app-header-back-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  background: var(--dt-surface-2);
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-}
-
-.app-header-back-btn:hover {
-  background: var(--dt-primary-soft);
-  border-color: #bfdbfe;
-  color: var(--color-text-primary);
-}
-
-.app-header-back-btn:active {
-  transform: scale(0.95);
-}
-
-.app-header-back-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
 .app-header-icon {
   font-size: 18px;
   line-height: 1;
@@ -165,16 +133,6 @@
     min-width: 80px;
     font-size: 12px;
     padding: 5px 12px;
-  }
-
-  .app-header-back-btn {
-    width: 28px;
-    height: 28px;
-  }
-
-  .app-header-back-btn svg {
-    width: 14px;
-    height: 14px;
   }
 }
 
