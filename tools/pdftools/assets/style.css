@@ -355,7 +355,7 @@ button.small { padding: 5px 10px; font-size: 12.5px; font-weight: 500; }
 .tool-icon.t-purple { background: linear-gradient(135deg, #ede9fe, #ddd6fe); color: #8b5cf6; }
 .tool-icon.t-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #10b981; }
 .tool-icon.t-orange { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #f97316; }
-.tool-card .tool-text { flex: 1; min-width: 0; }
+.tool-card .tool-text { flex: 1; min-width: 0; padding-right: 40px; }
 .tool-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
 .tool-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
 .tool-card .tool-arrow {

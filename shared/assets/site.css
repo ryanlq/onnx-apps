@@ -130,26 +130,16 @@ button, input { font-family: inherit; }
 .search-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: var(--dt-surface);
-  border: 1px solid var(--dt-border);
+  gap: 10px;
+}
+.search wa-input {
+  flex: 1; min-width: 0;
+  --wa-input-border-radius: var(--dt-radius-pill);
+}
+.search wa-button {
   border-radius: var(--dt-radius-pill);
-  padding: 6px 6px 6px 18px;
-  box-shadow: var(--dt-shadow-sm);
+  white-space: nowrap;
 }
-.search-row:focus-within { border-color: var(--dt-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
-.search-row svg { flex: none; color: var(--dt-muted); }
-.search input {
-  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
-  color: var(--dt-ink); font-size: 15px; padding: 8px 0;
-}
-.search input::placeholder { color: var(--dt-muted); }
-.search button {
-  border: 0; border-radius: var(--dt-radius-pill); cursor: pointer;
-  background: var(--dt-primary); color: #fff; font-size: 14px; font-weight: 700;
-  padding: 10px 22px; white-space: nowrap;
-}
-.search button:hover { background: var(--dt-primary-hover); }
 .search-results {
   display: none;
   position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 8px);
@@ -198,7 +188,7 @@ button, input { font-family: inherit; }
 .t-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #10b981; }
 .t-orange { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #f97316; }
 .t-cyan { background: linear-gradient(135deg, #cffafe, #a5f3fc); color: #0891b2; }
-.tool-card .tool-text { flex: 1; min-width: 0; }
+.tool-card .tool-text { flex: 1; min-width: 0; padding-right: 40px; }
 .tool-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
 .tool-card p { margin: 0; color: var(--dt-muted); font-size: 12.5px; line-height: 1.5; }
 .tool-arrow {
@@ -351,7 +341,7 @@ button, input { font-family: inherit; }
 @media (max-width: 480px) {
   .tool-grid, .guide-grid { grid-template-columns: 1fr; }
   .tool-card { min-height: 0; }
-  .search-row { flex-wrap: wrap; border-radius: var(--dt-radius-lg); padding: 8px; }
-  .search input { width: 100%; flex-basis: 100%; }
-  .search button { width: 100%; }
+  .search-row { flex-wrap: wrap; }
+  .search wa-input { width: 100%; flex-basis: 100%; }
+  .search wa-button { width: 100%; }
 }
