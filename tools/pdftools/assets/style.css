@@ -1,7 +1,7 @@
 /* PDF 工坊 · 共享样式 */
+@import url("/design-tokens.css");
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 /* 全站设计 Token（唯一真源）；本地别名保持原有变量名，工具页零改动 */
-@import url("/design-tokens.css");
 :root {
   --bg: var(--dt-bg);
   --card: var(--dt-surface);

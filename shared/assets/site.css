@@ -50,6 +50,8 @@ button, input { font-family: inherit; }
 .brand:hover { color: var(--dt-ink); }
 .brand-cat { width: 38px; height: 38px; flex: none; }
 .main-nav { display: flex; align-items: center; gap: 24px; margin-left: 12px; }
+.main-nav a { font-size: 14px; font-weight: 600; color: var(--dt-ink-soft); white-space: nowrap; text-decoration: none; }
+.main-nav a:hover, .main-nav a.active { color: var(--dt-primary); }
 .nav-link { font-size: 14px; font-weight: 600; color: var(--dt-ink-soft); white-space: nowrap; }
 .nav-link:hover, .nav-link.active { color: var(--dt-primary); }
 .lang-pill {
@@ -139,7 +141,7 @@ button, input { font-family: inherit; }
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .search-row:focus-within { border-color: var(--dt-primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, .12); }
-.search-row svg { flex: none; color: var(--dt-muted); }
+.search-row svg { flex: none; color: var(--dt-muted); width: 20px; height: 20px; }
 .search input {
   flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
   color: var(--dt-ink); font-size: 15px; padding: 8px 0;
