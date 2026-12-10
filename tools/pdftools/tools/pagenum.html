@@ -18,9 +18,6 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
-<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
 </head>
@@ -31,7 +28,7 @@
   <p class="tool-desc" data-i18n="在每页的页脚或页眉添加页码。可选编号格式、位置与起始编号；文字层直接绘制，不影响清晰度，旋转页会自动校正方向。">在每页的页脚或页眉添加页码。可选编号格式、位置与起始编号；文字层直接绘制，不影响清晰度，旋转页会自动校正方向。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
-  <wa-card>
+  <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20M2 4h16M14 4v20"/><path d="M9 15h4"/></svg>
@@ -50,28 +47,28 @@
 
       <div class="row">
         <label class="field">编号格式
-          <wa-select id="fmt">
-            <wa-option value="n" selected data-i18n="1（纯数字）">1（纯数字）</wa-option>
-            <wa-option value="nofN" data-i18n="1 / N（含总页数）">1 / N（含总页数）</wa-option>
-            <wa-option value="page">Page 1</wa-option>
-          </wa-select>
+          <select id="fmt">
+            <option value="n" selected data-i18n="1（纯数字）">1（纯数字）</option>
+            <option value="nofN" data-i18n="1 / N（含总页数）">1 / N（含总页数）</option>
+            <option value="page">Page 1</option>
+          </select>
         </label>
         <label class="field">位置
-          <wa-select id="pos">
-            <wa-option value="bc" selected data-i18n="底部居中">底部居中</wa-option>
-            <wa-option value="br" data-i18n="底部右下">底部右下</wa-option>
-            <wa-option value="tr" data-i18n="右上角">右上角</wa-option>
-          </wa-select>
+          <select id="pos">
+            <option value="bc" selected data-i18n="底部居中">底部居中</option>
+            <option value="br" data-i18n="底部右下">底部右下</option>
+            <option value="tr" data-i18n="右上角">右上角</option>
+          </select>
         </label>
         <label class="field">起始编号
           <input type="number" id="start" value="1" min="1" max="99999" style="width:84px">
         </label>
         <label class="field">字号
-          <wa-select id="size">
-            <wa-option value="9">9 pt</wa-option>
-            <wa-option value="10" selected>10 pt</wa-option>
-            <wa-option value="12">12 pt</wa-option>
-          </wa-select>
+          <select id="size">
+            <option value="9">9 pt</option>
+            <option value="10" selected>10 pt</option>
+            <option value="12">12 pt</option>
+          </select>
         </label>
       </div>
       <div class="hint" style="font-size:12.5px;color:var(--muted);margin-top:8px" data-i18n="提示：封面不编号时，把起始编号设为 1，再在输出文件里用「删除页面」去掉第一页页码（或先拆出封面单独处理）。">提示：封面不编号时，把起始编号设为 1，再在输出文件里用「删除页面」去掉第一页页码（或先拆出封面单独处理）。</div>
@@ -81,7 +78,7 @@
       </div>
       <div class="msg" id="msg"></div>
     </div>
-  </wa-card>
+  </div>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>

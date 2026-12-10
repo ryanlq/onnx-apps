@@ -18,9 +18,6 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
-<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <style>
   /* 删除模式：选中的 = 标记删除，变淡 + 红色标记 */
   body.delete-mode .thumb.selected { opacity: .4; }
@@ -42,7 +39,7 @@
   <p class="tool-desc" data-i18n="点击缩略图选中要删除的页面（选中页变淡并标红），可多选，然后点「删除选中页并下载」。未被选中的页面会全部保留。">点击缩略图选中要删除的页面（选中页变淡并标红），可多选，然后点「删除选中页并下载」。未被选中的页面会全部保留。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
-  <wa-card>
+  <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
@@ -76,7 +73,7 @@
       </div>
       <div class="msg" id="msg"></div>
     </div>
-  </wa-card>
+  </div>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>

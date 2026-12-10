@@ -18,9 +18,6 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
-<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
 </head>
@@ -31,7 +28,7 @@
   <p class="tool-desc" data-i18n="批量压缩图片：可选质量档或目标体积（自动二分搜到最接近的质量），可限制最长边。输出 JPG / WebP，多图打包 ZIP。">批量压缩图片：可选质量档或目标体积（自动二分搜到最接近的质量），可限制最长边。输出 JPG / WebP，多图打包 ZIP。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>图片只在本机浏览器里重编码，不上传、不经过服务器，断网也能用。</div>
 
-  <wa-card>
+  <div class="card">
     <div class="dropzone" id="dropzone" data-multiple="1" data-accept="image/*,.jpg,.jpeg,.png,.webp">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4a4 4 0 0 1-4 4H3"/><path d="M21 3h-4a4 4 0 0 0-4 4v14c.5-1.7 1.7-3 3.2-3H21"/><path d="M3 3h5"/></svg>
@@ -43,34 +40,34 @@
     <div class="hidden" id="listWrap">
       <div class="row" style="margin-top:14px">
         <label class="field">压缩方式
-          <wa-select id="mode">
-            <wa-option value="quality" selected data-i18n="按质量">按质量</wa-option>
-            <wa-option value="target" data-i18n="按目标体积">按目标体积</wa-option>
-          </wa-select>
+          <select id="mode">
+            <option value="quality" selected data-i18n="按质量">按质量</option>
+            <option value="target" data-i18n="按目标体积">按目标体积</option>
+          </select>
         </label>
         <label class="field" id="qualityRow">质量
-          <wa-select id="quality">
-            <wa-option value="0.5" data-i18n="50%（激进）">50%（激进）</wa-option>
-            <wa-option value="0.65" data-i18n="65%（推荐）">65%（推荐）</wa-option>
-            <wa-option value="0.8" data-i18n="80%（保守）">80%（保守）</wa-option>
-          </wa-select>
+          <select id="quality">
+            <option value="0.5" data-i18n="50%（激进）">50%（激进）</option>
+            <option value="0.65" data-i18n="65%（推荐）">65%（推荐）</option>
+            <option value="0.8" data-i18n="80%（保守）">80%（保守）</option>
+          </select>
         </label>
         <label class="field" id="targetRow" style="display:none">每张不超过
           <input type="number" id="targetKB" value="300" min="20" max="10240" style="width:90px"> KB
         </label>
         <label class="field">输出格式
-          <wa-select id="format">
-            <wa-option value="image/jpeg" selected data-i18n="JPG（兼容性最好）">JPG（兼容性最好）</wa-option>
-            <wa-option value="image/webp" data-i18n="WebP（体积更小）">WebP（体积更小）</wa-option>
-          </wa-select>
+          <select id="format">
+            <option value="image/jpeg" selected data-i18n="JPG（兼容性最好）">JPG（兼容性最好）</option>
+            <option value="image/webp" data-i18n="WebP（体积更小）">WebP（体积更小）</option>
+          </select>
         </label>
         <label class="field">最长边限到
-          <wa-select id="maxside">
-            <wa-option value="0" data-i18n="不限">不限</wa-option>
-            <wa-option value="1920">1920px</wa-option>
-            <wa-option value="2560">2560px</wa-option>
-            <wa-option value="3840">3840px</wa-option>
-          </wa-select>
+          <select id="maxside">
+            <option value="0" data-i18n="不限">不限</option>
+            <option value="1920">1920px</option>
+            <option value="2560">2560px</option>
+            <option value="3840">3840px</option>
+          </select>
         </label>
       </div>
 
@@ -82,7 +79,7 @@
       </div>
       <div class="msg" id="msg"></div>
     </div>
-  </wa-card>
+  </div>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>

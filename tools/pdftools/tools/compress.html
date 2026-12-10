@@ -18,9 +18,6 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
-<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
 </head>
@@ -31,7 +28,7 @@
   <p class="tool-desc" data-i18n="把扫描件、拍照转的 PDF 重新编码，体积通常能减掉 80% 以上。可以按压缩强度选，也可以直接指定目标体积。压缩在您的浏览器里完成，文件不上传。">把扫描件、拍照转的 PDF 重新编码，体积通常能减掉 80% 以上。可以按压缩强度选，也可以直接指定目标体积。压缩在您的浏览器里完成，文件不上传。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>整份文件只在本机内存里解码和重编码，不会离开电脑，断网也能用。</div>
 
-  <wa-card>
+  <div class="card">
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4a4 4 0 0 1-4 4H3"/><path d="M16 3v4a4 4 0 0 0 4 4h1"/><path d="M8 21v-4a4 4 0 0 0-4-4H3"/><path d="M16 21v-4a4 4 0 0 1 4-4h1"/></svg>
@@ -56,12 +53,12 @@
 
       <div class="row" style="margin-top:14px">
         <label class="field">压缩强度
-          <wa-select id="level">
-            <wa-option value="light" data-i18n="轻度 · 清晰优先">轻度 · 清晰优先</wa-option>
-            <wa-option value="standard" selected data-i18n="标准 · 推荐">标准 · 推荐</wa-option>
-            <wa-option value="strong" data-i18n="强力 · 体积优先">强力 · 体积优先</wa-option>
-            <wa-option value="target" data-i18n="指定目标体积">指定目标体积</wa-option>
-          </wa-select>
+          <select id="level">
+            <option value="light" data-i18n="轻度 · 清晰优先">轻度 · 清晰优先</option>
+            <option value="standard" selected data-i18n="标准 · 推荐">标准 · 推荐</option>
+            <option value="strong" data-i18n="强力 · 体积优先">强力 · 体积优先</option>
+            <option value="target" data-i18n="指定目标体积">指定目标体积</option>
+          </select>
         </label>
         <label class="field hidden" id="targetRow">目标不超过
           <input type="number" id="targetKB" value="500" min="20" step="50" style="width:100px"> KB
@@ -81,9 +78,9 @@
 
       <div class="msg" id="msg"></div>
     </div>
-  </wa-card>
+  </div>
 
-  <wa-card class="hidden" id="resultCard">
+  <div class="card hidden" id="resultCard">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0" data-i18n="压缩结果">压缩结果</h2>
       <span class="row" style="gap:8px">
@@ -92,7 +89,7 @@
     </div>
     <p class="hint" id="resultHint"></p>
     <div class="size-compare" id="sizeCompare"></div>
-  </wa-card>
+  </div>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>
