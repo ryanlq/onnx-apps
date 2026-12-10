@@ -14,7 +14,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        name: 'AI 工具 | indie 工具箱',
+        name: 'AI 工具 | GetDone 工具箱',
         short_name: 'AI 工具',
         description: '图片一键去背景、图像修复、图像超分辨率增强、语音转文字、AI 小说去水——全部在浏览器本地运行',
         theme_color: '#f7f9fe',

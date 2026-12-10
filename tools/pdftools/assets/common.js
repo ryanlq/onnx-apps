@@ -51,7 +51,7 @@ export function chrome(active) {
   header.className = 'site-header';
   header.innerHTML = `
     <div class="inner">
-      <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.webp" alt="">Indie Tools</a>
+      <a class="brand" href="/"><img class="brand-cat" src="/assets/cat-logo.webp" alt="">GetDone</a>
       <nav class="main-nav">
         <a class="nav-link active" href="../index.html" data-i18n="工具">工具</a>
         <a class="nav-link" href="/guides/" data-i18n="指南">指南</a>
@@ -81,7 +81,7 @@ export function chrome(active) {
   footer.innerHTML = `
     <div class="footer-inner">
       <div><img class="footer-cat" src="/assets/cat-footer.webp" alt=""></div>
-      <div class="footer-brand">Indie Tools<small data-i18n="强大工具，就在你的浏览器里。">强大工具，就在你的浏览器里。</small></div>
+      <div class="footer-brand">GetDone<small data-i18n="强大工具，就在你的浏览器里。">强大工具，就在你的浏览器里。</small></div>
       <div class="footer-links">
         <a href="/about/" data-i18n="关于">关于</a><a href="/contact/" data-i18n="联系">联系</a>
         <a href="/privacy/" data-i18n="隐私政策">隐私政策</a><a href="/terms/" data-i18n="服务条款">服务条款</a>

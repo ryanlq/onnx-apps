@@ -56,7 +56,7 @@ function App() {
           <div className="nav-inner">
             <a className="brand" href="/">
               <img className="brand-cat" src="/assets/cat-logo.webp" alt="" />
-              Indie Tools
+              GetDone
             </a>
             <nav className="main-nav">
               <a href="/">{t("首页")}</a>
@@ -170,7 +170,7 @@ function App() {
               </div>
 
               <div className="home-footer">
-                Powered by ONNX Runtime Web · <a href="/">{t("← 返回 indie 工具箱")}</a>
+                Powered by ONNX Runtime Web · <a href="/">{t("← 返回 GetDone 工具箱")}</a>
               </div>
             </div>
           </div>
