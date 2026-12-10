@@ -1,49 +1,44 @@
-/* ========== 应用通用 Header 样式 ========== */
+/* ========== 工具页顶部面包屑 ========== */
 .app-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1px 5px;
+  padding: 8px 12px;
   background: var(--color-surface);
-  backdrop-filter: blur(10px);
-  border-radius: 2px;
-  margin-bottom: 10px;
   border-bottom: 1px solid var(--color-border);
-}
-
-.app-header-left {
-  display: flex;
-  align-items: center;
+  margin-bottom: 10px;
   gap: 12px;
-  flex: 1;
+  flex-wrap: wrap;
 }
 
-.app-header-icon {
-  font-size: 18px;
-  line-height: 1;
-  width: 22px;
-  height: 22px;
+.app-header-crumbs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  flex-wrap: wrap;
+}
+
+.app-header-cat {
+  width: 20px;
+  height: 20px;
   flex: none;
 }
-.app-header-icon svg { width: 22px; height: 22px; }
 
-.app-header-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
+.app-header-crumbs a { color: var(--color-text-muted); text-decoration: none; }
+.app-header-crumbs a:hover { color: var(--color-accent); }
 
-.app-header-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin: 0;
-}
+.crumb-sep { color: var(--color-text-muted); opacity: 0.6; }
+
+.crumb-title { color: var(--color-text-primary); font-weight: 600; }
 
 .app-header-actions {
   display: flex;
   gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 /* 通用按钮样式 */
@@ -61,86 +56,17 @@
   white-space: nowrap;
 }
 
-.app-header-btn-primary {
-  background: var(--color-accent);
-  color: #ffffff;
-}
-
-.app-header-btn-primary:hover:not(:disabled) {
-  background: var(--dt-primary-hover);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.24);
-}
-
+.app-header-btn-primary { background: var(--color-accent); color: #ffffff; }
+.app-header-btn-primary:hover:not(:disabled) { background: var(--dt-primary-hover); }
 .app-header-btn-secondary {
   background: transparent;
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
 }
+.app-header-btn-secondary:hover { background: var(--dt-primary-soft); border-color: #bfdbfe; color: var(--color-text-primary); }
+.app-header-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.app-header-btn-secondary:hover {
-  background: var(--dt-primary-soft);
-  border-color: #bfdbfe;
-  color: var(--color-text-primary);
-}
-
-.app-header-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* 章节导航按钮更紧凑 */
-.app-header-btn.app-header-btn-secondary {
-  padding: 6px 10px;
-  min-width: 36px;
-}
-
-/* 模式切换按钮 */
-.app-header-btn[title*="切换"] {
-  padding: 6px 12px;
-  min-width: 48px;
-}
-
-/* 设置按钮 */
-.app-header-btn[title="高级设置"] {
-  padding: 6px 10px;
-  min-width: 36px;
-}
-
-/* 响应式 */
 @media (max-width: 768px) {
-  .app-header {
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 10px 16px;
-  }
-
-  .app-header-left {
-    width: 100%;
-  }
-
-  .app-header-title {
-    font-size: 16px;
-  }
-
-  .app-header-actions {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .app-header-btn {
-    flex: 1;
-    justify-content: center;
-    min-width: 80px;
-    font-size: 12px;
-    padding: 5px 12px;
-  }
+  .app-header { padding: 8px 10px; }
+  .app-header-crumbs { font-size: 12px; }
 }
-
-/* 面包屑：工具页顶部沿用设计稿层级 */
-.app-header-crumbs {
-  font-size: 12px;
-  color: var(--color-text-muted);
-  margin-bottom: 4px;
-}
-.app-header-crumbs a { color: var(--color-text-muted); }
-.app-header-crumbs a:hover { color: var(--color-accent); }
