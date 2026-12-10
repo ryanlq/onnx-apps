@@ -18,10 +18,13 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
+<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <style>
   .cmp-row { display: flex; gap: 14px; margin-bottom: 14px; align-items: stretch; }
   .cmp-side { flex: 1; min-width: 0; }
-  .cmp-side .card { height: 100%; }
+  .cmp-side { height: 100%; }
   .diff-badge {
     display: inline-block; font-size: 11px; font-weight: 700;
     padding: 1px 8px; border-radius: 999px; margin-left: 6px;
@@ -47,22 +50,22 @@
   <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里渲染和比对，不上传、不经过服务器，断网也能用。</div>
 
   <div class="cmp-row">
-    <div class="cmp-side card">
+    <wa-card class="cmp-side">
       <h2 data-i18n="文件 A（原始）">文件 A（原始）</h2>
       <div class="dropzone" id="zoneA"><div class="z-main" data-i18n="文件 A 拖这里或点击选择">文件 A 拖这里或点击选择</div></div>
       <div class="filebar hidden" id="barA"><span class="fname" id="fnameA"></span><span class="fmeta" id="fmetaA"></span></div>
-    </div>
-    <div class="cmp-side card">
+    </wa-card>
+    <wa-card class="cmp-side">
       <h2 data-i18n="文件 B（修改后）">文件 B（修改后）</h2>
       <div class="dropzone" id="zoneB"><div class="z-main" data-i18n="文件 B 拖这里或点击选择">文件 B 拖这里或点击选择</div></div>
       <div class="filebar hidden" id="barB"><span class="fname" id="fnameB"></span><span class="fmeta" id="fmetaB"></span></div>
-    </div>
+    </wa-card>
   </div>
 
-  <div class="card hidden" id="resultCard">
+  <wa-card class="hidden" id="resultCard">
     <h2 id="resultSummary" style="font-size:15px"></h2>
     <div id="pairs"></div>
-  </div>
+  </wa-card>
   <div class="msg" id="msg"></div>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>

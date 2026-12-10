@@ -18,6 +18,9 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
+<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
 </head>
@@ -28,7 +31,7 @@
   <p class="tool-desc" data-i18n="把彩色 PDF 转为灰度（黑白）版本：适合打印省墨、统一扫描件风格。处理后为图像式页面（2x 高清渲染），原矢量文字将不可选中。">把彩色 PDF 转为灰度（黑白）版本：适合打印省墨、统一扫描件风格。处理后为图像式页面（2x 高清渲染），原矢量文字将不可选中。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里渲染和转换，不上传、不经过服务器，断网也能用。</div>
 
-  <div class="card">
+  <wa-card>
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="#2563eb" stroke="none"/></svg>
@@ -47,17 +50,17 @@
 
       <div class="row">
         <label class="field">渲染清晰度
-          <select id="dpi">
-            <option value="1.5" data-i18n="1.5x（快）">1.5x（快）</option>
-            <option value="2" selected data-i18n="2x（推荐）">2x（推荐）</option>
-            <option value="3" data-i18n="3x（高清）">3x（高清）</option>
-          </select>
+          <wa-select id="dpi">
+            <wa-option value="1.5" data-i18n="1.5x（快）">1.5x（快）</wa-option>
+            <wa-option value="2" selected data-i18n="2x（推荐）">2x（推荐）</wa-option>
+            <wa-option value="3" data-i18n="3x（高清）">3x（高清）</wa-option>
+          </wa-select>
         </label>
         <label class="field">输出格式
-          <select id="fmt">
-            <option value="image/jpeg" selected data-i18n="JPG（体积小）">JPG（体积小）</option>
-            <option value="image/png" data-i18n="PNG（无损）">PNG（无损）</option>
-          </select>
+          <wa-select id="fmt">
+            <wa-option value="image/jpeg" selected data-i18n="JPG（体积小）">JPG（体积小）</wa-option>
+            <wa-option value="image/png" data-i18n="PNG（无损）">PNG（无损）</wa-option>
+          </wa-select>
         </label>
       </div>
 
@@ -66,7 +69,7 @@
       </div>
       <div class="msg" id="msg"></div>
     </div>
-  </div>
+  </wa-card>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>

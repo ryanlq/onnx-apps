@@ -18,6 +18,9 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
+<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
 </head>
@@ -28,7 +31,7 @@
   <p class="tool-desc" data-i18n="给 PDF 每页添加文字水印（支持中文、可平铺）或图片水印（Logo 半透明放置）。水印绘制在新图层上，原内容不受影响。">给 PDF 每页添加文字水印（支持中文、可平铺）或图片水印（Logo 半透明放置）。水印绘制在新图层上，原内容不受影响。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
-  <div class="card">
+  <wa-card>
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6-4 10-2v14c-4-2-10 2-10 2s-6-4-10-2V1c4-2 10 2 10 2"/><path d="M12 3v16"/></svg>
@@ -55,7 +58,7 @@
           <input type="text" id="wtext" value="机密文件" style="flex:1;min-width:220px">
         </label>
         <label class="field">字号
-          <select id="tsize"><option value="24" data-i18n="小">小</option><option value="36" selected data-i18n="中">中</option><option value="52" data-i18n="大">大</option><option value="72" data-i18n="特大">特大</option></select>
+          <wa-select id="tsize"><wa-option value="24" data-i18n="小">小</wa-option><wa-option value="36" selected data-i18n="中">中</wa-option><wa-option value="52" data-i18n="大">大</wa-option><wa-option value="72" data-i18n="特大">特大</wa-option></wa-select>
         </label>
       </div>
       <div class="row hidden" id="imgRow">
@@ -64,19 +67,19 @@
           <div class="z-sub" data-i18n="只支持 PNG / JPG">只支持 PNG / JPG</div>
         </div>
         <label class="field">图片占页面宽
-          <select id="iscale"><option value="0.15">15%</option><option value="0.25" selected>25%</option><option value="0.4">40%</option><option value="0.6">60%</option></select>
+          <wa-select id="iscale"><wa-option value="0.15">15%</wa-option><wa-option value="0.25" selected>25%</wa-option><wa-option value="0.4">40%</wa-option><wa-option value="0.6">60%</wa-option></wa-select>
         </label>
       </div>
 
       <div class="row">
         <label class="field">不透明度
-          <select id="opacity"><option value="0.06" data-i18n="6%（极淡）">6%（极淡）</option><option value="0.12" selected data-i18n="12%（推荐）">12%（推荐）</option><option value="0.2">20%</option><option value="0.35">35%</option><option value="0.6">60%</option></select>
+          <wa-select id="opacity"><wa-option value="0.06" data-i18n="6%（极淡）">6%（极淡）</wa-option><wa-option value="0.12" selected data-i18n="12%（推荐）">12%（推荐）</wa-option><wa-option value="0.2">20%</wa-option><wa-option value="0.35">35%</wa-option><wa-option value="0.6">60%</wa-option></wa-select>
         </label>
         <label class="field">位置
-          <select id="pos"><option value="center" selected data-i18n="居中">居中</option><option value="tile" data-i18n="平铺全页">平铺全页</option><option value="br" data-i18n="右下角">右下角</option><option value="tr" data-i18n="右上角">右上角</option></select>
+          <wa-select id="pos"><wa-option value="center" selected data-i18n="居中">居中</wa-option><wa-option value="tile" data-i18n="平铺全页">平铺全页</wa-option><wa-option value="br" data-i18n="右下角">右下角</wa-option><wa-option value="tr" data-i18n="右上角">右上角</wa-option></wa-select>
         </label>
         <label class="field">旋转
-          <select id="rot"><option value="0">0°</option><option value="30">30°</option><option value="45" selected>45°</option><option value="-30">-30°</option></select>
+          <wa-select id="rot"><wa-option value="0">0°</wa-option><wa-option value="30">30°</wa-option><wa-option value="45" selected>45°</wa-option><wa-option value="-30">-30°</wa-option></wa-select>
         </label>
       </div>
 
@@ -85,7 +88,7 @@
       </div>
       <div class="msg" id="msg"></div>
     </div>
-  </div>
+  </wa-card>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>

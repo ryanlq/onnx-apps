@@ -18,6 +18,9 @@
 </script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
+<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
+<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
 </head>
@@ -28,7 +31,7 @@
   <p class="tool-desc" data-i18n="拖动缩略图调整页面顺序，右上角数字显示当前顺序。排好后点按钮按新顺序导出。">拖动缩略图调整页面顺序，右上角数字显示当前顺序。排好后点按钮按新顺序导出。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>文件只在本机浏览器里处理，不上传、不经过服务器，断网也能用。</div>
 
-  <div class="card">
+  <wa-card>
     <div class="dropzone" id="dropzone">
       <div class="z-icon">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -57,7 +60,7 @@
       </div>
       <div class="msg" id="msg"></div>
     </div>
-  </div>
+  </wa-card>
 <div class="faq">
   <h2 data-i18n="常见问题">常见问题</h2>
   <details class="faq-item" open>

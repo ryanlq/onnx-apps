@@ -142,8 +142,17 @@ h1.tool-title { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; margi
   padding: 22px;
   margin-bottom: 18px;
 }
-.card h2 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.card .hint { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+/* ---- Web Awesome (wa-card / wa-select) 试点 ---- */
+wa-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  --spacing: 22px;
+  margin-bottom: 18px;
+}
+.card h2, wa-card h2 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.card .hint, wa-card .hint { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
 
 /* ---- 拖放区 ---- */
 .dropzone {
