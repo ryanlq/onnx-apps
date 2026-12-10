@@ -8,9 +8,6 @@
 <link rel="icon" href="/assets/cat-logo.webp">
 <link rel="stylesheet" href="/design-tokens.css">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/themes/default.css">
-<link rel="stylesheet" href="https://ka-f.webawesome.com/webawesome@3.5.0/styles/utilities.css">
-<script type="module" src="https://ka-f.webawesome.com/webawesome@3.5.0/webawesome.loader.js"></script>
 <link rel="icon" type="image/svg+xml" href="/assets/icons.svg">
 <script src="/i18n/pack.js"></script>
 <script src="/i18n/i18n.js"></script>
@@ -52,8 +49,9 @@
         <p class="hero-desc" data-i18n="图片、PDF 和音频，直接在浏览器里处理。不上传、不注册，打开就能用。">图片、PDF 和音频，直接在浏览器里处理。不上传、不注册，打开就能用。</p>
         <form class="search" id="searchForm" autocomplete="off" role="search">
           <div class="search-row">
-            <wa-input id="searchInput" type="search" placeholder="搜索工具，例如：去背景、压缩 PDF" aria-label="搜索工具" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults" with-clear></wa-input>
-            <wa-button type="submit" appearance="accent" data-i18n="搜索">搜索</wa-button>
+            <svg class="search-icon" aria-hidden="true"><use href="/assets/icons.svg#ic-search"/></svg>
+            <input id="searchInput" type="search" placeholder="搜索工具，例如：去背景、压缩 PDF" aria-label="搜索工具" aria-autocomplete="list" aria-expanded="false" aria-controls="searchResults">
+            <button type="submit" data-i18n="搜索">搜索</button>
           </div>
           <div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></div>
         </form>
@@ -68,7 +66,7 @@
   <section class="section container">
     <div class="section-head">
       <h2 class="section-title" data-i18n="热门工具">热门工具</h2>
-      <a class="section-link" href="/pdftools/" data-i18n="查看全部工具 →">查看全部工具 →</a>
+      <a class="section-link" href="#all-tools" data-i18n="查看全部工具 →">查看全部工具 →</a>
     </div>
     <div class="tool-grid">
       <a class="tool-card" href="/onnx/rmbg/"><div class="tool-icon t-blue"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-rmbg"/></svg></div><div class="tool-text"><h3 data-i18n="一键去背景">一键去背景</h3><p data-i18n="智能移除图片背景，保留发丝细节。">智能移除图片背景，保留发丝细节。</p></div><span class="tool-arrow" aria-hidden="true">›</span></a>
@@ -94,25 +92,25 @@
     </div>
     <div class="category-grid">
       <div class="category-card">
-        <div class="category-head"><h3><svg aria-hidden="true"><use href="/assets/icons.svg#ic-pdf-workshop"/></svg><span data-i18n="PDF 工具">PDF 工具</span></h3><a class="section-link" href="/pdftools/" data-i18n="查看全部 →">查看全部 →</a></div>
+        <div class="category-head"><h3 data-i18n="PDF 工具">PDF 工具</h3><a class="section-link" href="/pdftools/" data-i18n="查看全部 →">查看全部 →</a></div>
         <ul class="category-list">
-          <li><a href="/pdftools/tools/merge.html"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-merge"/></svg><span data-i18n="合并 PDF">合并 PDF</span></a></li>
-          <li><a href="/pdftools/tools/pdf2img.html"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-pdf2img"/></svg><span data-i18n="PDF 转图片">PDF 转图片</span></a></li>
-          <li><a href="/pdftools/tools/split.html"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-split"/></svg><span data-i18n="拆分 PDF">拆分 PDF</span></a></li>
-          <li><a href="/pdftools/tools/img2pdf.html"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-img2pdf"/></svg><span data-i18n="图片转 PDF">图片转 PDF</span></a></li>
-          <li><a href="/pdftools/tools/compress.html"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-compress"/></svg><span data-i18n="压缩 PDF">压缩 PDF</span></a></li>
-          <li><a href="/pdftools/tools/rotate.html"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-rotate"/></svg><span data-i18n="旋转 PDF">旋转 PDF</span></a></li>
+          <li><a href="/pdftools/tools/merge.html" data-i18n="合并 PDF">合并 PDF</a></li>
+          <li><a href="/pdftools/tools/pdf2img.html" data-i18n="PDF 转图片">PDF 转图片</a></li>
+          <li><a href="/pdftools/tools/split.html" data-i18n="拆分 PDF">拆分 PDF</a></li>
+          <li><a href="/pdftools/tools/img2pdf.html" data-i18n="图片转 PDF">图片转 PDF</a></li>
+          <li><a href="/pdftools/tools/compress.html" data-i18n="压缩 PDF">压缩 PDF</a></li>
+          <li><a href="/pdftools/tools/rotate.html" data-i18n="旋转 PDF">旋转 PDF</a></li>
         </ul>
       </div>
       <div class="category-card">
-        <div class="category-head"><h3><svg aria-hidden="true"><use href="/assets/icons.svg#ic-ai"/></svg><span data-i18n="AI 工具">AI 工具</span></h3><a class="section-link" href="/onnx/" data-i18n="查看全部 →">查看全部 →</a></div>
+        <div class="category-head"><h3 data-i18n="AI 工具">AI 工具</h3><a class="section-link" href="/onnx/" data-i18n="查看全部 →">查看全部 →</a></div>
         <ul class="category-list">
-          <li><a href="/onnx/rmbg/"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-rmbg"/></svg><span data-i18n="一键去背景">一键去背景</span></a></li>
-          <li><a href="/onnx/realesrgan/"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-realesrgan"/></svg><span data-i18n="图像增强">图像增强</span></a></li>
-          <li><a href="/onnx/migan/"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-migan"/></svg><span data-i18n="图像修复">图像修复</span></a></li>
-          <li><a href="/onnx/whisper/"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-whisper"/></svg><span data-i18n="语音识别">语音识别</span></a></li>
-          <li><a href="/onnx/water-removal/"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-water-removal"/></svg><span data-i18n="去水阅读">去水阅读</span></a></li>
-          <li><a href="/onnx/"><svg aria-hidden="true"><use href="/assets/icons.svg#ic-ai"/></svg><span data-i18n="全部 AI 工具">全部 AI 工具</span></a></li>
+          <li><a href="/onnx/rmbg/" data-i18n="一键去背景">一键去背景</a></li>
+          <li><a href="/onnx/realesrgan/" data-i18n="图像增强">图像增强</a></li>
+          <li><a href="/onnx/migan/" data-i18n="图像修复">图像修复</a></li>
+          <li><a href="/onnx/whisper/" data-i18n="语音识别">语音识别</a></li>
+          <li><a href="/onnx/water-removal/" data-i18n="去水阅读">去水阅读</a></li>
+          <li><a href="/onnx/" data-i18n="全部 AI 工具">全部 AI 工具</a></li>
         </ul>
       </div>
       <div class="category-card lavender">
@@ -124,6 +122,43 @@
         </div>
       </div>
     </div>
+
+    <details class="all-tools" id="all-tools">
+      <summary data-i18n="全部工具（30 个）">全部工具（30 个）</summary>
+      <h3 data-i18n="AI 工具">AI 工具</h3>
+      <ul>
+        <li><a href="/onnx/rmbg/" data-i18n="一键去背景">一键去背景</a></li>
+        <li><a href="/onnx/migan/" data-i18n="图像修复">图像修复</a></li>
+        <li><a href="/onnx/realesrgan/" data-i18n="图像增强">图像增强</a></li>
+        <li><a href="/onnx/water-removal/" data-i18n="去水阅读">去水阅读</a></li>
+        <li><a href="/onnx/whisper/" data-i18n="语音识别">语音识别</a></li>
+      </ul>
+      <h3 data-i18n="PDF 工坊">PDF 工坊</h3>
+      <ul>
+        <li><a href="/pdftools/tools/merge.html" data-i18n="合并 PDF">合并 PDF</a></li>
+        <li><a href="/pdftools/tools/split.html" data-i18n="拆分 PDF">拆分 PDF</a></li>
+        <li><a href="/pdftools/tools/rotate.html" data-i18n="旋转 PDF 页面">旋转 PDF 页面</a></li>
+        <li><a href="/pdftools/tools/delete.html" data-i18n="删除 PDF 页面">删除 PDF 页面</a></li>
+        <li><a href="/pdftools/tools/extract.html" data-i18n="提取 PDF 页面">提取 PDF 页面</a></li>
+        <li><a href="/pdftools/tools/organize.html" data-i18n="PDF 页面重排">PDF 页面重排</a></li>
+        <li><a href="/pdftools/tools/crop.html" data-i18n="PDF 页面裁剪">PDF 页面裁剪</a></li>
+        <li><a href="/pdftools/tools/nup.html" data-i18n="PDF N-up 拼版">PDF N-up 拼版</a></li>
+        <li><a href="/pdftools/tools/grayscale.html" data-i18n="PDF 灰度化">PDF 灰度化</a></li>
+        <li><a href="/pdftools/tools/watermark.html" data-i18n="PDF 加水印">PDF 加水印</a></li>
+        <li><a href="/pdftools/tools/pagenum.html" data-i18n="PDF 添加页码">PDF 添加页码</a></li>
+        <li><a href="/pdftools/tools/metadata.html" data-i18n="PDF 元数据">PDF 元数据</a></li>
+        <li><a href="/pdftools/tools/compress.html" data-i18n="PDF 压缩">PDF 压缩</a></li>
+        <li><a href="/pdftools/tools/img2pdf.html" data-i18n="图片转 PDF">图片转 PDF</a></li>
+        <li><a href="/pdftools/tools/imgcompress.html" data-i18n="图片压缩">图片压缩</a></li>
+        <li><a href="/pdftools/tools/pdf2img.html" data-i18n="PDF 转图片">PDF 转图片</a></li>
+        <li><a href="/pdftools/tools/extractimg.html" data-i18n="提取 PDF 图片">提取 PDF 图片</a></li>
+        <li><a href="/pdftools/tools/pdftotext.html" data-i18n="PDF 提取文字">PDF 提取文字</a></li>
+        <li><a href="/pdftools/tools/pdf2word.html" data-i18n="PDF 转 Word">PDF 转 Word</a></li>
+        <li><a href="/pdftools/tools/ocr.html" data-i18n="OCR 文字识别">OCR 文字识别</a></li>
+        <li><a href="/pdftools/tools/scanfix.html" data-i18n="扫描件整理">扫描件整理</a></li>
+        <li><a href="/pdftools/tools/compare.html" data-i18n="PDF 对比">PDF 对比</a></li>
+      </ul>
+    </details>
 
     <div class="section-head" style="margin-top:40px">
       <h2 class="section-title" data-i18n="使用指南">使用指南</h2>
@@ -211,7 +246,7 @@
     if (!current.length) {
       var empty = document.createElement('a');
       empty.textContent = '没有找到匹配的工具，试试「去背景」或「PDF」';
-      empty.href = '/pdftools/';
+      empty.href = '#all-tools';
       box.appendChild(empty);
     } else {
       current.forEach(function (item, idx) {
@@ -261,7 +296,7 @@
     e.preventDefault();
     render();
     if (current.length) window.location.href = current[0][2];
-    else window.location.href = '/pdftools/';
+    else document.getElementById('all-tools').open = true;
   });
 
   document.addEventListener('click', function (e) {
