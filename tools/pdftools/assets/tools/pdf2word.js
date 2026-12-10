@@ -113,7 +113,7 @@ btnRun.addEventListener('click', async () => {
 });
 
 /* ---- 输出修复：只换 <w:t> 里的部首变体 ---- */
-const RADICAL_TEST = /[\u2F00-\u2FD5]/;
+const RADICAL_TEST = /[\u2E80-\u2EF3\u2F00-\u2FD5]/;
 const WT_RE = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g;
 
 async function repairDocxRadicals(docx) {
