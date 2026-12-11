@@ -84,8 +84,13 @@ cp robots.txt sitemap.xml dist/
 # ---- 3. 根 _headers：COOP/COEP 只给 /onnx/*（ONNX 需要 SharedArrayBuffer）----
 # 枢纽首页和 PDF 工具不加 COOP/COEP；PDF 工具全部资源同源，不受影响。
 cat > dist/_headers <<'EOF'
-# COOP/COEP：仅 ONNX 工具需要 SharedArrayBuffer
+# COOP/COEP：ONNX 工具与 qpdf-wasm（PDF 加密/解密）需要 SharedArrayBuffer
 /onnx/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+
+/pdftools/*
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
