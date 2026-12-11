@@ -90,7 +90,12 @@ cat > dist/_headers <<'EOF'
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
 
-/pdftools/*
+/pdftools/tools/encrypt.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+
+/pdftools/tools/decrypt.html
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
@@ -108,4 +113,4 @@ echo "构建完成："
 echo "  dist/index.html          （枢纽首页）"
 echo "  dist/onnx/               （AI 工具，$(du -sh dist/onnx | cut -f1)）"
 echo "  dist/pdftools/           （PDF 工坊，$(du -sh dist/pdftools | cut -f1)）"
-echo "  dist/_headers            （COOP/COEP 仅 /onnx/*）"
+echo "  dist/_headers            （COOP/COEP /onnx/* + /pdftools/tools/encrypt,decrypt.html）"
