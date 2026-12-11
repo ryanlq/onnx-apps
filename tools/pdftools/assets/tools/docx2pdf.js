@@ -85,7 +85,12 @@ btnRun.addEventListener('click', async () => {
     progText.textContent = '渲染 HTML…';
     const html = renderAstToHtml(ast);
     const container = document.createElement('div');
-    container.innerHTML = html;
+    const styleTag = document.createElement('style');
+    styleTag.textContent = 'body{font-family:serif;font-size:11pt;line-height:1.5;} h1{font-size:20pt;margin:16pt 0 8pt;} h2{font-size:16pt;margin:14pt 0 6pt;} h3{font-size:13pt;margin:12pt 0 4pt;} p{margin:6pt 0;} table{border-collapse:collapse;width:100%;margin:8pt 0;} td,th{border:1px solid #333;padding:4pt 6pt;font-size:10pt;} blockquote{margin:8pt 0;padding-left:12pt;border-left:3px solid #ccc;color:#555;} pre{background:#f5f5f5;padding:8pt;border-radius:4pt;font-size:9pt;} code{font-family:monospace;font-size:9pt;}';
+    container.appendChild(styleTag);
+    const contentDiv = document.createElement('div');
+    contentDiv.innerHTML = html;
+    container.appendChild(contentDiv);
     container.style.position = 'absolute';
     container.style.left = '-9999px';
     container.style.top = '0';
@@ -94,6 +99,7 @@ btnRun.addEventListener('click', async () => {
 
     progBar.style.width = '80%';
     progText.textContent = '生成 PDF…';
+
     const pdfBlob = await dompdf(container, { format: 'a4', backgroundColor: '#ffffff' });
     const totalMs = Math.round(performance.now() - t0);
 
@@ -234,5 +240,5 @@ function renderAstToHtml(ast) {
     const ls = listStack.pop();
     parts.push(ls.type === 'ol' ? '</ol>' : '</ul>');
   }
-  return parts.join('\\n');
+  return parts.join('');
 }
