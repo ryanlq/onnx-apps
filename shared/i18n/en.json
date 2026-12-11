@@ -39,7 +39,16 @@
   "小说": "Novel",
   "设置": "Settings",
   "默认": "Default",
-  "跳过小图标（短边 < 60px）": "Skip small icons (short side < 60px)"
+  "跳过小图标（短边 < 60px）": "Skip small icons (short side < 60px)",
+  "全部": "All",
+  "页面管理": "Page Management",
+  "页面处理": "Page Processing",
+  "文件处理": "File Processing",
+  "格式转换": "Format Conversion",
+  "图像处理": "Image Processing",
+  "文本处理": "Text Processing",
+  "文档信息": "Document Info",
+  "安全与美化": "Security & Polish"
  },
  "home": {
   "一键去背景": "One-click Background Removal",
@@ -75,7 +84,6 @@
   "pdf 转 jpg 转图": "pdf to jpg convert",
   "word docx 转换": "word docx convert",
   "✨ AI 工具": "✨ AI Tools",
-  "AI 工具": "AI Tools",
   "一键去背景 · 4 分钟": "Background Removal · 4 min",
   "为什么选择": "Why Choose",
   "了解更多 →": "Learn more →",

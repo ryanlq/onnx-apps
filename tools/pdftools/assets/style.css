@@ -134,7 +134,15 @@ h1.tool-title { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; margi
 .related li a { font-weight: 600; }
 .related li p { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
 
-/* ---- 卡片 + 区块 ---- */
+/* ---- 分类筛选标签 ---- */
+.filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.filter-tab {
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .15s ease;
+}
+.filter-tab:hover { border-color: var(--accent); color: var(--accent); }
+.filter-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 .card {
   background: var(--card);
   border: 1px solid var(--line);
