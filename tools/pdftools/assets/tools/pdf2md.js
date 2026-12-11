@@ -14,12 +14,14 @@ const btnChange = $('btnChange'), btnRun = $('btnRun'), btnReset = $('btnReset')
 const gate = $('gate'), keepMarkers = $('keepMarkers'), timeoutInput = $('timeout');
 const progWrap = $('progWrap'), progBar = $('progBar'), progText = $('progText'), msg = $('msg');
 const resultCard = $('resultCard'), flagsEl = $('flags'), metricsEl = $('metrics');
-const previewEl = $('preview'), btnDl = $('btnDl'), metaEl = $('meta');
+const previewEl = $('preview'), btnDl = $('btnDl'), btnDlZip = $('btnDlZip'), metaEl = $('meta');
 
 let file = null;
 let bytes = null;
 let converter = null;
 let lastMd = null;
+let lastZip = null;
+let lastImageEntries = [];
 let lastMetrics = null;
 let docxleaf = null;
 
@@ -41,7 +43,7 @@ async function ensureDocxleaf() {
 }
 
 function reset() {
-  file = null; bytes = null; lastMd = null; lastMetrics = null;
+  file = null; bytes = null; lastMd = null; lastMetrics = null; lastZip = null; lastImageEntries = [];
   panel.classList.add('hidden'); resultCard.classList.add('hidden');
   progWrap.classList.add('hidden'); progBar.style.width = '0';
   hideMsg(msg); progText.textContent = '';
@@ -108,20 +110,46 @@ btnRun.addEventListener('click', async () => {
     if (!keepMarkers.checked) md = md.replace(/<!--\s*page\s*\d+\s*-->/gi, '').replace(/\n{3,}/g, '\n\n');
     md = md.replace(/^Image unavailable:.*$/gim, '');
 
-    // 将引用式图片 ![][image-N] + [image-N]: data:... 转为内联图片，确保各 Markdown 渲染器都能显示
+    // 提取图片为独立文件 + 相对路径引用，并生成 zip
     const refDefs = {};
     md = md.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => {
       refDefs['image-' + n] = url;
       return '';
     });
+
+    // 重写 Markdown：图片引用改为相对路径 images/image-N.ext
+    const imageEntries = []; // { name, data (Uint8Array), ext }
     md = md.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
       const url = refDefs['image-' + n];
-      return url ? `![image-${n}](${url})` : `![][image-${n}]`;
+      if (!url) return `![][image-${n}]`;
+      const m = url.match(/^data:image\/(\w+);base64,(.+)$/);
+      if (!m) return `![][image-${n}]`;
+      const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
+      const b64 = m[2];
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const imgName = `image-${n}.${ext}`;
+      imageEntries.push({ name: imgName, data: bytes });
+      return `![image-${n}](images/${imgName})`;
     });
     md = md.replace(/\n{3,}/g, '\n\n');
 
+    // 生成 zip
+    lastZip = null;
+    if (imageEntries.length > 0) {
+      const zip = new window.JSZip();
+      zip.file('output.md', md);
+      const imgFolder = zip.folder('images');
+      for (const img of imageEntries) {
+        imgFolder.file(img.name, img.data);
+      }
+      lastZip = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+    }
+
     progBar.style.width = '100%';
     progText.textContent = '转换完成';
+    lastImageEntries = imageEntries;
     await render(res, totalMs, repaired, md);
   } catch (err) {
     progBar.style.width = '100%';
@@ -198,7 +226,13 @@ async function render(res, totalMs, repaired, md) {
     downloadBlob(new Blob([lastMd], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
     metaEl.textContent = `${file.name} → ${lastMd.length} 字符 · 端到端 ${totalMs}ms`;
   };
+  btnDlZip.disabled = blocked || !lastZip;
+  btnDlZip.onclick = () => {
+    if (blocked || !lastZip) return;
+    downloadBlob(lastZip, baseName(file.name) + '.zip');
+    metaEl.textContent = `${file.name} → .zip（含 ${lastImageEntries.length} 张图片） · 点击下载`;
+  };
   metaEl.textContent = blocked
     ? '已拦截，不提供下载'
-    : `${file.name} → ${lastMd.length} 字符 · 端到端 ${totalMs}ms · 点击下载 .md`;
+    : `${file.name} → ${lastMd.length} 字符 · 点击下载 .md 或 .zip`;
 }
