@@ -104,8 +104,9 @@ btnRun.addEventListener('click', async () => {
 
     // docxleaf: DOCX → Markdown
     const dl = await ensureDocxleaf();
-    let md = dl.docx_to_markdown(docx);
+    let md = dl.docx_to_markdown_with_options(docx, {});
     if (!keepMarkers.checked) md = md.replace(/<!--\s*page\s*\d+\s*-->/gi, '').replace(/\n{3,}/g, '\n\n');
+    md = md.replace(/^Image unavailable:.*$/gim, '');
 
     progBar.style.width = '100%';
     progText.textContent = '转换完成';

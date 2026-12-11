@@ -12,8 +12,20 @@ export function docx_to_ast(bytes: Uint8Array | number[]): any;
 
 /**
  * Renders DOCX bytes as CommonMark with GitHub tables and footnotes.
+ *
+ * Uses the upstream defaults: pictures as package paths, math blocks emitted, no trim,
+ * no ligature normalization. Use [`docx_to_markdown_with_options`] to shape the output.
  */
 export function docx_to_markdown(bytes: Uint8Array | number[]): string;
+
+/**
+ * Renders DOCX bytes as Markdown within the options of a JS object.
+ *
+ * Missing fields take the defaults of [`docx_to_markdown_with_options`]'s documentation:
+ * images embedded as base64, math blocks degraded to plain text, trimmed, ligatures
+ * normalized.
+ */
+export function docx_to_markdown_with_options(bytes: Uint8Array | number[], options: any): string;
 
 export function start(): void;
 
@@ -28,6 +40,7 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly docx_to_ast: (a: number, b: number) => [number, number, number];
     readonly docx_to_markdown: (a: number, b: number) => [number, number, number, number];
+    readonly docx_to_markdown_with_options: (a: number, b: number, c: any) => [number, number, number, number];
     readonly start: () => void;
     readonly version: () => [number, number];
     readonly __wbindgen_malloc: (a: number, b: number) => number;
