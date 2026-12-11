@@ -102,6 +102,9 @@ btnRun.addEventListener('click', async () => {
     progBar.style.width = '96%';
     progText.textContent = '转换为 Markdown…';
 
+    if (!res.docx || !(res.docx instanceof Uint8Array) || res.docx.length < 100) {
+      throw new ConvertError('CORRUPT', '转换引擎未返回有效的 DOCX 数据');
+    }
     const { docx, repaired } = await repairDocxRadicals(res.docx);
 
     // docxleaf: DOCX → Markdown
@@ -176,7 +179,13 @@ const RADICAL_TEST = /[\u2E80-\u2EF3\u2F00-\u2FD5]/;
 const WT_RE = /<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g;
 
 async function repairDocxRadicals(docx) {
-  const zip = await window.JSZip.loadAsync(docx);
+  let zip;
+  try {
+    zip = await window.JSZip.loadAsync(docx);
+  } catch (e) {
+    // DOCX 不是有效 zip（可能 hmyf 输出异常），跳过部首修复
+    return { docx, repaired: 0 };
+  }
   const parts = Object.keys(zip.files).filter((n) => /^word\/(document|header\d+|footer\d+)\.xml$/.test(n));
   let fixed = 0;
   for (const name of parts) {
