@@ -22,7 +22,7 @@ const ToolHeader: React.FC<ToolHeaderProps> = ({
   return (
     <div className={`app-header ${className}`.trim()} style={style}>
       <nav className="app-header-crumbs">
-        <img className="app-header-cat" src="/assets/cat-logo.webp" alt="" aria-hidden="true" />
+        <img className="app-header-cat" src="/assets/cat-logo.png" alt="" aria-hidden="true" />
         <a href="/">{t("首页")}</a>
         <span className="crumb-sep">/</span>
         <a href="/onnx/">{t("AI 工具")}</a>
