@@ -51,7 +51,8 @@
   "安全与美化": "安全与美化",
   "安全与加密": "安全与加密",
   "PDF 转 Markdown": "PDF 转 Markdown",
-  "Word 转 PDF": "Word 转 PDF"
+  "Word 转 PDF": "Word 转 PDF",
+  "保留分页标记（<!-- page N -->）": "保留分页标记（<!-- page N -->）"
  },
  "home": {
   "一键去背景": "一键去背景",

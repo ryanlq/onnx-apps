@@ -4,14 +4,14 @@
  * docxleaf：Rust/WASM，CommonMark + GitHub 表格/脚注，质量优于手写解析器。
  */
 import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName } from '../common.js';
-import { createConverter, ConvertError } from './pdf2word/hmyf-convert.mjs';
+import { createConverter, ConvertError, fixRadicals } from './pdf2word/hmyf-convert.mjs';
 
 chrome('pdf2md');
 
 const $ = (id) => document.getElementById(id);
 const dropzone = $('dropzone'), panel = $('panel'), fname = $('fname'), fmeta = $('fmeta');
 const btnChange = $('btnChange'), btnRun = $('btnRun'), btnReset = $('btnReset');
-const gate = $('gate'), timeoutInput = $('timeout');
+const gate = $('gate'), keepMarkers = $('keepMarkers'), timeoutInput = $('timeout');
 const progWrap = $('progWrap'), progBar = $('progBar'), progText = $('progText'), msg = $('msg');
 const resultCard = $('resultCard'), flagsEl = $('flags'), metricsEl = $('metrics');
 const previewEl = $('preview'), btnDl = $('btnDl'), metaEl = $('meta');
@@ -104,7 +104,8 @@ btnRun.addEventListener('click', async () => {
 
     // docxleaf: DOCX → Markdown
     const dl = await ensureDocxleaf();
-    const md = dl.docx_to_markdown(docx);
+    let md = dl.docx_to_markdown(docx);
+    if (!keepMarkers.checked) md = md.replace(/<!--\s*page\s*\d+\s*-->/gi, '').replace(/\n{3,}/g, '\n\n');
 
     progBar.style.width = '100%';
     progText.textContent = '转换完成';
