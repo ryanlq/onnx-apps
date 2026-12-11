@@ -81,7 +81,7 @@ function App() {
                   onClick={() => navigate(app.id)}
                 >
                   {app.iconSvg ? (
-                    <svg className="side-ico" aria-hidden="true"><use href="/assets/icons.svg#{app.iconSvg}"/></svg>
+                    <svg className="side-ico" aria-hidden="true"><use href={`/assets/icons.svg#${app.iconSvg}`}/></svg>
                   ) : (
                     <span className="side-ico" aria-hidden="true">{app.icon}</span>
                   )}
@@ -135,7 +135,7 @@ function App() {
                     {app.badge && <div className="app-badge">{app.badge}</div>}
                     <div className="app-icon">
                       {app.iconSvg ? (
-                        <svg aria-hidden="true"><use href="/assets/icons.svg#{app.iconSvg}"/></svg>
+                        <svg aria-hidden="true"><use href={`/assets/icons.svg#${app.iconSvg}`}/></svg>
                       ) : (
                         <span aria-hidden="true">{app.icon}</span>
                       )}
