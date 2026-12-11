@@ -1,10 +1,10 @@
 /* PDF 转 Markdown · 工具页逻辑
  *
- * 转换内核：handlemyfile wasm (PDF→DOCX) + mammoth.js (DOCX→Markdown)。
- * 复用 pdf2word 的 Worker 封装与部首修复逻辑。
+ * 转换内核：handlemyfile wasm (PDF→DOCX) + docxleaf-wasm (DOCX→Markdown)。
+ * docxleaf：Rust/WASM，CommonMark + GitHub 表格/脚注，质量优于手写解析器。
  */
 import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName } from '../common.js';
-import { createConverter, ConvertError, fixRadicals } from './pdf2word/hmyf-convert.mjs';
+import { createConverter, ConvertError } from './pdf2word/hmyf-convert.mjs';
 
 chrome('pdf2md');
 
@@ -21,13 +21,23 @@ let bytes = null;
 let converter = null;
 let lastMd = null;
 let lastMetrics = null;
+let docxleaf = null;
 
 const WASM_URL = new URL('./pdf2word/vendor/handlemyfile_bg.wasm', import.meta.url).href;
 const MODULE_URL = new URL('./pdf2word/vendor/hmyf.js', import.meta.url).href;
+const DOCXLEAF_URL = new URL('../../vendor/docxleaf/docxleaf_wasm.js', import.meta.url).href;
 
 async function ensureConverter() {
   if (!converter) converter = await createConverter({ worker: true, wasmUrl: WASM_URL, moduleUrl: MODULE_URL });
   return converter;
+}
+
+async function ensureDocxleaf() {
+  if (docxleaf) return docxleaf;
+  const mod = await import(DOCXLEAF_URL);
+  await mod.default();
+  docxleaf = mod;
+  return docxleaf;
 }
 
 function reset() {
@@ -90,13 +100,11 @@ btnRun.addEventListener('click', async () => {
     progBar.style.width = '96%';
     progText.textContent = '转换为 Markdown…';
 
-    // 修复部首变体
     const { docx, repaired } = await repairDocxRadicals(res.docx);
 
-    // DOCX → Markdown（用全局 JSZip 解析，避免 mammoth 内置 unzip 不兼容）
-    const md = await docxToMarkdown(docx);
-    lastMd = md;
-    lastMetrics = res.metrics;
+    // docxleaf: DOCX → Markdown
+    const dl = await ensureDocxleaf();
+    const md = dl.docx_to_markdown(docx);
 
     progBar.style.width = '100%';
     progText.textContent = '转换完成';
@@ -147,83 +155,11 @@ async function repairDocxRadicals(docx) {
   return { docx: out, repaired: fixed };
 }
 
-/* ---- DOCX → Markdown ---- */
-async function docxToMarkdown(docxBytes) {
-  const zip = await window.JSZip.loadAsync(docxBytes);
-  const xml = await zip.file('word/document.xml').async('string');
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const body = doc.getElementsByTagName('w:body')[0] || doc.documentElement;
-  const lines = [];
-  const children = Array.from(body.childNodes);
-  for (const node of children) {
-    if (node.nodeName === 'w:p') {
-      lines.push(paragraphToMd(node));
-      lines.push('');
-    } else if (node.nodeName === 'w:tbl') {
-      lines.push(tableToMd(node));
-      lines.push('');
-    }
-  }
-  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
-}
-
-function paragraphToMd(p) {
-  const pStyle = p.getElementsByTagName('w:pStyle')[0]?.getAttribute('w:val') || '';
-  const numPr = p.getElementsByTagName('w:numPr')[0];
-  const isList = !!numPr;
-  const runs = Array.from(p.getElementsByTagName('w:r'));
-  let text = '';
-  for (const r of runs) {
-    const tNodes = Array.from(r.getElementsByTagName('w:t'));
-    const runText = tNodes.map((t) => t.textContent || '').join('');
-    if (!runText) {
-      // handle breaks
-      if (r.getElementsByTagName('w:br').length) text += '\n';
-      continue;
-    }
-    const bold = !!r.getElementsByTagName('w:b').length;
-    const italic = !!r.getElementsByTagName('w:i').length;
-    let chunk = runText;
-    if (bold && italic) chunk = '***' + chunk + '***';
-    else if (bold) chunk = '**' + chunk + '**';
-    else if (italic) chunk = '*' + chunk + '*';
-    text += chunk;
-  }
-  text = text.trim();
-  if (!text) return '';
-  const headingMatch = pStyle.match(/^Heading(\d)$/);
-  if (headingMatch) {
-    const level = Math.min(6, parseInt(headingMatch[1], 10));
-    return '#'.repeat(level) + ' ' + text;
-  }
-  if (isList) return '- ' + text;
-  return text;
-}
-
-function tableToMd(tbl) {
-  const rows = Array.from(tbl.getElementsByTagName('w:tr'));
-  if (!rows.length) return '';
-  const matrix = rows.map((tr) =>
-    Array.from(tr.getElementsByTagName('w:tc')).map((tc) => {
-      const ps = Array.from(tc.getElementsByTagName('w:p'));
-      return ps.map((p) => paragraphToMd(p)).join(' ').trim().replace(/\|/g, '\\|');
-    })
-  );
-  const colCount = Math.max(...matrix.map((r) => r.length));
-  const pad = (r) => { while (r.length < colCount) r.push(''); return r; };
-  const out = [];
-  out.push('| ' + pad(matrix[0]).join(' | ') + ' |');
-  out.push('| ' + pad(matrix[0]).map(() => '---').join(' | ') + ' |');
-  for (let i = 1; i < matrix.length; i++) {
-    out.push('| ' + pad(matrix[i]).join(' | ') + ' |');
-  }
-  return out.join('\n');
-}
-
 async function render(res, totalMs, repaired, md) {
   const m = res.metrics;
   const blocked = gate.checked && m.textless;
   lastMetrics = m;
+  lastMd = md;
 
   resultCard.classList.remove('hidden');
   if (blocked) {
