@@ -135,7 +135,7 @@ h1.tool-title { font-size: 26px; font-weight: 800; letter-spacing: -0.3px; margi
 .related li p { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
 
 /* ---- 分类筛选标签 ---- */
-.filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0  }
 .filter-tab {
   border: 1px solid var(--line); background: var(--card); color: var(--ink);
   border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600;
@@ -354,14 +354,14 @@ button.small { padding: 5px 10px; font-size: 12.5px; font-weight: 500; }
 .tool-icon.t-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); color: #10b981; }
 .tool-icon.t-orange { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #f97316; }
 .tool-card .tool-text { flex: 1; min-width: 0; }
-.tool-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
-.tool-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.tool-card h3 { margin: 0 0 3px; font-size: 0.8rem; font-weight: 700; }
+.tool-card p { margin: 0; color: var(--muted); font-size: 0.65rem; line-height: 1.5; }
 .tool-card .tool-arrow {
   flex: none; align-self: center;
   width: 28px; height: 28px; border-radius: 50%;
   border: 1px solid var(--line); display: inline-flex;
   align-items: center; justify-content: center;
-  color: var(--accent); background: var(--card); font-size: 15px;
+  color: var(--accent); background: var(--card); font-size: 0.8rem;
   transition: background .18s ease, color .18s ease;
 }
 .tool-card:hover .tool-arrow { background: var(--accent); color: #fff; border-color: var(--accent); }
