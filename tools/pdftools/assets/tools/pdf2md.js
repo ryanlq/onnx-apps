@@ -3,7 +3,7 @@
  * 转换内核：handlemyfile wasm (PDF→DOCX) + docxleaf-wasm (DOCX→Markdown)。
  * docxleaf：Rust/WASM，CommonMark + GitHub 表格/脚注，质量优于手写解析器。
  */
-import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName } from '../common.js';
+import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName, t, isEn } from '../common.js';
 import { createConverter, ConvertError, fixRadicals } from './pdf2word/hmyf-convert.mjs';
 
 chrome('pdf2md');
@@ -52,7 +52,7 @@ function reset() {
 
 bindDropzone(dropzone, (files) => {
   const f = files && files[0];
-  if (!f) { showMsg(msg, '只支持 PDF 文件', 'warn'); return; }
+  if (!f) { showMsg(msg, t('只支持 PDF 文件'), 'warn'); return; }
   pick(f);
 });
 
@@ -61,7 +61,7 @@ async function pick(f) {
   try {
     bytes = await readBytes(f);
   } catch (e) {
-    showMsg(msg, '无法读取文件：' + e.message, 'err');
+    showMsg(msg, t('无法读取文件：') + e.message, 'err');
     return;
   }
   fname.textContent = f.name;
@@ -81,12 +81,12 @@ btnRun.addEventListener('click', async () => {
   resultCard.classList.add('hidden');
   progWrap.classList.remove('hidden');
   progBar.style.width = '6%';
-  progText.textContent = '读取文件…';
+  progText.textContent = t('读取文件…');
   hideMsg(msg);
 
   const timeoutMs = Number(timeoutInput.value) || 0;
   try {
-    progText.textContent = '初始化引擎…';
+    progText.textContent = t('初始化引擎…');
     const conv = await ensureConverter();
     let pages = 0;
     const t0 = performance.now();
@@ -95,15 +95,17 @@ btnRun.addEventListener('click', async () => {
       onProgress: ({ current, total, stage }) => {
         if (total) pages = total;
         progBar.style.width = (total ? Math.min(95, 6 + (current / total) * 89) : 30) + '%';
-        progText.textContent = `${stage} · 第 ${current}/${total || '?'} 页`;
+        progText.textContent = isEn()
+          ? `${stage} · Page ${current} of ${total || '?'}`
+          : `${stage} · 第 ${current}/${total || '?'} 页`;
       },
     });
     const totalMs = Math.round(performance.now() - t0);
     progBar.style.width = '96%';
-    progText.textContent = '转换为 Markdown…';
+    progText.textContent = t('转换为 Markdown…');
 
     if (!res.docx || !(res.docx instanceof Uint8Array) || res.docx.length < 100) {
-      throw new ConvertError('CORRUPT', '转换引擎未返回有效的 DOCX 数据');
+      throw new ConvertError('CORRUPT', t('转换引擎未返回有效的 DOCX 数据'));
     }
     const { docx, repaired } = await repairDocxRadicals(res.docx);
 
@@ -151,21 +153,21 @@ btnRun.addEventListener('click', async () => {
     }
 
     progBar.style.width = '100%';
-    progText.textContent = '转换完成';
+    progText.textContent = t('转换完成');
     lastImageEntries = imageEntries;
     await render(res, totalMs, repaired, md);
   } catch (err) {
     progBar.style.width = '100%';
-    progText.textContent = '失败 · ' + (err instanceof ConvertError ? err.code : 'INTERNAL');
+    progText.textContent = t('失败') + ' · ' + (err instanceof ConvertError ? err.code : 'INTERNAL');
     const code = err instanceof ConvertError ? err.code : 'INTERNAL';
     const messages = {
-      NOT_PDF: '这个文件不是 PDF，已拒绝处理。',
-      ENCRYPTED: err.message || 'PDF 已加密，请先解除密码保护再来转换。',
-      CORRUPT: 'PDF 结构损坏，无法解析。',
-      TIMEOUT: '转换超时，已终止（这类文档偏大或偏复杂）。',
-      ABORTED: '转换已取消。',
-      INIT: '转换引擎加载失败，请刷新页面重试。如果刚上线，可能是引擎文件还在部署。',
-      INTERNAL: '转换内核报错：' + (err.message || '未知错误'),
+      NOT_PDF: t('这个文件不是 PDF，已拒绝处理。'),
+      ENCRYPTED: err.message ? t(err.message) : t('PDF 已加密，请先解除密码保护再来转换。'),
+      CORRUPT: t('PDF 结构损坏，无法解析。'),
+      TIMEOUT: t('转换超时，已终止（这类文档偏大或偏复杂）。'),
+      ABORTED: t('转换已取消。'),
+      INIT: t('转换引擎加载失败，请刷新页面重试。如果刚上线，可能是引擎文件还在部署。'),
+      INTERNAL: t('转换内核报错：') + (err.message || t('未知错误')),
     };
     showMsg(msg, messages[code] || err.message, 'err');
     resultCard.classList.add('hidden');
@@ -214,34 +216,34 @@ async function render(res, totalMs, repaired, md) {
 
   resultCard.classList.remove('hidden');
   if (blocked) {
-    flagsEl.innerHTML = `<div class="flag bad">这份 PDF 没有文字层（输出里是 ${m.media} 张整页图片，仅 ${m.chars} 个字符）。按你的门禁设置已拦下，建议先用 OCR 工具识别，或直接提示「扫描件请先 OCR」。</div>`;
+    flagsEl.innerHTML = `<div class="flag bad">${t('这份 PDF 没有文字层（输出里是 ')}${m.media}${t(' 张整页图片，仅 ')}${m.chars}${t(' 个字符）。按你的门禁设置已拦下，建议先用 OCR 工具识别，或直接提示「扫描件请先 OCR」。')}</div>`;
   } else if (m.textless) {
-    flagsEl.innerHTML = `<div class="flag warn">没有检出文字层，输出是图片版，能看不能编辑。</div>`;
+    flagsEl.innerHTML = `<div class="flag warn">${t('没有检出文字层，输出是图片版，能看不能编辑。')}</div>`;
   } else {
-    flagsEl.innerHTML = `<div class="flag ok">转换成功：${m.chars} 字，${m.paragraphs} 段，${m.tables} 个表格，${m.headings} 个标题样式${repaired ? ` · 已修复 ${repaired} 处部首变体` : ''}。</div>`;
+    flagsEl.innerHTML = `<div class="flag ok">${t('转换成功：')}${m.chars}${t(' 字，')}${m.paragraphs}${t(' 段，')}${m.tables}${t(' 个表格，')}${m.headings}${t(' 个标题样式')}${repaired ? t(' · 已修复 ') + repaired + t(' 处部首变体') : ''}${t('。')}</div>`;
   }
 
   metricsEl.innerHTML = [
-    ['字数', m.chars], ['段落', m.paragraphs], ['表格', m.tables],
-    ['标题', m.headings], ['图片', m.media], ['耗时', `${res.ms}ms`],
+    [t('字数'), m.chars], [t('段落'), m.paragraphs], [t('表格'), m.tables],
+    [t('标题'), m.headings], [t('图片'), m.media], [t('耗时'), `${res.ms}ms`],
   ].map(([k, v]) => `<div class="m"><b>${v}</b><span>${k}</span></div>`).join('');
 
   const preview = md.slice(0, 500);
-  previewEl.textContent = preview ? preview + (md.length > 500 ? '\n…' : '') : '（无文字内容）';
+  previewEl.textContent = preview ? preview + (md.length > 500 ? '\n…' : '') : t('（无文字内容）');
 
   btnDl.disabled = blocked;
   btnDl.onclick = () => {
     if (blocked || !lastMd) return;
     downloadBlob(new Blob([lastMd], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
-    metaEl.textContent = `${file.name} → ${lastMd.length} 字符 · 端到端 ${totalMs}ms`;
+    metaEl.textContent = `${file.name} → ${lastMd.length}${t(' 字符 · 端到端 ')}${totalMs}ms`;
   };
   btnDlZip.disabled = blocked || !lastZip;
   btnDlZip.onclick = () => {
     if (blocked || !lastZip) return;
     downloadBlob(lastZip, baseName(file.name) + '.zip');
-    metaEl.textContent = `${file.name} → .zip（含 ${lastImageEntries.length} 张图片） · 点击下载`;
+    metaEl.textContent = `${file.name} → .zip${t('（含 ')}${lastImageEntries.length}${t(' 张图片）')}${t(' · 点击下载')}`;
   };
   metaEl.textContent = blocked
-    ? '已拦截，不提供下载'
-    : `${file.name} → ${lastMd.length} 字符 · 点击下载 .md 或 .zip`;
+    ? t('已拦截，不提供下载')
+    : `${file.name} → ${lastMd.length}${t(' 字符 · 点击下载 .md 或 .zip')}`;
 }

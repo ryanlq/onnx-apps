@@ -12,7 +12,7 @@
 </head>
 <body>
 <main class="page">
-  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / PDF 加密</div>
+  <div class="crumbs"><a href="../index.html" data-i18n="PDF 工坊">PDF 工坊</a> / <span data-i18n="PDF 加密">PDF 加密</span></div>
   <h1 class="tool-title" data-i18n="PDF 加密">PDF 加密</h1>
   <p class="tool-desc" data-i18n="为 PDF 设置打开密码（user password）和权限密码（owner password），限制打印、复制、修改等操作。加密在您的浏览器里完成，文件不上传。">为 PDF 设置打开密码（user password）和权限密码（owner password），限制打印、复制、修改等操作。加密在您的浏览器里完成，文件不上传。</p>
   <div class="notice"><b data-i18n="隐私：">隐私：</b>整份文件只在本机内存里处理，不会离开电脑，断网也能用。</div>
@@ -35,24 +35,24 @@
       </div>
 
       <div class="row" style="margin-top:14px">
-        <label class="field">打开密码
+        <label class="field"><span data-i18n="打开密码">打开密码</span>
           <input type="password" id="userPwd" placeholder="留空则不设打开密码" style="width:180px">
         </label>
-        <label class="field">权限密码
+        <label class="field"><span data-i18n="权限密码">权限密码</span>
           <input type="password" id="ownerPwd" placeholder="留空则与打开密码相同" style="width:180px">
         </label>
       </div>
       <div class="row" style="margin-top:10px">
-        <label class="field">加密强度
+        <label class="field"><span data-i18n="加密强度">加密强度</span>
           <select id="keyLen">
-            <option value="128" selected>128 位（推荐）</option>
-            <option value="256">256 位（AES）</option>
-            <option value="40">40 位（兼容旧版）</option>
+            <option value="128" selected data-i18n="128 位（推荐）">128 位（推荐）</option>
+            <option value="256" data-i18n="256 位（AES）">256 位（AES）</option>
+            <option value="40" data-i18n="40 位（兼容旧版）">40 位（兼容旧版）</option>
           </select>
         </label>
-        <label class="field"><input type="checkbox" id="allowPrint" checked> 允许打印</label>
-        <label class="field"><input type="checkbox" id="allowCopy" checked> 允许复制</label>
-        <label class="field"><input type="checkbox" id="allowModify" checked> 允许修改</label>
+        <label class="field"><input type="checkbox" id="allowPrint" checked> <span data-i18n="允许打印">允许打印</span></label>
+        <label class="field"><input type="checkbox" id="allowCopy" checked> <span data-i18n="允许复制">允许复制</span></label>
+        <label class="field"><input type="checkbox" id="allowModify" checked> <span data-i18n="允许修改">允许修改</span></label>
       </div>
 
       <div class="btn-row">
@@ -86,7 +86,7 @@
   </details>
   <details class="faq-item">
     <summary data-i18n="密码忘记了怎么办？">密码忘记了怎么办？</summary>
-    <p data-i18n="密码无法找回，请务必妥善保管；本工具不保存任何密码。">密码忘记了怎么办？密码无法找回，请务必妥善保管；本工具不保存任何密码。</p>
+    <p data-i18n="密码无法找回，请务必妥善保管；本工具不保存任何密码。">密码无法找回，请务必妥善保管；本工具不保存任何密码。</p>
   </details>
   <details class="faq-item">
     <summary data-i18n="文件会上传吗？">文件会上传吗？</summary>

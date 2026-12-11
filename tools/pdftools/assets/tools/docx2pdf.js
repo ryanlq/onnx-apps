@@ -1,5 +1,5 @@
 /* Word 转 PDF */
-import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName } from '../common.js';
+import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName, t } from '../common.js';
 
 chrome('docx2pdf');
 
@@ -42,7 +42,7 @@ function reset() {
 
 bindDropzone(dropzone, (files) => {
   const f = files && files[0];
-  if (!f) { showMsg(msg, '只支持 DOCX 文件', 'warn'); return; }
+  if (!f) { showMsg(msg, t('只支持 DOCX 文件'), 'warn'); return; }
   pick(f);
 });
 
@@ -51,7 +51,7 @@ async function pick(f) {
   try {
     bytes = await readBytes(f);
   } catch (e) {
-    showMsg(msg, '无法读取文件：' + e.message, 'err');
+    showMsg(msg, t('无法读取文件：') + e.message, 'err');
     return;
   }
   fname.textContent = f.name;
@@ -70,19 +70,19 @@ btnRun.addEventListener('click', async () => {
   resultCard.classList.add('hidden');
   progWrap.classList.remove('hidden');
   progBar.style.width = '10%';
-  progText.textContent = '初始化引擎…';
+  progText.textContent = t('初始化引擎…');
   hideMsg(msg);
 
   try {
     const dl = await ensureDocxleaf();
     const dompdf = await ensureDompdf();
     progBar.style.width = '30%';
-    progText.textContent = '解析 DOCX…';
+    progText.textContent = t('解析 DOCX…');
     const t0 = performance.now();
     const ast = dl.docx_to_ast(bytes);
 
     progBar.style.width = '60%';
-    progText.textContent = '渲染 HTML…';
+    progText.textContent = t('渲染 HTML…');
     const html = renderAstToHtml(ast);
     const container = document.createElement('div');
     const styleTag = document.createElement('style');
@@ -98,7 +98,7 @@ btnRun.addEventListener('click', async () => {
     document.body.appendChild(container);
 
     progBar.style.width = '80%';
-    progText.textContent = '生成 PDF…';
+    progText.textContent = t('生成 PDF…');
 
     const pdfBlob = await dompdf(container, { format: 'a4', backgroundColor: '#ffffff' });
     const totalMs = Math.round(performance.now() - t0);
@@ -107,22 +107,22 @@ btnRun.addEventListener('click', async () => {
 
     lastPdf = pdfBlob;
     progBar.style.width = '100%';
-    progText.textContent = '转换完成';
+    progText.textContent = t('转换完成');
 
     resultCard.classList.remove('hidden');
-    flagsEl.innerHTML = '<div class="flag ok">转换成功：' + ast.blocks.length + ' 个顶层块 · 端到端 ' + totalMs + 'ms</div>';
+    flagsEl.innerHTML = '<div class="flag ok">' + t('转换成功：') + ast.blocks.length + t(' 个顶层块 · 端到端 ') + totalMs + 'ms</div>';
     metricsEl.innerHTML = [
-      ['顶层块', ast.blocks.length], ['耗时', totalMs + 'ms'],
-      ['大小', (pdfBlob.size / 1024).toFixed(1) + ' KB'],
+      [t('顶层块'), ast.blocks.length], [t('耗时'), totalMs + 'ms'],
+      [t('大小'), (pdfBlob.size / 1024).toFixed(1) + ' KB'],
     ].map(([k, v]) => '<div class="m"><b>' + v + '</b><span>' + k + '</span></div>').join('');
-    previewEl.textContent = 'PDF 已生成，点击下载保存。';
+    previewEl.textContent = t('PDF 已生成，点击下载保存。');
     btnDl.disabled = false;
     btnDl.onclick = () => downloadBlob(lastPdf, baseName(file.name) + '.pdf');
-    metaEl.textContent = file.name + ' → ' + (pdfBlob.size / 1024).toFixed(1) + ' KB · 点击下载 .pdf';
+    metaEl.textContent = file.name + ' → ' + (pdfBlob.size / 1024).toFixed(1) + ' KB' + t(' · 点击下载 .pdf');
   } catch (err) {
     progBar.style.width = '100%';
-    progText.textContent = '失败';
-    showMsg(msg, '转换失败：' + (err && err.message ? err.message : err), 'err');
+    progText.textContent = t('失败');
+    showMsg(msg, t('转换失败：') + (err && err.message ? err.message : err), 'err');
     resultCard.classList.add('hidden');
   } finally {
     btnRun.disabled = false;

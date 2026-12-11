@@ -1,5 +1,5 @@
 /* PDF 加密（qpdf-wasm） */
-import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName } from '../common.js';
+import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName, t } from '../common.js';
 
 chrome('encrypt');
 
@@ -53,7 +53,7 @@ bindDropzone(dropzone, async (files) => {
     resultCard.classList.add('hidden');
     hideMsg(msg);
   } catch (e) {
-    showMsg(msg, '无法读取文件：' + e.message, 'err');
+    showMsg(msg, t('无法读取文件：') + e.message, 'err');
   }
 }, { accept: '.pdf,application/pdf' });
 
@@ -72,14 +72,14 @@ btnRun.addEventListener('click', async () => {
   btnRun.disabled = true;
   btnStop.classList.remove('hidden');
   btnStop.disabled = false;
-  btnStop.textContent = '停止';
+  btnStop.textContent = t('停止');
   resultCard.classList.add('hidden');
   progWrap.classList.remove('hidden');
-  setProg(0, '正在加载加密引擎…');
+  setProg(0, t('正在加载加密引擎…'));
 
   try {
     const qpdf = await loadQpdf();
-    setProg(0.2, '正在写入文件…');
+    setProg(0.2, t('正在写入文件…'));
     qpdf.FS.mkdir('/input');
     qpdf.FS.mkdir('/output');
     try { qpdf.FS.unlink('/input/in.pdf'); } catch (e) {}
@@ -105,19 +105,19 @@ btnRun.addEventListener('click', async () => {
       '/output/out.pdf',
     );
 
-    setProg(0.5, '正在加密…');
+    setProg(0.5, t('正在加密…'));
     qpdf.callMain(args);
 
-    setProg(0.9, '正在读取结果…');
+    setProg(0.9, t('正在读取结果…'));
     resultBytes = qpdf.FS.readFile('/output/out.pdf');
     const blob = new Blob([resultBytes], { type: 'application/pdf' });
     resultHint.textContent = fmtBytes(resultBytes.length);
     resultCard.classList.remove('hidden');
-    showMsg(msg, '加密完成', 'ok');
+    showMsg(msg, t('加密完成'), 'ok');
 
     btnDl.onclick = () => downloadBlob(blob, baseName(current.name) + '_encrypted.pdf');
   } catch (e) {
-    showMsg(msg, '加密失败：' + (e && e.message ? e.message : e), 'err');
+    showMsg(msg, t('加密失败：') + (e && e.message ? e.message : e), 'err');
   } finally {
     running = false;
     btnRun.disabled = false;
@@ -127,4 +127,4 @@ btnRun.addEventListener('click', async () => {
   }
 });
 
-btnStop.addEventListener('click', () => { running = false; btnStop.disabled = true; btnStop.textContent = '正在停止…'; });
+btnStop.addEventListener('click', () => { running = false; btnStop.disabled = true; btnStop.textContent = t('正在停止…'); });

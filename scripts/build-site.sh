@@ -82,7 +82,9 @@ PY
 cp robots.txt sitemap.xml dist/
 
 # ---- 3. 根 _headers：COOP/COEP 只给 /onnx/*（ONNX 需要 SharedArrayBuffer）----
-# 枢纽首页和 PDF 工具不加 COOP/COEP；PDF 工具全部资源同源，不受影响。
+# 注意：PDF 工具同源也不等于不受 COEP 影响 —— qpdf-wasm 用 pthread worker，
+# 同源 worker 脚本在 COEP: require-corp 下一样会被拦（ERR_BLOCKED_BY_RESPONSE），
+# 引擎会一直停在“正在加载…”。所以 vendor/qpdf/* 必须补 CORP + COEP。
 cat > dist/_headers <<'EOF'
 # COOP/COEP：ONNX 工具与 qpdf-wasm（PDF 加密/解密）需要 SharedArrayBuffer
 /onnx/*
@@ -99,6 +101,11 @@ cat > dist/_headers <<'EOF'
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
+
+# qpdf-wasm 的 pthread worker 脚本：没有这两行，worker 会被 COEP 拦下，引擎加载不到头
+/pdftools/vendor/qpdf/*
+  Cross-Origin-Resource-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
 
 /pdftools/tools/docx2pdf.html
   Cross-Origin-Opener-Policy: same-origin

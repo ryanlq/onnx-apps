@@ -1,5 +1,5 @@
 /* PDF 解密（qpdf-wasm） */
-import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName } from '../common.js';
+import { chrome, bindDropzone, readBytes, fmtBytes, showMsg, hideMsg, downloadBlob, baseName, t } from '../common.js';
 
 chrome('decrypt');
 
@@ -51,7 +51,7 @@ bindDropzone(dropzone, async (files) => {
     resultCard.classList.add('hidden');
     hideMsg(msg);
   } catch (e) {
-    showMsg(msg, '无法读取文件：' + e.message, 'err');
+    showMsg(msg, t('无法读取文件：') + e.message, 'err');
   }
 }, { accept: '.pdf,application/pdf' });
 
@@ -70,14 +70,14 @@ btnRun.addEventListener('click', async () => {
   btnRun.disabled = true;
   btnStop.classList.remove('hidden');
   btnStop.disabled = false;
-  btnStop.textContent = '停止';
+  btnStop.textContent = t('停止');
   resultCard.classList.add('hidden');
   progWrap.classList.remove('hidden');
-  setProg(0, '正在加载解密引擎…');
+  setProg(0, t('正在加载解密引擎…'));
 
   try {
     const qpdf = await loadQpdf();
-    setProg(0.2, '正在写入文件…');
+    setProg(0.2, t('正在写入文件…'));
     qpdf.FS.mkdir('/input');
     qpdf.FS.mkdir('/output');
     try { qpdf.FS.unlink('/input/in.pdf'); } catch (e) {}
@@ -87,22 +87,22 @@ btnRun.addEventListener('click', async () => {
     const password = (pwd.value || '').trim();
     const args = ['--password=' + password, '--decrypt', '/input/in.pdf', '/output/out.pdf'];
 
-    setProg(0.5, '正在解密…');
+    setProg(0.5, t('正在解密…'));
     qpdf.callMain(args);
 
-    setProg(0.9, '正在读取结果…');
+    setProg(0.9, t('正在读取结果…'));
     resultBytes = qpdf.FS.readFile('/output/out.pdf');
     const blob = new Blob([resultBytes], { type: 'application/pdf' });
     resultHint.textContent = fmtBytes(resultBytes.length);
     resultCard.classList.remove('hidden');
-    showMsg(msg, '解密完成', 'ok');
+    showMsg(msg, t('解密完成'), 'ok');
 
     btnDl.onclick = () => downloadBlob(blob, baseName(current.name) + '_decrypted.pdf');
   } catch (e) {
-    let em = '解密失败，请检查密码是否正确';
+    let em = t('解密失败，请检查密码是否正确');
     if (e && e.message) em = e.message;
-    else if (e && e.Ra === 44) em = '密码错误或文件无法读取';
-    showMsg(msg, '解密失败：' + em, 'err');
+    else if (e && e.Ra === 44) em = t('密码错误或文件无法读取');
+    showMsg(msg, t('解密失败：') + em, 'err');
   } finally {
     running = false;
     btnRun.disabled = false;
@@ -112,4 +112,4 @@ btnRun.addEventListener('click', async () => {
   }
 });
 
-btnStop.addEventListener('click', () => { running = false; btnStop.disabled = true; btnStop.textContent = '正在停止…'; });
+btnStop.addEventListener('click', () => { running = false; btnStop.disabled = true; btnStop.textContent = t('正在停止…'); });

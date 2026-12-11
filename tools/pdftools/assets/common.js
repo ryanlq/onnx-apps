@@ -7,6 +7,26 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdfjs/pdf.worker.min.mj
 
 export { pdfjs };
 
+/* ---------- 多语言：运行时文案 ----------
+ * 静态文案由 shared/i18n/i18n.js 在加载时按 data-i18n 翻译；JS 在运行中
+ * 才设置的文案（进度、完成、报错）走这里：查同一份 window.I18N.en 词典。
+ * 语言判定与 i18n.js 的 detect() 一致：?lang= → localStorage → 浏览器语言。 */
+export function isEn() {
+  try {
+    const m = /[?&]lang=([^&]*)/.exec(location.search);
+    if (m) return m[1].toLowerCase().indexOf('en') === 0;
+    const s = localStorage.getItem('indie-lang');
+    if (s) return s === 'en';
+  } catch (e) { /* 隐私模式下 localStorage 不可用 */ }
+  return (navigator.language || '').toLowerCase().indexOf('en') === 0;
+}
+
+export function t(s) {
+  if (!isEn()) return s;
+  const d = window.I18N && window.I18N.en;
+  return d && d[s] !== undefined ? d[s] : s;
+}
+
 /* ---------- 页面框架（导航 / 侧边栏 / 页脚，纯外壳，不触碰工具逻辑） ---------- */
 export function chrome(active) {
   const groups = [
