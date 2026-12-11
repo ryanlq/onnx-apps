@@ -61,7 +61,6 @@ export function chrome(active) {
         <a class="nav-link" href="/guides/" data-i18n="指南">指南</a>
         <a class="nav-link" href="/about/" data-i18n="关于">关于</a>
       </nav>
-      <a class="back-home" href="/" data-i18n="← 返回首页">← 返回首页</a>
       <span class="badge-privacy" data-i18n="✓ 文件只在本机处理，不上传">✓ 文件只在本机处理，不上传</span>
     </div>`;
   document.body.prepend(header);
