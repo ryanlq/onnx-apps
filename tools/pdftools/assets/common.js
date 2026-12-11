@@ -34,6 +34,7 @@ export function chrome(active) {
       ['pagenum', '添加页码', 'pagenum.html'],
       ['metadata', '元数据查看', 'metadata.html'],
       ['pdftotext', '提取文字', 'pdftotext.html'],
+      ['pdf2md', 'PDF 转 Markdown', 'pdf2md.html'],
       ['pdf2word', 'PDF 转 Word', 'pdf2word.html'],
       ['ocr', 'OCR 文字识别', 'ocr.html'],
       ['compare', 'PDF 对比', 'compare.html'],
