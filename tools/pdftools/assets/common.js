@@ -35,6 +35,7 @@ export function chrome(active) {
       ['metadata', '元数据查看', 'metadata.html'],
       ['pdftotext', '提取文字', 'pdftotext.html'],
       ['pdf2md', 'PDF 转 Markdown', 'pdf2md.html'],
+      ['docx2pdf', 'Word 转 PDF', 'docx2pdf.html'],
       ['pdf2word', 'PDF 转 Word', 'pdf2word.html'],
       ['ocr', 'OCR 文字识别', 'ocr.html'],
       ['compare', 'PDF 对比', 'compare.html'],

@@ -100,6 +100,11 @@ cat > dist/_headers <<'EOF'
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
 
+/pdftools/tools/docx2pdf.html
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+
 # ONNX 静态资源：长期缓存
 /onnx/assets/*
   Cache-Control: public, max-age=31536000, immutable
