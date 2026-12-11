@@ -201,14 +201,14 @@ button, input { font-family: inherit; }
 .t-orange { background: linear-gradient(135deg, #ffedd5, #fed7aa); color: #f97316; }
 .t-cyan { background: linear-gradient(135deg, #cffafe, #a5f3fc); color: #0891b2; }
 .tool-card .tool-text { flex: 1; min-width: 0; }
-.tool-card h3 { margin: 0 0 3px; font-size: 0.8rem; font-weight: 700; }
-.tool-card p { margin: 0; color: var(--dt-muted); font-size: 0.65px; line-height: 1.5; }
+.tool-card h3 { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
+.tool-card p { margin: 0; color: var(--dt-muted); font-size: 12.5px; line-height: 1.5; }
 .tool-arrow {
   flex: none; align-self: center;
   width: 28px; height: 28px; border-radius: 50%;
   border: 1px solid var(--dt-border);
   display: inline-flex; align-items: center; justify-content: center;
-  color: var(--dt-primary); font-size: 0.8rem; background: var(--dt-surface);
+  color: var(--dt-primary); font-size: 15px; background: var(--dt-surface);
   transition: background .18s ease, color .18s ease;
 }
 .tool-card:hover .tool-arrow { background: var(--dt-primary); color: #fff; border-color: var(--dt-primary); }
