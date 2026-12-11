@@ -108,6 +108,18 @@ btnRun.addEventListener('click', async () => {
     if (!keepMarkers.checked) md = md.replace(/<!--\s*page\s*\d+\s*-->/gi, '').replace(/\n{3,}/g, '\n\n');
     md = md.replace(/^Image unavailable:.*$/gim, '');
 
+    // 将引用式图片 ![][image-N] + [image-N]: data:... 转为内联图片，确保各 Markdown 渲染器都能显示
+    const refDefs = {};
+    md = md.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => {
+      refDefs['image-' + n] = url;
+      return '';
+    });
+    md = md.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
+      const url = refDefs['image-' + n];
+      return url ? `![image-${n}](${url})` : `![][image-${n}]`;
+    });
+    md = md.replace(/\n{3,}/g, '\n\n');
+
     progBar.style.width = '100%';
     progText.textContent = '转换完成';
     await render(res, totalMs, repaired, md);
