@@ -91,16 +91,30 @@ btnRun.addEventListener('click', async () => {
     const contentDiv = document.createElement('div');
     contentDiv.innerHTML = html;
     container.appendChild(contentDiv);
+    // Use section properties for page dimensions
+    const sec = (ast.sections && ast.sections[0]) || {};
+    const pageW = sec.pageWidth || 12240;
+    const pageH = sec.pageHeight || 15840;
+    const mt = sec.marginTop != null ? sec.marginTop : 1440;
+    const mb = sec.marginBottom != null ? sec.marginBottom : 1440;
+    const ml = sec.marginLeft != null ? sec.marginLeft : 1440;
+    const mr = sec.marginRight != null ? sec.marginRight : 1440;
+    const contentWidthPx = Math.round((pageW - ml - mr) / 15);
     container.style.position = 'absolute';
     container.style.left = '-9999px';
     container.style.top = '0';
-    container.style.width = '800px';
+    container.style.width = contentWidthPx + 'px';
+    container.style.paddingTop = Math.round(mt / 15) + 'px';
+    container.style.paddingBottom = Math.round(mb / 15) + 'px';
+    container.style.paddingLeft = Math.round(ml / 15) + 'px';
+    container.style.paddingRight = Math.round(mr / 15) + 'px';
     document.body.appendChild(container);
 
     progBar.style.width = '80%';
     progText.textContent = t('生成 PDF…');
 
-    const pdfBlob = await dompdf(container, { format: 'a4', backgroundColor: '#ffffff' });
+    const dompdfOpts = { backgroundColor: '#ffffff' };
+    const pdfBlob = await dompdf(container, dompdfOpts);
     const totalMs = Math.round(performance.now() - t0);
 
     document.body.removeChild(container);
@@ -146,6 +160,15 @@ function inlineToHtml(inl) {
     if (st.underline) html = '<u>' + html + '</u>';
     if (st.vertical === 'superscript') html = '<sup>' + html + '</sup>';
     if (st.vertical === 'subscript') html = '<sub>' + html + '</sub>';
+    // Apply inline styles
+    const css = [];
+    if (st.fontSize) css.push('font-size:' + (st.fontSize / 2) + 'pt');
+    if (st.fontFamily) css.push('font-family:' + st.fontFamily);
+    if (st.color) css.push('color:' + st.color);
+    if (st.shading) css.push('background-color:' + st.shading);
+    if (st.letterSpacing) css.push('letter-spacing:' + st.letterSpacing + 'twips');
+    if (st.caps) html = html.toUpperCase();
+    if (css.length) html = '<span style="' + css.join(';') + '">' + html + '</span>';
     return html;
   }
   if (inl.link) {
@@ -163,30 +186,59 @@ function inlineToHtml(inl) {
 function paragraphToHtml(p) {
   if (!p) return '';
   const role = p.role;
-  if (role === 'Title') return '<h1>' + p.inlines.map(inlineToHtml).join('') + '</h1>';
+  const css = [];
+  if (p.alignment && p.alignment !== 'left') {
+    const alignMap = { center: 'center', right: 'right', justify: 'justify', distribute: 'justify' };
+    if (alignMap[p.alignment]) css.push('text-align:' + alignMap[p.alignment]);
+  }
+  if (p.spaceBefore) css.push('margin-top:' + (p.spaceBefore / 20) + 'pt');
+  if (p.spaceAfter) css.push('margin-bottom:' + (p.spaceAfter / 20) + 'pt');
+  if (p.lineHeight) css.push('line-height:' + (p.lineHeight / 240));
+  if (p.indentLeft) css.push('margin-left:' + (p.indentLeft / 20) + 'pt');
+  if (p.indentRight) css.push('margin-right:' + (p.indentRight / 20) + 'pt');
+  if (p.indentFirstLine) css.push('text-indent:' + (p.indentFirstLine / 20) + 'pt');
+  const styleAttr = css.length ? ' style="' + css.join(';') + '"' : '';
+
+  if (role === 'Title') return '<h1' + styleAttr + '>' + p.inlines.map(inlineToHtml).join('') + '</h1>';
   if (role && role.Heading) {
     const level = Math.min(6, Math.max(1, role.Heading.level || 1));
     const label = role.Heading.label ? role.Heading.label + ' ' : '';
-    return '<h' + level + '>' + label + p.inlines.map(inlineToHtml).join('') + '</h' + level + '>';
+    return '<h' + level + styleAttr + '>' + label + p.inlines.map(inlineToHtml).join('') + '</h' + level + '>';
   }
-  if (role === 'Quote') return '<blockquote>' + p.inlines.map(inlineToHtml).join('') + '</blockquote>';
-  if (role === 'Code') return '<pre><code>' + p.inlines.map(inlineToHtml).join('') + '</code></pre>';
-  if (role && role.ListItem) return '<li>' + p.inlines.map(inlineToHtml).join('') + '</li>';
-  if (role && role.Continuation) return '<p style="margin-left:' + ((role.Continuation.depth || 0) * 2) + 'em">' + p.inlines.map(inlineToHtml).join('') + '</p>';
-  return '<p>' + p.inlines.map(inlineToHtml).join('') + '</p>';
+  if (role === 'Quote') return '<blockquote' + styleAttr + '>' + p.inlines.map(inlineToHtml).join('') + '</blockquote>';
+  if (role === 'Code') return '<pre' + styleAttr + '><code>' + p.inlines.map(inlineToHtml).join('') + '</code></pre>';
+  if (role && role.ListItem) return '<li' + styleAttr + '>' + p.inlines.map(inlineToHtml).join('') + '</li>';
+  if (role && role.Continuation) return '<p' + styleAttr + '>' + p.inlines.map(inlineToHtml).join('') + '</p>';
+  return '<p' + styleAttr + '>' + p.inlines.map(inlineToHtml).join('') + '</p>';
 }
 
 function tableToHtml(tbl) {
   if (!tbl || !tbl.rows) return '';
-  let html = '<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%">';
+  const tblCss = ['border-collapse:collapse'];
+  if (tbl.width) tblCss.push('width:' + tbl.width + 'twips');
+  if (tbl.alignment) {
+    const am = { center: 'center', right: 'right', justify: 'justify' };
+    if (am[tbl.alignment]) tblCss.push('margin-left:' + (tbl.alignment === 'center' ? 'auto' : '0'));
+  }
+  let html = '<table style="' + tblCss.join(';') + '">';
   for (const row of tbl.rows) {
-    html += '<tr>';
+    const rowStyle = row.height ? ' style="height:' + row.height + 'twips"' : '';
+    html += '<tr' + rowStyle + '>';
     for (const cell of (row.cells || [])) {
-      const tag = 'td';
+      const tag = row.isHeader ? 'th' : 'td';
       const colspan = cell.columns > 1 ? ' colspan="' + cell.columns + '"' : '';
       const rowspan = cell.rows > 1 ? ' rowspan="' + cell.rows + '"' : '';
+      const cellCss = [];
+      if (cell.width) cellCss.push('width:' + cell.width + 'twips');
+      if (cell.padding) cellCss.push('padding:' + cell.padding + 'twips');
+      if (cell.shading) cellCss.push('background-color:' + cell.shading);
+      if (cell.verticalAlign) {
+        const va = { top: 'top', center: 'middle', bottom: 'bottom' };
+        if (va[cell.verticalAlign]) cellCss.push('vertical-align:' + va[cell.verticalAlign]);
+      }
+      const cellStyle = cellCss.length ? ' style="' + cellCss.join(';') + '"' : '';
       const inner = (cell.blocks || []).map(blockToHtml).join('');
-      html += '<' + tag + colspan + rowspan + '>' + inner + '</' + tag + '>';
+      html += '<' + tag + colspan + rowspan + cellStyle + '>' + inner + '</' + tag + '>';
     }
     html += '</tr>';
   }
