@@ -99,21 +99,24 @@ btnRun.addEventListener('click', async () => {
     const mb = sec.marginBottom != null ? sec.marginBottom : 1440;
     const ml = sec.marginLeft != null ? sec.marginLeft : 1440;
     const mr = sec.marginRight != null ? sec.marginRight : 1440;
-    const contentWidthPx = Math.round((pageW - ml - mr) / 15);
+    const pageWidthPx = Math.round(pageW / 15);
     container.style.position = 'absolute';
     container.style.left = '-9999px';
     container.style.top = '0';
-    container.style.width = contentWidthPx + 'px';
+    container.style.width = pageWidthPx + 'px';
     container.style.paddingTop = Math.round(mt / 15) + 'px';
     container.style.paddingBottom = Math.round(mb / 15) + 'px';
     container.style.paddingLeft = Math.round(ml / 15) + 'px';
     container.style.paddingRight = Math.round(mr / 15) + 'px';
+    container.style.boxSizing = 'border-box';
     document.body.appendChild(container);
 
     progBar.style.width = '80%';
     progText.textContent = t('生成 PDF…');
 
     const dompdfOpts = { backgroundColor: '#ffffff' };
+    // Pass page dimensions in points (1 twip = 1/20 pt)
+    dompdfOpts.format = [Math.round(pageW / 20), Math.round(pageH / 20)];
     const pdfBlob = await dompdf(container, dompdfOpts);
     const totalMs = Math.round(performance.now() - t0);
 
