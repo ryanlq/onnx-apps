@@ -20,6 +20,7 @@ let file = null;
 let bytes = null;
 let converter = null;
 let lastMd = null;
+let lastMdInline = null;
 let lastZip = null;
 let lastImageEntries = [];
 let lastMetrics = null;
@@ -43,7 +44,7 @@ async function ensureDocxleaf() {
 }
 
 function reset() {
-  file = null; bytes = null; lastMd = null; lastMetrics = null; lastZip = null; lastImageEntries = [];
+  file = null; bytes = null; lastMd = null; lastMdInline = null; lastMetrics = null; lastZip = null; lastImageEntries = [];
   panel.classList.add('hidden'); resultCard.classList.add('hidden');
   progWrap.classList.add('hidden'); progBar.style.width = '0';
   hideMsg(msg); progText.textContent = '';
@@ -114,6 +115,15 @@ btnRun.addEventListener('click', async () => {
     let md = dl.docx_to_markdown_with_options(docx, {});
     if (!keepMarkers.checked) md = md.replace(/<!--\s*page\s*\d+\s*-->/gi, '').replace(/\n{3,}/g, '\n\n');
     md = md.replace(/^Image unavailable:.*$/gim, '');
+
+    // 保存内联 base64 版本（用于单文件 .md 下载）：将引用式图片转为内联
+    lastMdInline = md.replace(/^Image unavailable:.*$/gim, '');
+    const _refDefs = {};
+    lastMdInline = lastMdInline.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => { _refDefs['image-' + n] = url; return ''; });
+    lastMdInline = lastMdInline.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
+      const url = _refDefs['image-' + n];
+      return url ? `![image-${n}](${url})` : `![][image-${n}]`;
+    });
 
     // 提取图片为独立文件 + 相对路径引用，并生成 zip
     const refDefs = {};
@@ -233,9 +243,9 @@ async function render(res, totalMs, repaired, md) {
 
   btnDl.disabled = blocked;
   btnDl.onclick = () => {
-    if (blocked || !lastMd) return;
-    downloadBlob(new Blob([lastMd], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
-    metaEl.textContent = `${file.name} → ${lastMd.length}${t(' 字符 · 端到端 ')}${totalMs}ms`;
+    if (blocked || !lastMdInline) return;
+    downloadBlob(new Blob([lastMdInline], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
+    metaEl.textContent = `${file.name} → ${lastMdInline.length}${t(' 字符 · 端到端 ')}${totalMs}ms`;
   };
   btnDlZip.disabled = blocked || !lastZip;
   btnDlZip.onclick = () => {

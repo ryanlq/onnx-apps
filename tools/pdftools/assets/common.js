@@ -201,6 +201,8 @@ export function bindDropzone(zone, onFile, opts = {}) {
         a = a.trim();
         if (a === 'image/*') return f.type.startsWith('image/');
         if (a === 'application/pdf' || a === '.pdf') return f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+        if (a === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || a === '.docx') return f.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || /\.docx$/i.test(f.name);
+        if (a.startsWith('.')) return new RegExp(a.replace('.', '\\.') + '$', 'i').test(f.name);
         return false;
       });
     });
