@@ -116,55 +116,62 @@ btnRun.addEventListener('click', async () => {
     if (!keepMarkers.checked) md = md.replace(/<!--\s*page\s*\d+\s*-->/gi, '').replace(/\n{3,}/g, '\n\n');
     md = md.replace(/^Image unavailable:.*$/gim, '');
 
-    // 保存内联 base64 版本（用于单文件 .md 下载）：将引用式图片转为内联
-    lastMdInline = md.replace(/^Image unavailable:.*$/gim, '');
-    const _refDefs = {};
-    lastMdInline = lastMdInline.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => { _refDefs['image-' + n] = url; return ''; });
-    lastMdInline = lastMdInline.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
-      const url = _refDefs['image-' + n];
-      return url ? `![image-${n}](${url})` : `![][image-${n}]`;
-    });
+    if (keepImages.checked) {
+      // 保留图片资源：生成内联 base64 版本 + zip 包
+      lastMdInline = md.replace(/^Image unavailable:.*$/gim, '');
+      const _refDefs = {};
+      lastMdInline = lastMdInline.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => { _refDefs['image-' + n] = url; return ''; });
+      lastMdInline = lastMdInline.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
+        const url = _refDefs['image-' + n];
+        return url ? `![image-${n}](${url})` : `![][image-${n}]`;
+      });
 
-    // 提取图片为独立文件 + 相对路径引用，并生成 zip
-    const refDefs = {};
-    md = md.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => {
-      refDefs['image-' + n] = url;
-      return '';
-    });
+      // 提取图片为独立文件 + 相对路径引用，并生成 zip
+      const refDefs = {};
+      md = md.replace(/^\[image-(\d+)\]:\s*(data:image\/[^\s]+)$/gim, (_, n, url) => {
+        refDefs['image-' + n] = url;
+        return '';
+      });
+      const imageEntries = [];
+      md = md.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
+        const url = refDefs['image-' + n];
+        if (!url) return `![][image-${n}]`;
+        const m = url.match(/^data:image\/(\w+);base64,(.+)$/);
+        if (!m) return `![][image-${n}]`;
+        const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
+        const b64 = m[2];
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const imgName = `image-${n}.${ext}`;
+        imageEntries.push({ name: imgName, data: bytes });
+        return `![image-${n}](images/${imgName})`;
+      });
+      md = md.replace(/\n{3,}/g, '\n\n');
 
-    // 重写 Markdown：图片引用改为相对路径 images/image-N.ext
-    const imageEntries = []; // { name, data (Uint8Array), ext }
-    md = md.replace(/!\[\]\[image-(\d+)\]/g, (_, n) => {
-      const url = refDefs['image-' + n];
-      if (!url) return `![][image-${n}]`;
-      const m = url.match(/^data:image\/(\w+);base64,(.+)$/);
-      if (!m) return `![][image-${n}]`;
-      const ext = m[1] === 'jpeg' ? 'jpg' : m[1];
-      const b64 = m[2];
-      const binary = atob(b64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const imgName = `image-${n}.${ext}`;
-      imageEntries.push({ name: imgName, data: bytes });
-      return `![image-${n}](images/${imgName})`;
-    });
-    md = md.replace(/\n{3,}/g, '\n\n');
-
-    // 生成 zip
-    lastZip = null;
-    if (imageEntries.length > 0) {
-      const zip = new window.JSZip();
-      zip.file('output.md', md);
-      const imgFolder = zip.folder('images');
-      for (const img of imageEntries) {
-        imgFolder.file(img.name, img.data);
+      lastZip = null;
+      if (imageEntries.length > 0) {
+        const zip = new window.JSZip();
+        zip.file('output.md', md);
+        const imgFolder = zip.folder('images');
+        for (const img of imageEntries) {
+          imgFolder.file(img.name, img.data);
+        }
+        lastZip = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
       }
-      lastZip = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE', compressionOptions: { level: 6 } });
+      lastImageEntries = imageEntries;
+    } else {
+      // 不保留图片资源：移除所有图片引用，纯文字版本
+      md = md.replace(/!\[\]\[image-(\d+)\]/g, '');
+      md = md.replace(/^\[image-(\d+)\]:\s*data:image\/[^\s]+$/gim, '');
+      md = md.replace(/\n{3,}/g, '\n\n');
+      lastMdInline = null;
+      lastZip = null;
+      lastImageEntries = [];
     }
 
     progBar.style.width = '100%';
     progText.textContent = t('转换完成');
-    lastImageEntries = imageEntries;
     await render(res, totalMs, repaired, md);
   } catch (err) {
     progBar.style.width = '100%';
@@ -242,18 +249,31 @@ async function render(res, totalMs, repaired, md) {
   previewEl.textContent = preview ? preview + (md.length > 500 ? '\n…' : '') : t('（无文字内容）');
 
   btnDl.disabled = blocked;
-  btnDl.onclick = () => {
-    if (blocked || !lastMdInline) return;
-    downloadBlob(new Blob([lastMdInline], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
-    metaEl.textContent = `${file.name} → ${lastMdInline.length}${t(' 字符 · 端到端 ')}${totalMs}ms`;
-  };
-  btnDlZip.disabled = blocked || !lastZip;
-  btnDlZip.onclick = () => {
-    if (blocked || !lastZip) return;
-    downloadBlob(lastZip, baseName(file.name) + '.zip');
-    metaEl.textContent = `${file.name} → .zip${t('（含 ')}${lastImageEntries.length}${t(' 张图片）')}${t(' · 点击下载')}`;
-  };
-  metaEl.textContent = blocked
-    ? t('已拦截，不提供下载')
-    : `${file.name} → ${lastMd.length}${t(' 字符 · 点击下载 .md 或 .zip')}`;
+  if (keepImages.checked) {
+    btnDl.onclick = () => {
+      if (blocked || !lastMdInline) return;
+      downloadBlob(new Blob([lastMdInline], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
+      metaEl.textContent = `${file.name} → ${lastMdInline.length}${t(' 字符 · 端到端 ')}${totalMs}ms`;
+    };
+    btnDlZip.classList.remove('hidden');
+    btnDlZip.disabled = blocked || !lastZip;
+    btnDlZip.onclick = () => {
+      if (blocked || !lastZip) return;
+      downloadBlob(lastZip, baseName(file.name) + '.zip');
+      metaEl.textContent = `${file.name} → .zip${t('（含 ')}${lastImageEntries.length}${t(' 张图片）')}${t(' · 点击下载')}`;
+    };
+    metaEl.textContent = blocked
+      ? t('已拦截，不提供下载')
+      : `${file.name} → ${lastMd.length}${t(' 字符 · ')}${t('点击下载 .md（内联 Base64，适用于支持 Base64 图片的 Markdown 阅读器）或 .zip')}`;
+  } else {
+    btnDl.onclick = () => {
+      if (blocked || !lastMd) return;
+      downloadBlob(new Blob([lastMd], { type: 'text/markdown;charset=utf-8' }), baseName(file.name) + '.md');
+      metaEl.textContent = `${file.name} → ${lastMd.length}${t(' 字符 · 端到端 ')}${totalMs}ms`;
+    };
+    btnDlZip.classList.add('hidden');
+    metaEl.textContent = blocked
+      ? t('已拦截，不提供下载')
+      : `${file.name} → ${lastMd.length}${t(' 字符 · 点击下载 .md（纯文字）')}`;
+  }
 }

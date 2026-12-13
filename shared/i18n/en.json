@@ -52,7 +52,10 @@
   "安全与加密": "Security & Encryption",
   "PDF 转 Markdown": "PDF to Markdown",
   "Word 转 PDF": "Word to PDF",
-  "保留分页标记（<!-- page N -->）": "Keep page markers (<!-- page N -->)"
+  "保留分页标记（<!-- page N -->）": "Keep page markers (<!-- page N -->)",
+  "保留图片资源": "Keep image resources",
+  "点击下载 .md（内联 Base64，适用于支持 Base64 图片的 Markdown 阅读器）或 .zip": "Download .md (inline Base64, for Markdown readers supporting Base64 images) or .zip",
+  "点击下载 .md（纯文字）": "Download .md (text only)"
  },
  "home": {
   "一键去背景": "One-click Background Removal",
