@@ -8,4 +8,4 @@ Disallow: /onnx/*.wasm
 Disallow: /pdftools/vendor/
 Disallow: /pdftools/assets/
 
-Sitemap: https://indie.de5.net/sitemap.xml
+Sitemap: https://getdone.cc/sitemap.xml
