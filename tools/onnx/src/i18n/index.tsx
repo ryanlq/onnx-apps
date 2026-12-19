@@ -29,8 +29,8 @@ function detectLang(): Lang {
     const s = window.localStorage.getItem(STORAGE_KEY);
     if (s === "en" || s === "zh") return s;
   } catch { /* localStorage 不可用时忽略 */ }
-  if ((navigator.language || "").toLowerCase().indexOf("en") === 0) return "en";
-  return "zh";
+  if ((navigator.language || "").toLowerCase().indexOf("zh") === 0) return "zh";
+  return "en";
 }
 
 type Params = Record<string, string | number>;

@@ -25,8 +25,8 @@
       if (s === 'en' || s === 'zh') return s;
     } catch (e) { /* 隐私模式下 localStorage 可能不可用 */ }
     var n = (window.navigator.language || '').toLowerCase();
-    if (n.indexOf('en') === 0) return 'en';
-    return 'zh';
+    if (n.indexOf('zh') === 0) return 'zh';
+    return 'en';
   }
 
   /* 精确匹配优先；再按最长子串匹配，兼容插值文案（如「加载模型 50%」）。 */

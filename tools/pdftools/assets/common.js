@@ -18,7 +18,7 @@ export function isEn() {
     const s = localStorage.getItem('indie-lang');
     if (s) return s === 'en';
   } catch (e) { /* 隐私模式下 localStorage 不可用 */ }
-  return (navigator.language || '').toLowerCase().indexOf('en') === 0;
+  return (navigator.language || '').toLowerCase().indexOf('zh') !== 0;
 }
 
 export function t(s) {
