@@ -158,6 +158,7 @@
   "提取 PDF 图片": "Extract PDF Images",
   "提取 PDF 页面": "Extract PDF Pages",
   "搜索": "Search",
+  "搜索结果": "Search Results",
   "搜索工具": "Search tools",
   "搜索工具，例如：去背景、压缩 PDF": "Search tools, e.g. background removal, compress PDF",
   "放大 超分 老照片": "upscale super-res old photos",
@@ -199,9 +200,19 @@
   "热门工具": "Popular Tools",
   "90/180/270 度": "90/180/270 degrees",
   "AI 小说去水，提取核心情节": "AI novel cleanup, extract the core plot",
-  "AI 工具合集": "All AI Tools"
- },
- "pdf": {
+  "AI 工具合集": "All AI Tools",
+  "PDF 转 DOCX，可编辑": "PDF to DOCX, Editable",
+  "pdf word docx 转换": "pdf word docx convert",
+  "转成 Markdown 文本": "Convert to Markdown Text",
+  "markdown md 转换": "markdown md convert",
+  "DOCX 转成 PDF": "DOCX to PDF",
+  "word docx pdf 转换": "word docx pdf convert",
+  "设置打开密码与权限密码": "Set Open and Permissions Passwords",
+  "加密 密码 保护": "encrypt password protect",
+  "移除密码保护": "Remove Password Protection",
+  "解密 密码 移除": "decrypt password remove"
+  },
+  "pdf": {
   "/ N-up 拼版": "/ N-up",
   "/ OCR 识别": "/ OCR",
   "/ PDF 对比": "/ PDF Compare",

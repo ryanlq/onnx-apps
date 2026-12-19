@@ -190,6 +190,21 @@
     ['PDF 工坊', '22 个本地 PDF 工具', '/pdftools/', 'pdf 工具箱'],
     ['使用指南', '压缩、去背景、格式转换教程', '/guides/', '教程 指南']
   ];
+  var DICT = (window.I18N && window.I18N.en) || {};
+  var DICT_KEYS = Object.keys(DICT).sort(function (a, b) { return b.length - a.length; });
+  function toEn(s) {
+    if (!s) return '';
+    if (!/[\u4e00-\u9fff]/.test(s)) return s;
+    if (DICT[s] !== undefined) return DICT[s];
+    var norm = s.replace(/\s+/g, ' ').trim();
+    if (norm !== s && DICT[norm] !== undefined) return DICT[norm];
+    var out = s;
+    for (var i = 0; i < DICT_KEYS.length; i++) {
+      var k = DICT_KEYS[i];
+      if (k.length >= 2 && out.indexOf(k) !== -1) out = out.split(k).join(DICT[k]);
+    }
+    return out;
+  }
   var input = document.getElementById('searchInput');
   var box = document.getElementById('searchResults');
   var form = document.getElementById('searchForm');
@@ -204,7 +219,8 @@
     if (!q) { box.classList.remove('show'); input.setAttribute('aria-expanded', 'false'); return; }
     for (var i = 0; i < TOOLS.length && current.length < 8; i++) {
       var item = TOOLS[i];
-      var haystack = (item[0] + ' ' + item[1] + ' ' + item[3]).toLowerCase();
+      var src = item[0] + ' ' + item[1] + ' ' + item[3];
+      var haystack = (src + ' ' + toEn(item[0]) + ' ' + toEn(item[1]) + ' ' + toEn(item[3])).toLowerCase();
       if (haystack.indexOf(q) !== -1) current.push(item);
     }
     if (!current.length) {
